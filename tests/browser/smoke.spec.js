@@ -26,6 +26,13 @@ test("home renders, language and theme controls work, and keyboard practice conv
   await page.locator("#roman-shift").click();
   await page.locator("#roman-input").press("Shift+A");
   await expect(page.locator("#roman-output")).toHaveText("आ");
+  await page.locator("#roman-clear").click();
+  await page.locator("#roman-input").fill("asdfghjkl;\u0027");
+  await page.locator("#roman-check").click();
+  await expect(page.locator("#roman-feedback")).toContainText("Lesson complete");
+  await expect(page.locator("#roman-lesson option")).toHaveCount(2);
+  await page.locator("#roman-next").click();
+  await expect(page.locator("#roman-target")).toHaveText("qwertyuiop[]\\");
   await page.locator("#back-home").click();
   await page.locator('.module-card[data-view="alphabet"]').click();
   await expect(page.locator(".empty-state")).toBeVisible();
