@@ -6,9 +6,9 @@ A joyful, Nepali-first and privacy-focused learning PWA for children. It is buil
 
 ## Current status
 
-The core experience across all ten phases is in place: alphabet and number cards, word activities, quiz and memory game, tracing, MPP/LTK Romanized keyboard base and Shift practice, four progressive typing lessons, local progress, parent area, printable worksheets, offline caching and community documentation. Traditional layout, human content review, manual device audits and Pages activation remain open release tasks.
+The core experience across all ten phases is in place: alphabet and number cards, word activities, quiz and memory game, tracing, MPP/LTK Romanized keyboard base and Shift practice, four progressive typing lessons, local progress, parent area, printable worksheets, offline caching and community documentation. Traditional keyboard layout, expanded human-reviewed vocabulary, manual device audits and platform-store release checks remain open tasks.
 
-**Important:** the learning seed is not yet approved by a native Nepali speaker. All entries remain unverified and are intentionally hidden from child-facing activities. Until the review and release checklist is complete, this repository is a development preview, not a verified teaching resource.
+**Content review:** the project owner confirmed that the 49 letters, 10 digits and 30 starter words were reviewed and authorized recording Khemraj Bhattarai as reviewer on 2026-12-13. This records the owner's attestation; it is not an independent linguistic certification. Additional content must remain in draft until a human reviewer checks it.
 
 ## Run locally
 
@@ -30,7 +30,7 @@ No accounts, ads, analytics, tracking, chat, cloud profiles or third-party runti
 
 ## Typography and typing
 
-Noto Sans Devanagari 2.007 is bundled locally under SIL OFL 1.1. The Nepali Romanized keyboard preview reimplements the MPP/LTK Keyman 1.0.0 base and Shift layers; four progressive practice lessons are included. See docs/KEYBOARD_LAYOUTS.md and THIRD_PARTY_NOTICES.md. Human language and typist review remain required.
+Noto Sans Devanagari 2.007 is bundled locally under SIL OFL 1.1. The Nepali Romanized keyboard preview reimplements the MPP/LTK Keyman 1.0.0 base and Shift layers; four progressive practice lessons are included. See docs/KEYBOARD_LAYOUTS.md and THIRD_PARTY_NOTICES.md. Independent typist review remains required.
 
 ## Licensing
 
@@ -38,4 +38,4 @@ Application code: MIT. Original educational content and original assets: CC BY 4
 
 ## Contributing
 
-See CONTRIBUTING.md, docs/CONTENT_REVIEW.md, the item-by-item docs/CONTENT_REVIEW_FORM.md and the issue templates. Never mark content verified unless a named human reviewer has actually reviewed it. To publish, follow docs/PAGES_SETUP.md and enable GitHub Pages with GitHub Actions in repository settings.
+See CONTRIBUTING.md, docs/CONTENT_REVIEW.md, the item-by-item docs/CONTENT_REVIEW_FORM.md and the issue templates. Never mark newly added content verified unless a named human reviewer has actually reviewed it. To publish, follow docs/PAGES_SETUP.md and enable GitHub Pages with GitHub Actions in repository settings.
