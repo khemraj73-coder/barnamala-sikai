@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Khemraj Bhattarai
 import test from "node:test";
 import assert from "node:assert/strict";
-import {ROMANIZED_BASE,ROMANIZED_SHIFT,ROMANIZED_ROWS,convertRomanized,mappedKey} from "../src/typing/romanized.js";
+import {ROMANIZED_BASE,ROMANIZED_SHIFT,ROMANIZED_ROWS,convertRomanized,mappedKey,physicalKey} from "../src/typing/romanized.js";
 
 test("MPP/LTK published home-row base and shift examples match",()=>{
   assert.deepEqual(["a","s","d","f","g","h"].map(k=>mappedKey(k)),["ा","स","द","उ","ग","ह"]);
@@ -39,4 +39,14 @@ test("mapping tables are immutable and every displayed key has a shift or pass-t
   assert.equal(Object.isFrozen(ROMANIZED_BASE),true);
   assert.equal(Object.isFrozen(ROMANIZED_SHIFT),true);
   for(const key of ROMANIZED_ROWS.join(""))assert.ok(ROMANIZED_BASE[key]);
+});
+
+test("physical key codes normalize to stable QWERTY positions",()=>{
+  assert.equal(physicalKey("KeyA"),"a");
+  assert.equal(physicalKey("Digit4"),"4");
+  assert.equal(physicalKey("BracketLeft"),"[");
+  assert.equal(physicalKey("Backslash"),"\\");
+  assert.equal(physicalKey("Semicolon"),";");
+  assert.equal(physicalKey("Backquote"),"`");
+  assert.equal(physicalKey("Enter"),null);
 });
