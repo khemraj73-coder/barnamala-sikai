@@ -61,8 +61,6 @@ def main() -> None:
             "language": "ne-NP",
             "engine": "Piper TTS",
             "datasetLicense": "CC0-1.0",
-            "dataset": "https://github.com/OHF-Voice/voice-datasets",
-            "model": "https://huggingface.co/rhasspy/piper-voices",
             "attribution": "Nepali Chitwan voice by the Piper voice community; dataset released under CC0."
         },
         "files": files
