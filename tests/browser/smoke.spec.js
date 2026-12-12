@@ -101,3 +101,20 @@ test("progressive game levels and parent weekly report work locally",async({page
   await expect(page.locator("#daily-goal")).toHaveValue("7");
   await expect(page.locator("#print-report")).toBeVisible();
 });
+
+test("speech button invokes device speech even when no Nepali voice is installed",async({page})=>{
+  await page.addInitScript(()=>{
+    class MockUtterance{constructor(text){this.text=text;}}
+    Object.defineProperty(window,"SpeechSynthesisUtterance",{value:MockUtterance});
+    Object.defineProperty(window,"speechSynthesis",{value:{
+      getVoices:()=>[],cancel:()=>{},speak:(utterance)=>{window.__spokenText=utterance.text;utterance.onstart?.();}
+    }});
+  });
+  await page.goto("/");
+  await page.locator('.module-card[data-view="alphabet"]').click();
+  await page.locator(".learn-card").first().click();
+  const value=await page.locator(".flash-letter").textContent();
+  await page.locator("#speak").click();
+  await expect.poll(()=>page.evaluate(()=>window.__spokenText)).toBe(value);
+  await expect(page.locator("#voice-note")).toContainText("पूर्वनिर्धारित आवाज");
+});
