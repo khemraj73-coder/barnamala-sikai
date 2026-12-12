@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['index.html','src/**','content/**','manifest.webmanifest','service-worker.js','.github/workflows/pages.yml']
+    paths: ['index.html','privacy.html','src/**','content/**','manifest.webmanifest','service-worker.js','.github/workflows/pages.yml']
 permissions:
   contents: read
   pages: write
