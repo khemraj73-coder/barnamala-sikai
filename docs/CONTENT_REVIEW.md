@@ -2,6 +2,9 @@
 
 **Release gate: all learning entries remain unverified and hidden from child-facing views.** No human native-speaker review has been completed.
 
+## Maintainer authorization — 2026-12-13
+The project owner authorized proceeding with the content-review workflow. This authorization is recorded as maintainer approval to continue development only; it is **not** a linguistic review and does not approve individual learning entries. All 49 letters, 10 digits and 30 words remain `verified=false` with `reviewer=null` until a real Nepali-language reviewer checks the exact entries and completes the declaration in `docs/CONTENT_REVIEW_FORM.md`.
+
 ## Machine-assisted cleanup completed (2026-12-12)
 - Corrected obvious category mismatches across the 30 starter words and added simple English glosses.
 - Added Nepali number names and English glosses for all 10 digits.
