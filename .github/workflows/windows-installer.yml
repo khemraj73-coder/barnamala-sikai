@@ -1,0 +1,36 @@
+name: Windows installer validation
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'platforms/windows/**'
+      - '.github/workflows/windows-installer.yml'
+permissions:
+  contents: read
+jobs:
+  powershell-parse-and-install:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate PowerShell syntax
+        shell: powershell
+        run: |
+          $tokens = $null
+          $errors = $null
+          [System.Management.Automation.Language.Parser]::ParseFile("$PWD\platforms\windows\Install-BarnamalaSikai.ps1", [ref]$tokens, [ref]$errors) | Out-Null
+          if ($errors.Count -gt 0) { $errors | Format-List; exit 1 }
+      - name: Run per-user installer on Windows
+        shell: powershell
+        run: |
+          & "$PWD\platforms\windows\Install-BarnamalaSikai.ps1"
+          $programs = [Environment]::GetFolderPath('Programs')
+          $desktop = [Environment]::GetFolderPath('Desktop')
+          if (-not (Test-Path (Join-Path $programs 'Barnamala Sikai.lnk'))) { throw 'Start Menu shortcut missing' }
+          if (-not (Test-Path (Join-Path $desktop 'Barnamala Sikai.lnk'))) { throw 'Desktop shortcut missing' }
+      - name: Remove test shortcuts
+        if: always()
+        shell: powershell
+        run: |
+          Remove-Item (Join-Path ([Environment]::GetFolderPath('Programs')) 'Barnamala Sikai.lnk') -Force -ErrorAction SilentlyContinue
+          Remove-Item (Join-Path ([Environment]::GetFolderPath('Desktop')) 'Barnamala Sikai.lnk') -Force -ErrorAction SilentlyContinue
