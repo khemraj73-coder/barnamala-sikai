@@ -40,6 +40,10 @@ test("home renders, language and theme controls work, and keyboard practice conv
   await page.locator('.module-card[data-view="alphabet"]').click();
   await expect(page.locator(".learn-card")).toHaveCount(49);
   await expect(page.locator(".learn-card").first()).toContainText("अ");
+  await page.locator("#back-home").click();
+  await page.locator('.module-card[data-view="words"]').click();
+  await page.locator("#content-search").fill("आमा");
+  await expect(page.locator(".learn-card")).toHaveCount(1);
   expect(external).toEqual([]);
   expect(errors).toEqual([]);
 });
@@ -47,7 +51,7 @@ test("home renders, language and theme controls work, and keyboard practice conv
 test("all module views remain navigable with reviewed seed content available",async({page})=>{
   await page.goto("/");
   for(const view of ["alphabet","numbers","words","games","tracing","typing","worksheets"]){
-    await page.locator('[data-view="'+view+'"]').first().click();
+    await page.locator('.module-card[data-view="'+view+'"]').click();
     await expect(page.locator("#activity-view")).toHaveClass(/active/);
     await expect(page.locator("#activity-title")).not.toBeEmpty();
     await page.locator("#back-home").click();
