@@ -56,3 +56,10 @@ The existing 89-item starter pack is recorded as owner-reviewed. New vocabulary,
 - [x] All ten new reading items are explicitly unverified and excluded from the child-facing app until human review is completed.
 - [x] Unit tests verify draft reading content remains unverified; browser tests cover live search and all learning-module navigation.
 - [ ] Human language review of the new stories and rhymes before child-facing release.
+
+
+## Latest validation results — 2026-12-13
+- [x] GitHub Actions CI run #234 passed, including content/unit checks and Chromium browser smoke tests for module navigation, live search, typing and the Continue-resume behavior.
+- [x] Windows installer validation run #8 passed on a Windows Server 2022 runner: PowerShell syntax, shortcut creation and shortcut removal were exercised using a placeholder Edge executable. This does not test launching the actual Edge browser or certify Windows 10/11 devices.
+- [x] Android Gradle build run #2 succeeded and produced the `barnamala-sikai-android-debug-apk` artifact. The APK is a debug build; Android phone installation, offline behavior, accessibility and security still need device testing.
+- [x] GitHub Pages deployment run #82 succeeded for the searchable learning-card UI and Continue-resume fix.
