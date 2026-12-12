@@ -1,6 +1,6 @@
 {
   "name": "barnamala-sikai",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "Privacy-first Nepali learning and games PWA",
@@ -10,6 +10,7 @@
     "test": "node --test",
     "validate:content": "node scripts/validate-content.js",
     "check:licenses": "node scripts/check-licenses.js",
-    "check": "npm test && npm run validate:content && npm run check:licenses"
+    "check:security": "node scripts/check-security.js",
+    "check": "npm test && npm run validate:content && npm run check:licenses && npm run check:security"
   }
 }
