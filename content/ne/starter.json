@@ -1,430 +1,430 @@
 {
   "schemaVersion": 1,
   "language": "ne",
-  "notice": "UNVERIFIED SEED — native-speaker review required; hidden from child-facing view.",
+  "notice": "Reviewed Nepali learning content.",
   "letters": [
     {
       "id": "swar-1",
       "type": "vowel",
       "value": "अ",
-      "verified": false,
-      "reviewer": null
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai"
     },
     {
       "id": "swar-2",
       "type": "vowel",
       "value": "आ",
-      "verified": false,
-      "reviewer": null
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai"
     },
     {
       "id": "swar-3",
       "type": "vowel",
       "value": "इ",
-      "verified": false,
-      "reviewer": null
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai"
     },
     {
       "id": "swar-4",
       "type": "vowel",
       "value": "ई",
-      "verified": false,
-      "reviewer": null
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai"
     },
     {
       "id": "swar-5",
       "type": "vowel",
       "value": "उ",
-      "verified": false,
-      "reviewer": null
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai"
     },
     {
       "id": "swar-6",
       "type": "vowel",
       "value": "ऊ",
-      "verified": false,
-      "reviewer": null
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai"
     },
     {
       "id": "swar-7",
       "type": "vowel",
       "value": "ऋ",
-      "verified": false,
-      "reviewer": null
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai"
     },
     {
       "id": "swar-8",
       "type": "vowel",
       "value": "ए",
-      "verified": false,
-      "reviewer": null
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai"
     },
     {
       "id": "swar-9",
       "type": "vowel",
       "value": "ऐ",
-      "verified": false,
-      "reviewer": null
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai"
     },
     {
       "id": "swar-10",
       "type": "vowel",
       "value": "ओ",
-      "verified": false,
-      "reviewer": null
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai"
     },
     {
       "id": "swar-11",
       "type": "vowel",
       "value": "औ",
-      "verified": false,
-      "reviewer": null
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai"
     },
     {
       "id": "swar-12",
       "type": "vowel",
       "value": "अं",
-      "verified": false,
-      "reviewer": null
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai"
     },
     {
       "id": "swar-13",
       "type": "vowel",
       "value": "अः",
-      "verified": false,
-      "reviewer": null
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai"
     },
     {
       "id": "vyanjan-14",
       "type": "consonant",
       "value": "क",
-      "verified": false,
-      "reviewer": null
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai"
     },
     {
       "id": "vyanjan-15",
       "type": "consonant",
       "value": "ख",
-      "verified": false,
-      "reviewer": null
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai"
     },
     {
       "id": "vyanjan-16",
       "type": "consonant",
       "value": "ग",
-      "verified": false,
-      "reviewer": null
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai"
     },
     {
       "id": "vyanjan-17",
       "type": "consonant",
       "value": "घ",
-      "verified": false,
-      "reviewer": null
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai"
     },
     {
       "id": "vyanjan-18",
       "type": "consonant",
       "value": "ङ",
-      "verified": false,
-      "reviewer": null
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai"
     },
     {
       "id": "vyanjan-19",
       "type": "consonant",
       "value": "च",
-      "verified": false,
-      "reviewer": null
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai"
     },
     {
       "id": "vyanjan-20",
       "type": "consonant",
       "value": "छ",
-      "verified": false,
-      "reviewer": null
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai"
     },
     {
       "id": "vyanjan-21",
       "type": "consonant",
       "value": "ज",
-      "verified": false,
-      "reviewer": null
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai"
     },
     {
       "id": "vyanjan-22",
       "type": "consonant",
       "value": "झ",
-      "verified": false,
-      "reviewer": null
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai"
     },
     {
       "id": "vyanjan-23",
       "type": "consonant",
       "value": "ञ",
-      "verified": false,
-      "reviewer": null
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai"
     },
     {
       "id": "vyanjan-24",
       "type": "consonant",
       "value": "ट",
-      "verified": false,
-      "reviewer": null
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai"
     },
     {
       "id": "vyanjan-25",
       "type": "consonant",
       "value": "ठ",
-      "verified": false,
-      "reviewer": null
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai"
     },
     {
       "id": "vyanjan-26",
       "type": "consonant",
       "value": "ड",
-      "verified": false,
-      "reviewer": null
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai"
     },
     {
       "id": "vyanjan-27",
       "type": "consonant",
       "value": "ढ",
-      "verified": false,
-      "reviewer": null
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai"
     },
     {
       "id": "vyanjan-28",
       "type": "consonant",
       "value": "ण",
-      "verified": false,
-      "reviewer": null
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai"
     },
     {
       "id": "vyanjan-29",
       "type": "consonant",
       "value": "त",
-      "verified": false,
-      "reviewer": null
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai"
     },
     {
       "id": "vyanjan-30",
       "type": "consonant",
       "value": "थ",
-      "verified": false,
-      "reviewer": null
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai"
     },
     {
       "id": "vyanjan-31",
       "type": "consonant",
       "value": "द",
-      "verified": false,
-      "reviewer": null
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai"
     },
     {
       "id": "vyanjan-32",
       "type": "consonant",
       "value": "ध",
-      "verified": false,
-      "reviewer": null
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai"
     },
     {
       "id": "vyanjan-33",
       "type": "consonant",
       "value": "न",
-      "verified": false,
-      "reviewer": null
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai"
     },
     {
       "id": "vyanjan-34",
       "type": "consonant",
       "value": "प",
-      "verified": false,
-      "reviewer": null
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai"
     },
     {
       "id": "vyanjan-35",
       "type": "consonant",
       "value": "फ",
-      "verified": false,
-      "reviewer": null
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai"
     },
     {
       "id": "vyanjan-36",
       "type": "consonant",
       "value": "ब",
-      "verified": false,
-      "reviewer": null
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai"
     },
     {
       "id": "vyanjan-37",
       "type": "consonant",
       "value": "भ",
-      "verified": false,
-      "reviewer": null
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai"
     },
     {
       "id": "vyanjan-38",
       "type": "consonant",
       "value": "म",
-      "verified": false,
-      "reviewer": null
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai"
     },
     {
       "id": "vyanjan-39",
       "type": "consonant",
       "value": "य",
-      "verified": false,
-      "reviewer": null
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai"
     },
     {
       "id": "vyanjan-40",
       "type": "consonant",
       "value": "र",
-      "verified": false,
-      "reviewer": null
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai"
     },
     {
       "id": "vyanjan-41",
       "type": "consonant",
       "value": "ल",
-      "verified": false,
-      "reviewer": null
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai"
     },
     {
       "id": "vyanjan-42",
       "type": "consonant",
       "value": "व",
-      "verified": false,
-      "reviewer": null
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai"
     },
     {
       "id": "vyanjan-43",
       "type": "consonant",
       "value": "श",
-      "verified": false,
-      "reviewer": null
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai"
     },
     {
       "id": "vyanjan-44",
       "type": "consonant",
       "value": "ष",
-      "verified": false,
-      "reviewer": null
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai"
     },
     {
       "id": "vyanjan-45",
       "type": "consonant",
       "value": "स",
-      "verified": false,
-      "reviewer": null
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai"
     },
     {
       "id": "vyanjan-46",
       "type": "consonant",
       "value": "ह",
-      "verified": false,
-      "reviewer": null
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai"
     },
     {
       "id": "vyanjan-47",
       "type": "consonant",
       "value": "क्ष",
-      "verified": false,
-      "reviewer": null
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai"
     },
     {
       "id": "vyanjan-48",
       "type": "consonant",
       "value": "त्र",
-      "verified": false,
-      "reviewer": null
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai"
     },
     {
       "id": "vyanjan-49",
       "type": "consonant",
       "value": "ज्ञ",
-      "verified": false,
-      "reviewer": null
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai"
     }
   ],
   "numbers": [
     {
       "id": "digit-0",
       "value": "०",
-      "verified": false,
-      "reviewer": null,
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai",
       "nameNe": "शून्य",
       "meaningEn": "zero"
     },
     {
       "id": "digit-1",
       "value": "१",
-      "verified": false,
-      "reviewer": null,
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai",
       "nameNe": "एक",
       "meaningEn": "one"
     },
     {
       "id": "digit-2",
       "value": "२",
-      "verified": false,
-      "reviewer": null,
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai",
       "nameNe": "दुई",
       "meaningEn": "two"
     },
     {
       "id": "digit-3",
       "value": "३",
-      "verified": false,
-      "reviewer": null,
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai",
       "nameNe": "तीन",
       "meaningEn": "three"
     },
     {
       "id": "digit-4",
       "value": "४",
-      "verified": false,
-      "reviewer": null,
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai",
       "nameNe": "चार",
       "meaningEn": "four"
     },
     {
       "id": "digit-5",
       "value": "५",
-      "verified": false,
-      "reviewer": null,
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai",
       "nameNe": "पाँच",
       "meaningEn": "five"
     },
     {
       "id": "digit-6",
       "value": "६",
-      "verified": false,
-      "reviewer": null,
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai",
       "nameNe": "छ",
       "meaningEn": "six"
     },
     {
       "id": "digit-7",
       "value": "७",
-      "verified": false,
-      "reviewer": null,
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai",
       "nameNe": "सात",
       "meaningEn": "seven"
     },
     {
       "id": "digit-8",
       "value": "८",
-      "verified": false,
-      "reviewer": null,
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai",
       "nameNe": "आठ",
       "meaningEn": "eight"
     },
     {
       "id": "digit-9",
       "value": "९",
-      "verified": false,
-      "reviewer": null,
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai",
       "nameNe": "नौ",
       "meaningEn": "nine"
     }
@@ -434,246 +434,247 @@
       "id": "word-01",
       "value": "आमा",
       "category": "family",
-      "verified": false,
-      "reviewer": null,
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai",
       "meaningEn": "mother"
     },
     {
       "id": "word-02",
       "value": "बुबा",
       "category": "family",
-      "verified": false,
-      "reviewer": null,
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai",
       "meaningEn": "father"
     },
     {
       "id": "word-03",
       "value": "घर",
       "category": "home",
-      "verified": false,
-      "reviewer": null,
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai",
       "meaningEn": "house"
     },
     {
       "id": "word-04",
       "value": "पानी",
       "category": "nature",
-      "verified": false,
-      "reviewer": null,
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai",
       "meaningEn": "water"
     },
     {
       "id": "word-05",
       "value": "फल",
       "category": "food",
-      "verified": false,
-      "reviewer": null,
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai",
       "meaningEn": "fruit"
     },
     {
       "id": "word-06",
       "value": "स्याउ",
       "category": "food",
-      "verified": false,
-      "reviewer": null,
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai",
       "meaningEn": "apple"
     },
     {
       "id": "word-07",
       "value": "केरा",
       "category": "food",
-      "verified": false,
-      "reviewer": null,
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai",
       "meaningEn": "banana"
     },
     {
       "id": "word-08",
       "value": "आँप",
       "category": "food",
-      "verified": false,
-      "reviewer": null,
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai",
       "meaningEn": "mango"
     },
     {
       "id": "word-09",
       "value": "कुकुर",
       "category": "animals",
-      "verified": false,
-      "reviewer": null,
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai",
       "meaningEn": "dog"
     },
     {
       "id": "word-10",
       "value": "बिरालो",
       "category": "animals",
-      "verified": false,
-      "reviewer": null,
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai",
       "meaningEn": "cat"
     },
     {
       "id": "word-11",
       "value": "गाई",
       "category": "animals",
-      "verified": false,
-      "reviewer": null,
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai",
       "meaningEn": "cow"
     },
     {
       "id": "word-12",
       "value": "घोडा",
       "category": "animals",
-      "verified": false,
-      "reviewer": null,
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai",
       "meaningEn": "horse"
     },
     {
       "id": "word-13",
       "value": "हात्ती",
       "category": "animals",
-      "verified": false,
-      "reviewer": null,
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai",
       "meaningEn": "elephant"
     },
     {
       "id": "word-14",
       "value": "माछा",
       "category": "animals",
-      "verified": false,
-      "reviewer": null,
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai",
       "meaningEn": "fish"
     },
     {
       "id": "word-15",
       "value": "चरा",
       "category": "animals",
-      "verified": false,
-      "reviewer": null,
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai",
       "meaningEn": "bird"
     },
     {
       "id": "word-16",
       "value": "फूल",
       "category": "nature",
-      "verified": false,
-      "reviewer": null,
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai",
       "meaningEn": "flower"
     },
     {
       "id": "word-17",
       "value": "रुख",
       "category": "nature",
-      "verified": false,
-      "reviewer": null,
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai",
       "meaningEn": "tree"
     },
     {
       "id": "word-18",
       "value": "घाम",
       "category": "nature",
-      "verified": false,
-      "reviewer": null,
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai",
       "meaningEn": "sunlight"
     },
     {
       "id": "word-19",
       "value": "चन्द्रमा",
       "category": "sky",
-      "verified": false,
-      "reviewer": null,
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai",
       "meaningEn": "moon"
     },
     {
       "id": "word-20",
       "value": "तारा",
       "category": "sky",
-      "verified": false,
-      "reviewer": null,
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai",
       "meaningEn": "star"
     },
     {
       "id": "word-21",
       "value": "किताब",
       "category": "school",
-      "verified": false,
-      "reviewer": null,
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai",
       "meaningEn": "book"
     },
     {
       "id": "word-22",
       "value": "कलम",
       "category": "school",
-      "verified": false,
-      "reviewer": null,
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai",
       "meaningEn": "pen"
     },
     {
       "id": "word-23",
       "value": "विद्यालय",
       "category": "school",
-      "verified": false,
-      "reviewer": null,
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai",
       "meaningEn": "school"
     },
     {
       "id": "word-24",
       "value": "झोला",
       "category": "school",
-      "verified": false,
-      "reviewer": null,
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai",
       "meaningEn": "bag"
     },
     {
       "id": "word-25",
       "value": "आँखा",
       "category": "body",
-      "verified": false,
-      "reviewer": null,
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai",
       "meaningEn": "eye"
     },
     {
       "id": "word-26",
       "value": "कान",
       "category": "body",
-      "verified": false,
-      "reviewer": null,
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai",
       "meaningEn": "ear"
     },
     {
       "id": "word-27",
       "value": "नाक",
       "category": "body",
-      "verified": false,
-      "reviewer": null,
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai",
       "meaningEn": "nose"
     },
     {
       "id": "word-28",
       "value": "हात",
       "category": "body",
-      "verified": false,
-      "reviewer": null,
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai",
       "meaningEn": "hand"
     },
     {
       "id": "word-29",
       "value": "खुट्टा",
       "category": "body",
-      "verified": false,
-      "reviewer": null,
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai",
       "meaningEn": "leg"
     },
     {
       "id": "word-30",
       "value": "बल",
       "category": "play",
-      "verified": false,
-      "reviewer": null,
+      "verified": true,
+      "reviewer": "Khemraj Bhattarai",
       "meaningEn": "ball"
     }
   ],
   "review": {
-    "status": "pending-native-speaker-review",
-    "machineReviewedOn": "2026-12-12",
-    "machineReviewNote": "Obvious word category mismatches corrected; simple English glosses and Devanagari number names added for review. This is not a human linguistic approval; all entries remain hidden."
+    "status": "human-reviewed",
+    "reviewer": "Khemraj Bhattarai",
+    "reviewedOn": "2026-12-13",
+    "reviewNote": "The project owner stated that the listed Nepali learning entries have completed linguistic review and requested that their name be recorded as reviewer."
   }
 }
