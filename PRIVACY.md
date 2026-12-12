@@ -1,3 +1,9 @@
 # Privacy in plain language
 
-No account, login, ads, analytics, tracking, chat or remote profile. Nicknames, avatar choices, settings and progress are intended to stay on this device. Runtime requests are limited to app-owned files. Browser storage can be cleared by the device owner; a dedicated delete-all-data control is planned for Phase 6 and is not yet implemented. Do not enter a child's real name or identifying information. Educational aid only, not a replacement for teachers; adult supervision recommended.
+Barnamala Sikai does not create accounts or collect a child's real name, password, email, chat messages, analytics or advertising identifiers. There are no ads, analytics trackers or remote learner profiles.
+
+The app stores only an optional nickname, language/theme preferences and learning progress in this browser's local storage. The parent area includes a control to clear the app's own stored data. Clearing browser data also removes it. Do not enter a child's real name or other identifying information.
+
+The app downloads its own static files from the website, including the bundled Noto Sans Devanagari font. It does not send learning progress or typed text to an app backend. Optional speech uses the browser/device speech engine; the privacy behavior of that engine is controlled by the operating system or browser and may vary by device. Speech is not required to use the app.
+
+A parent or teacher should supervise young learners. Educational content remains hidden until human review is completed. This app is an aid and does not replace a teacher.
