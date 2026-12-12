@@ -24,6 +24,9 @@ test("Devanagari digits and MPP symbol mappings are available",()=>{
   assert.equal(mappedKey("]",{shift:true}),"ऐ");
   assert.equal(mappedKey("\\",{shift:true}),"ः");
   assert.equal(mappedKey("+"),"‌");
+  assert.equal(mappedKey("=",{shift:true}),"‌");
+  assert.equal(mappedKey("=",{shift:false}),"‍");
+  assert.equal(mappedKey("`",{shift:true}),"ऽ");
 });
 test("conversion is deterministic, case-insensitive and preserves unmapped characters",()=>{
   assert.equal(convertRomanized("asdfgh"),"ासदउगह");
