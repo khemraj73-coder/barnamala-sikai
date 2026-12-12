@@ -15,6 +15,7 @@ test("home renders, language and theme controls work, and keyboard practice conv
   await page.locator("#theme").selectOption("dark");
   await expect(page.locator("html")).toHaveAttribute("data-theme","dark");
   await page.locator('[data-view="typing"]').click();
+  await expect(page.locator("[data-roman-key]:visible")).toHaveCount(11);
   await page.locator("#roman-input").fill("asdfgh");
   await expect(page.locator("#roman-output")).toHaveText("ासदउगह");
   await page.locator("#roman-clear").click();
@@ -33,6 +34,7 @@ test("home renders, language and theme controls work, and keyboard practice conv
   await expect(page.locator("#roman-lesson option")).toHaveCount(2);
   await page.locator("#roman-next").click();
   await expect(page.locator("#roman-target")).toHaveText("qwertyuiop[]\\");
+  await expect(page.locator("[data-roman-key]:visible")).toHaveCount(13);
   await page.locator("#back-home").click();
   await page.locator('.module-card[data-view="alphabet"]').click();
   await expect(page.locator(".empty-state")).toBeVisible();
