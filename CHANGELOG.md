@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.3 — 2026-12-12
+- Added four progressive MPP/LTK typing lessons: home, top, bottom and number rows.
+- Added local lesson unlock/completion tracking and browser coverage for lesson progression.
+- Expanded the offline app shell to precache the lesson module.
+
+
 ## 0.2.2 — 2026-12-12
 - Completed the MPP/LTK Romanized QWERTY base and Shift mapping, number row, punctuation and modifier symbols.
 - Added physical key-code normalization, Shift-aware typing input and visible two-layer key legends.
