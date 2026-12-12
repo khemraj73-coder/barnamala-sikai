@@ -8,12 +8,13 @@
 - [ ] Keep uncertain entries hidden; never auto-approve content.
 
 ## Keyboard and typography
-- [ ] Native Nepali typist checks every Romanized base-layer mapping against the LTK source.
-- [ ] Decide and implement shift layer and Traditional Unicode layout only from reviewed authoritative sources.
+- [x] Implement MPP/LTK Romanized QWERTY base and Shift layers, digits, punctuation and physical-key normalization from the published Keyman source; unit tests included.
+- [ ] Native Nepali typist independently verifies every mapping and physical keyboard behavior.
 - [ ] Test bundled Noto Sans Devanagari 2.007 shaping, conjuncts and fallback behavior on supported browsers.
+- [ ] Traditional Unicode layout and phonetic transliteration are explicitly out of v1.0 scope unless separately specified and reviewed.
 
 ## Product and accessibility
-- [ ] Confirm Chromium Playwright CI suite passes.
+- [ ] Confirm latest Chromium Playwright CI suite passes.
 - [ ] Test current iOS Safari, Android Chrome, Firefox and desktop Chromium.
 - [ ] Test portrait/landscape, small screens, touch, mouse and keyboard.
 - [ ] Test VoiceOver and TalkBack, focus order, contrast and reduced motion.
