@@ -12,7 +12,6 @@ export function recordSession(progress,module,at=new Date()){
 }
 export function summarizeProgress(progress={},now=new Date()){
   const sessions=Array.isArray(progress.sessions)?progress.sessions:[];
-  const today=localDateKey(now);
   const days=Array.from({length:7},(_,i)=>{const d=new Date(now);d.setDate(d.getDate()-(6-i));return localDateKey(d);});
   const daily=days.map(date=>({date,count:sessions.filter(s=>s.date===date).length}));
   const byModule={...(progress.byModule||{})};
