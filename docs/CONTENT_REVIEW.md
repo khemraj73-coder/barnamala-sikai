@@ -17,6 +17,8 @@
 - [ ] Confirm audio placeholder wording and future pronunciations.
 - [ ] Add the actual reviewer's name/date only after the exact content has been reviewed.
 
+Item-by-item reviewer worksheet: docs/CONTENT_REVIEW_FORM.md
+
 Review request: https://github.com/khemraj73-coder/barnamala-sikai/issues/1
 
 Machine-readable seed: content/ne/starter.json. Do not set verified=true or invent a reviewer name. Maintainer approval to implement is not a substitute for linguistic review by a real person.
