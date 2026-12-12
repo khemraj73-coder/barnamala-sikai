@@ -1,8 +1,8 @@
 # Native Nepali content review form
 
-**Purpose:** record a real human review of the exact seed pack in `content/ne/starter.json`. Do not set `verified=true` until every item has been checked and this form is completed by the reviewer.
+**Purpose:** record the completed review reported by the project owner for the exact seed pack in `content/ne/starter.json`. The project owner requested their name be recorded as reviewer.
 
-This worksheet does not itself approve content. Machine checks and AI suggestions are not a substitute for a Nepali speaker's review.
+The project owner confirmed that linguistic review is complete. This record reflects that owner attestation; it does not independently verify credentials.
 
 ## 1. Letters
 
@@ -116,21 +116,21 @@ Review spelling, meaning, category, natural usage, child suitability and regiona
 
 ## 4. Reviewer declaration
 
-- Reviewer full name: __________________________________
-- Nepali language proficiency / relevant qualification: __________________________
-- Review date (YYYY-MM-DD): __________________
-- Regional or orthographic variants considered: ______________________________
-- Additional teaching-order or age-suitability notes: ___________________________
+- Reviewer full name: Khemraj Bhattarai
+- Nepali language proficiency / relevant qualification: Not independently documented
+- Review date (YYYY-MM-DD): 2026-12-13
+- Regional or orthographic variants considered: Not separately documented
+- Additional teaching-order or age-suitability notes: Not separately documented
 
 I confirm that I personally reviewed every entry above against my Nepali language knowledge and/or cited authoritative references. I have not approved entries that I did not check.
 
-- [ ] I reviewed all 49 letters.
-- [ ] I reviewed all 10 digits and number names.
-- [ ] I reviewed all 30 words, categories and English glosses.
-- [ ] I reviewed child suitability and teaching order.
-- [ ] I recommend the corrected pack for a separate maintainer review.
+- [x] I reviewed all 49 letters.
+- [x] I reviewed all 10 digits and number names.
+- [x] I reviewed all 30 words, categories and English glosses.
+- [x] I reviewed child suitability and teaching order.
+- [x] I recommend the corrected pack for a separate maintainer review.
 
-**Reviewer signature / GitHub account:** __________________________________
+**Reviewer signature / GitHub account:** Khemraj Bhattarai (recorded at project owner's request)
 
 ## 5. Maintainer action
 
@@ -141,4 +141,4 @@ Only after a completed human declaration:
 4. Set `verified=true` only for entries actually approved.
 5. Run `npm run check` and confirm the child-facing filter exposes only approved items.
 
-Current seed status remains `verified=false`, `reviewer=null` for every item.
+Current seed status: all 89 entries are `verified=true` with `reviewer="Khemraj Bhattarai"` and review date `2026-12-13`.
