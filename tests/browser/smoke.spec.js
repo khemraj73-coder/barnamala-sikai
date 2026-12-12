@@ -6,6 +6,7 @@ test("home renders, language and theme controls work, and keyboard practice conv
   page.on("response",res=>{if(res.url().includes("NotoSansDevanagari"))fontLoads.push(res.status());});
   const errors=[];page.on("pageerror",e=>errors.push(e.message));
   await page.goto("/");
+  await expect(page.locator("html")).toHaveAttribute("data-app-ready","true");
   await expect(page.locator("#brand")).toContainText("वर्णमाला सिकाइ");
   await expect(page.locator("#review-notice")).toContainText("समीक्षा पूरा भएको छ");
   await expect.poll(()=>fontLoads.length).toBe(1);
@@ -50,6 +51,7 @@ test("home renders, language and theme controls work, and keyboard practice conv
 
 test("all module views remain navigable with reviewed seed content available",async({page})=>{
   await page.goto("/");
+  await expect(page.locator("html")).toHaveAttribute("data-app-ready","true");
   for(const view of ["alphabet","numbers","words","games","tracing","typing","worksheets"]){
     await page.locator('.module-card[data-view="'+view+'"]').click();
     await expect(page.locator("#activity-view")).toHaveClass(/active/);
@@ -60,6 +62,7 @@ test("all module views remain navigable with reviewed seed content available",as
 
 test("deployed privacy notice is reachable and readable",async({page})=>{
   await page.goto("/");
+  await expect(page.locator("html")).toHaveAttribute("data-app-ready","true");
   await page.locator('footer a[href="./privacy.html"]').click();
   await expect(page).toHaveURL(/privacy\.html$/);
   await expect(page.getByRole("heading",{name:"गोपनीयता सूचना"})).toBeVisible();
@@ -68,6 +71,7 @@ test("deployed privacy notice is reachable and readable",async({page})=>{
 
 test("Continue resumes the last completed learning module",async({page})=>{
   await page.goto("/");
+  await expect(page.locator("html")).toHaveAttribute("data-app-ready","true");
   await page.locator('.module-card[data-view="alphabet"]').click();
   await page.locator(".learn-card").first().click();
   await page.locator("#done").click();
@@ -79,6 +83,7 @@ test("Continue resumes the last completed learning module",async({page})=>{
 
 test("progressive game levels and parent weekly report work locally",async({page})=>{
   await page.goto("/");
+  await expect(page.locator("html")).toHaveAttribute("data-app-ready","true");
   await page.evaluate(()=>localStorage.setItem("barnamala-sikai:gameStats",JSON.stringify({correct:6,wrong:2,streak:2,bestStreak:4})));
   await page.locator('.module-card[data-view="games"]').click();
   await page.locator("#quiz-start").click();
@@ -111,6 +116,7 @@ test("speech button invokes device speech even when no Nepali voice is installed
     }});
   });
   await page.goto("/");
+  await expect(page.locator("html")).toHaveAttribute("data-app-ready","true");
   await page.locator('.module-card[data-view="alphabet"]').click();
   await page.locator(".learn-card").first().click();
   const value=await page.locator(".flash-letter").textContent();
