@@ -2,7 +2,7 @@
 
 ## 0.2.1 — 2026-12-12
 - Bundled Noto Sans Devanagari variable font v2.007 and SIL OFL 1.1 licence.
-- Added source-attributed Romanized QWERTY base-layer keyboard practice with on-screen keys, physical key input, clear and backspace.
+- Added source-attributed Romanized QWERTY base and Shift keyboard layers with on-screen keys, physical key input, clear and backspace.
 - Corrected 30 starter word categories and added English glosses and 10 Nepali number names while retaining the human-review gate.
 - Added Romanized keyboard unit tests and Chromium Playwright smoke tests to CI.
 - Added a standalone privacy page and included it in the Pages artifact and offline cache.
