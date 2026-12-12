@@ -13,6 +13,10 @@
 - [~] Phase 9 — unit/content/licence/security checks and Chromium Playwright smoke tests passed in GitHub Actions CI run #174. Real-device and manual audits remain incomplete.
 - [x] Phase 10 — contribution paths, review guidance, release checklist and Pages setup documentation.
 
+## Content-review authorization — 2026-12-13
+- [x] Project owner authorized continuing the review workflow.
+- [ ] Native Nepali-language review is still pending; owner authorization is not a linguistic sign-off. All 49 letters, 10 digits and 30 words remain unverified and hidden from child-facing views.
+
 ## Verified implementation
 - MPP/LTK Romanized keyboard mappings are transcribed from the published Keyman 1.0.0 source. Base and Shift layers include digits, letters, punctuation and modifier symbols.
 - Physical key-code normalization, mapping tables and progressive lesson unlocks have unit tests. Four lessons unlock in order: home row, top row, bottom row and number row. Lesson completion is stored locally.
