@@ -1,0 +1,15 @@
+{
+  "name": "barnamala-sikai",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Privacy-first Nepali learning and games PWA",
+  "author": "Khemraj Bhattarai <Khemraj73@gmail.com>",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test",
+    "validate:content": "node scripts/validate-content.js",
+    "check:licenses": "node scripts/check-licenses.js",
+    "check": "npm test && npm run validate:content && npm run check:licenses"
+  }
+}
