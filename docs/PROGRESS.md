@@ -14,7 +14,7 @@
 - [x] Phase 10 — contribution paths, content review guidance, release checklist and Pages setup documentation.
 
 ## Verified automation
-GitHub Actions CI run #51 passed: npm run check and node --check src/main.js. This includes Node tests, content schema validation, dependency/licence policy and the static privacy/security scan. The Pages workflow artifact build passed, but the deploy job failed with HTTP 404 because GitHub Pages is not enabled for this repository. See docs/PAGES_SETUP.md.
+GitHub Actions CI run #55 passed: npm run check and node --check src/main.js. This includes Node tests, content schema validation, dependency/licence policy and the static privacy/security scan. The Pages workflow artifact build passed, but the deploy job failed with HTTP 404 because GitHub Pages is not enabled for this repository. See docs/PAGES_SETUP.md.
 
 ## Release blockers (not waived)
 - [ ] Native-speaker review: every seed item remains verified=false and reviewer=null. Child activities correctly hide all seed content until approval.
