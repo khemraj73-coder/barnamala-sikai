@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "language": "ne",
+  "status": "draft-awaiting-human-review",
+  "notice": "यी पाठका खाका हुन्। नेपाली भाषा, उमेरअनुकूलता र शिक्षण क्रमको मानवीय समीक्षा पूरा नभएसम्म एपमा देखाइँदैनन्।",
+  "lessons": [
+    {
+      "id": "matra-01",
+      "titleNe": "मात्रासँग चिनजान",
+      "level": "beginner",
+      "objectiveNe": "स्वर र व्यञ्जन जोडिँदा बन्ने मात्रा चिन्नु।",
+      "steps": [
+        {
+          "promptNe": "क मा ा जोड्दा के बन्छ?",
+          "answer": "का"
+        },
+        {
+          "promptNe": "क मा ि जोड्दा के बन्छ?",
+          "answer": "कि"
+        },
+        {
+          "promptNe": "क मा ी जोड्दा के बन्छ?",
+          "answer": "की"
+        }
+      ],
+      "verified": false,
+      "reviewer": null
+    },
+    {
+      "id": "matra-02",
+      "titleNe": "मात्रा पढौँ",
+      "level": "beginner",
+      "objectiveNe": "छोटो र लामो मात्रा छुट्याउनु।",
+      "steps": [
+        {
+          "promptNe": "क, का, कि, की पढ्ने अभ्यास।",
+          "answer": "क का कि की"
+        },
+        {
+          "promptNe": "कु र कू छुट्याउने अभ्यास।",
+          "answer": "कु कू"
+        }
+      ],
+      "verified": false,
+      "reviewer": null
+    },
+    {
+      "id": "word-01",
+      "titleNe": "अक्षर जोडेर शब्द",
+      "level": "developing",
+      "objectiveNe": "दुई वा बढी अक्षर जोडेर परिचित शब्द पढ्नु।",
+      "steps": [
+        {
+          "promptNe": "किताब शब्द अक्षरमा छुट्याउनु।",
+          "answer": "कि-ता-ब"
+        },
+        {
+          "promptNe": "कमल शब्द पढ्नु।",
+          "answer": "क-म-ल"
+        }
+      ],
+      "verified": false,
+      "reviewer": null
+    },
+    {
+      "id": "sentence-01",
+      "titleNe": "सानो वाक्य पढौँ",
+      "level": "developing",
+      "objectiveNe": "सरल नेपाली वाक्य पढेर अर्थ बुझ्नु।",
+      "steps": [
+        {
+          "promptNe": "आमा घरमा हुनुहुन्छ।",
+          "answer": "आमा घरमा हुनुहुन्छ।"
+        },
+        {
+          "promptNe": "म पानी पिउँछु।",
+          "answer": "म पानी पिउँछु।"
+        }
+      ],
+      "verified": false,
+      "reviewer": null
+    }
+  ]
+}
