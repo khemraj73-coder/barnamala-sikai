@@ -6,7 +6,7 @@ $ErrorActionPreference = 'Stop'
 $appName = 'Barnamala Sikai'
 $appUrl = 'https://khemraj73-coder.github.io/barnamala-sikai/'
 $edgeCandidates = @(
-  "$env:ProgramFiles(x86)\Microsoft\Edge\Application\msedge.exe",
+  "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe",
   "$env:ProgramFiles\Microsoft\Edge\Application\msedge.exe",
   "$env:LOCALAPPDATA\Microsoft\Edge\Application\msedge.exe"
 )
