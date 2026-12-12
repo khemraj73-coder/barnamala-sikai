@@ -6,7 +6,7 @@ A joyful, Nepali-first and privacy-focused learning PWA for children. It is buil
 
 ## Current status
 
-The core experience across all ten phases is in place: alphabet and number cards, word activities, quiz and memory game, tracing, on-screen character practice, local progress, parent area, printable worksheets, offline caching and community documentation. The MPP/LTK Romanized base and Shift layers are implemented; Traditional layout, structured typing lessons, manual audits, native-speaker review and Pages activation remain open release tasks.
+The core experience across all ten phases is in place: alphabet and number cards, word activities, quiz and memory game, tracing, on-screen character practice, local progress, parent area, printable worksheets, offline caching and community documentation. The MPP/LTK Romanized base and Shift layers are implemented; Traditional layout, four progressive typing lessons are now implemented; manual audits, native-speaker/typist review and Pages activation remain open release tasks.
 
 **Important:** the learning seed is not yet approved by a native Nepali speaker. All entries remain unverified and are intentionally hidden from child-facing activities. Until the review and release checklist is complete, this repository is a development preview, not a verified teaching resource.
 
