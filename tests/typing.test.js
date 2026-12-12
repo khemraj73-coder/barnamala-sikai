@@ -3,6 +3,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {ROMANIZED_BASE,ROMANIZED_SHIFT,ROMANIZED_ROWS,convertRomanized,mappedKey,physicalKey} from "../src/typing/romanized.js";
+import {ROMANIZED_LESSONS,unlockedLessons,lessonMatches} from "../src/typing/lessons.js";
 
 test("MPP/LTK published home-row base and shift examples match",()=>{
   assert.deepEqual(["a","s","d","f","g","h"].map(k=>mappedKey(k)),["ा","स","द","उ","ग","ह"]);
@@ -49,4 +50,14 @@ test("physical key codes normalize to stable QWERTY positions",()=>{
   assert.equal(physicalKey("Semicolon"),";");
   assert.equal(physicalKey("Backquote"),"`");
   assert.equal(physicalKey("Enter"),null);
+});
+
+test("four typing lessons unlock in order and require exact key sequence",()=>{
+  assert.equal(ROMANIZED_LESSONS.length,4);
+  assert.deepEqual(unlockedLessons({}).map(x=>x.id),["home"]);
+  assert.deepEqual(unlockedLessons({home:true}).map(x=>x.id),["home","top"]);
+  assert.deepEqual(unlockedLessons({home:true,bottom:true}).map(x=>x.id),["home","top"]);
+  assert.deepEqual(unlockedLessons({home:true,top:true,bottom:true}).map(x=>x.id),["home","top","bottom","digits"]);
+  assert.equal(lessonMatches(ROMANIZED_LESSONS[0],"asdfghjkl;'"),true);
+  assert.equal(lessonMatches(ROMANIZED_LESSONS[0],"asdfghjkl"),false);
 });
