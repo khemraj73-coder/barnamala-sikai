@@ -13,7 +13,7 @@ Seed items remain false/null and child-visible filtering requires verified=true 
 Use the browser's installed Nepali speech voice if one exists. Never imply bundled recordings or send text to a remote speech service.
 
 ## 2026-12-12 — Source-attributed MPP/LTK Romanized keyboard
-Reimplement the MPP/LTK Keyman 1.0.0 base and Shift mapping layers from its MIT-licensed source. Keep Traditional layout, word transliteration and adaptive lessons out until their specifications and human typist review are available.
+Reimplement the MPP/LTK Keyman 1.0.0 base and Shift mapping layers from its MIT-licensed source. Add four fixed practice levels (home, top, bottom and number rows) with local unlock progress. Keep Traditional layout and word transliteration out until their specifications and human typist review are available.
 
 ## 2026-12-12 — Same-origin offline cache
 The service worker caches only app-owned same-origin files and never proxies, tracks or caches third-party content.
