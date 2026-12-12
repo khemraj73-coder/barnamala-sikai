@@ -2,7 +2,7 @@
 
 ## Implemented: MPP / LTK Nepali Unicode Romanized QWERTY
 
-The practice interface now supports the published Romanized QWERTY base layer and Shift layer, including Devanagari digits, the main punctuation keys, physical-key entry, an on-screen keyboard, Shift toggle, backspace and clear. Mapping data is kept in `src/typing/romanized.js`; tests cover the key rows, home-row examples, shifted consonants/vowel signs and digits.
+The practice interface supports the published Romanized QWERTY base and Shift layers, Devanagari digits, main punctuation, physical-key entry, on-screen keyboard, Shift toggle, backspace and clear. Four local lessons progress from home row to top row, bottom row and number row. Lesson unlocks and completion stay on the device. Mapping data is kept in `src/typing/romanized.js`; tests cover key rows, home-row examples, shifted consonants/vowel signs, digits, physical key-code normalization and lesson progression.
 
 ### Authoritative references
 - Language Technology Kendra (LTK) overview and chart: https://ltk.org.np/keyboard_layouts.php
@@ -18,7 +18,7 @@ The Keyman source explicitly defines base and shifted key output, including the 
 - Browser key events are mapped using physical key codes where available. The operating system's active keyboard layout may affect physical key interpretation; use a US-QWERTY physical keyboard for the chart's intended key positions.
 - The on-screen keyboard exposes both layers and remains usable without a physical keyboard.
 - The Keyman source defines a few extended symbol outputs; only the mappings represented in the local tables are included. Review the complete upstream source before claiming full Keyman parity.
-- Traditional Unicode, legacy Preeti, OS-specific input-method installation, and adaptive typing lessons are not implemented.
+- Traditional Unicode, legacy Preeti, OS-specific input-method installation, phonetic transliteration and adaptive difficulty are not implemented.
 - Independent native Nepali typist review is still required before this feature is described as fully validated for teaching.
 
 ## Review status
