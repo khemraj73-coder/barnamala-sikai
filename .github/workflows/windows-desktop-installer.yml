@@ -18,13 +18,45 @@ on:
 permissions:
   contents: read
 jobs:
+  generate-offline-audio:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Piper system dependency
+        run: sudo apt-get update && sudo apt-get install -y espeak-ng
+      - name: Install Piper TTS
+        run: python -m pip install --disable-pip-version-check "piper-tts==1.3.0"
+      - name: Generate verified offline Nepali audio
+        run: python scripts/generate-audio.py
+      - name: Upload generated audio clips
+        uses: actions/upload-artifact@v4
+        with:
+          name: barnamala-offline-nepali-audio
+          path: src/assets/audio/
+          if-no-files-found: error
+          retention-days: 1
+
   build-windows-installer:
+    needs: generate-offline-audio
     runs-on: windows-2022
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Download generated offline Nepali audio
+        uses: actions/download-artifact@v4
+        with:
+          name: barnamala-offline-nepali-audio
+          path: src/assets/audio
+      - name: Verify offline audio payload
+        shell: bash
+        run: |
+          test -s src/assets/audio/manifest.json
+          python -c "import json,pathlib; p=json.loads(pathlib.Path('src/assets/audio/manifest.json').read_text()); files=p['files']; assert len(files)==89, f'Expected 89 clips, got {len(files)}'; missing=[x for x in files.values() if not pathlib.Path(x.removeprefix('./')).is_file()]; assert not missing, f'Missing audio files: {missing}'; print(f'Verified {len(files)} offline audio clips')"
       - name: Install desktop build dependencies
         run: npm install --no-audit --no-fund
       - name: Validate desktop main process
