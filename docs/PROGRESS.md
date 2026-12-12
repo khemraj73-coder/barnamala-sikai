@@ -63,3 +63,17 @@ The existing 89-item starter pack is recorded as owner-reviewed. New vocabulary,
 - [x] Windows installer validation run #8 passed on a Windows Server 2022 runner: PowerShell syntax, shortcut creation and shortcut removal were exercised using a placeholder Edge executable. This does not test launching the actual Edge browser or certify Windows 10/11 devices.
 - [x] Android Gradle build run #2 succeeded and produced the `barnamala-sikai-android-debug-apk` artifact. The APK is a debug build; Android phone installation, offline behavior, accessibility and security still need device testing.
 - [x] GitHub Pages deployment run #82 succeeded for the searchable learning-card UI and Continue-resume fix.
+
+## Child learning experience — 2026-12-13
+- [x] Added a local learning-session history with device-local dates, weekly totals, topic totals and current learning streak.
+- [x] Parent dashboard now supports a configurable daily goal, seven-day activity bars, module totals and a print-friendly report.
+- [x] Added four progressive quiz levels: letters, numbers, words and mixed challenge. Levels unlock after 0, 3, 6 and 10 correct answers respectively.
+- [x] Added local game statistics: correct answers, mistakes, current streak, best streak and earned stars.
+- [x] Added a listen control to quiz questions; flash cards already include a speak control. Playback uses the installed native Nepali speech voice when available.
+- [x] Added four draft lesson outlines covering matras, syllable/word building and simple sentences. All are unverified and are deliberately excluded from child-facing content until human review.
+- [x] Added unit tests for session history, weekly reporting, game levels, game statistics and the draft-content review gate.
+- [x] Bumped the app version to 0.2.5 and updated the offline cache to v16, including the new progress module.
+- [ ] Verify new parent dashboard and progressive game UI in Chromium CI.
+- [ ] Test Nepali speech voice availability, playback and offline behavior on real iOS, Android and Windows devices.
+- [ ] Human review of four new lesson outlines before child-facing release.
+- [ ] Add age-specific lesson paths, picture/audio assets with cleared licences, and accessibility testing after content review.
