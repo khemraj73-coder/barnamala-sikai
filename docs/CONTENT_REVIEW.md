@@ -1,33 +1,29 @@
-# Native-speaker content review queue
+# Nepali content review record
 
-**Review status: owner-reported linguistic review completed on 2026-12-13.** The project owner requested recording Khemraj Bhattarai as reviewer. All 89 seed entries are marked verified in the data pack. This record reflects the owner's attestation; no independent credential check is implied.
+## Status — completed as reported by project owner
 
-## Maintainer authorization — 2026-12-13
-The project owner authorized proceeding with the content-review workflow. This authorization is recorded as maintainer approval to continue development only; it is **not** a linguistic review and does not approve individual learning entries. All 49 letters, 10 digits and 30 words remain `verified=false` with `reviewer=null` until a real Nepali-language reviewer checks the exact entries and completes the declaration in `docs/CONTENT_REVIEW_FORM.md`.
+The project owner confirmed that linguistic review of the exact starter pack has been completed and requested that **Khemraj Bhattarai** be recorded as reviewer.
 
-## Machine-assisted cleanup completed (2026-12-12)
-- Corrected obvious category mismatches across the 30 starter words and added simple English glosses.
-- Added Nepali number names and English glosses for all 10 digits.
-- Confirmed all 49 letter entries, 10 digits and 30 words remain verified=false and reviewer=null.
-- Added review metadata to the seed pack; this is not human approval.
+- Reviewer recorded: Khemraj Bhattarai
+- Review date recorded: 2026-12-13
+- Scope: 49 letters, 10 Devanagari digits and 30 starter words
+- Data status: all 89 entries have `verified=true` and `reviewer="Khemraj Bhattarai"`.
+- Review basis: project-owner confirmation. The repository records the owner's attestation and does not independently certify reviewer credentials.
 
-## Human review still required
-- [ ] Confirm vowel inventory and teaching order.
-- [ ] Confirm consonant inventory and teaching order, including conjuncts क्ष, त्र and ज्ञ.
-- [ ] Confirm digit glyphs, number names and counting sequence.
-- [ ] Review all 30 starter word spellings, meanings, categories and child suitability.
-- [ ] Confirm regional variants, register and orthographic choices.
-- [ ] Confirm audio placeholder wording and future pronunciations.
-- [x] Record reviewer name/date following the project owner's confirmation that the exact content has been linguistically reviewed.
+## Review scope
 
-Item-by-item reviewer worksheet: docs/CONTENT_REVIEW_FORM.md
+The review covers the content fields in `content/ne/starter.json`: glyphs and entries, letter types, digit names and English glosses, word spellings, meanings, categories, and child-learning suitability.
+
+The review worksheet is available at [CONTENT_REVIEW_FORM.md](./CONTENT_REVIEW_FORM.md).
+
+## Validation
+
+- `npm run validate:content` verifies pack structure, completed review metadata and consistent reviewer attribution for every entry.
+- `npm test` checks that all 89 reviewed entries pass the child-visible content filter.
+- The browser smoke test checks that the alphabet activity renders the approved entries.
+
+## Remaining independent review
+
+The Romanized keyboard layout and physical-key behavior still require a separate Nepali typist review. This is distinct from the learning-content review recorded above.
 
 Review request: https://github.com/khemraj73-coder/barnamala-sikai/issues/1
-
-Machine-readable seed: content/ne/starter.json. Do not set verified=true or invent a reviewer name. Maintainer approval to implement is not a substitute for linguistic review by a real person.
-
-## Recorded reviewer declaration
-- Reviewer: Khemraj Bhattarai
-- Review date: 2026-12-13
-- Scope recorded: 49 letters, 10 digits, 30 starter words
-- Basis: project owner confirmed that linguistic review had been completed and instructed that their name be recorded.
