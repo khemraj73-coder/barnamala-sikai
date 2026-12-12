@@ -19,7 +19,7 @@ test("reviewed seed content validates and is available to child activities",asyn
 });
 test("only Khemraj Bhattarai can approve child-facing content",()=>{
  const pack={schemaVersion:1,language:"ne",letters:[{id:"a",value:"अ",verified:true,reviewer:"Another Reviewer"}],numbers:[],words:[]};
- assert.ok(validatePack(pack).some(x=>x.includes("must be reviewed by Khemraj Bhattarai")));
+ assert.ok(validatePack(pack).some(x=>x.includes("requires reviewer Khemraj Bhattarai")));
  assert.equal(childVisibleItems(pack.letters).length,0);
 });
 test("verified content requires a reviewer",()=>{
