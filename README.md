@@ -1,20 +1,37 @@
 # Barnamala Sikai / वर्णमाला सिकाइ
 
-Created and maintained by **Khemraj Bhattarai**.
+Created and maintained by **Khemraj Bhattarai** — Khemraj73@gmail.com.
 
-A joyful, privacy-first Nepali learning and games PWA for children. This project is being built in carefully reviewed phases. The first foundation release intentionally hides all unverified learning content.
+A joyful, Nepali-first and privacy-focused learning PWA for children. It is built with vanilla JavaScript and static files, with no runtime dependencies or build step.
 
-## Status
+## Current status
 
-Foundation and Phase 1 are in progress. Nepali content is seed data only and has **not** been approved by a native-speaker reviewer. Do not use this as a verified teaching resource yet.
+The ten implementation phases have been authored: alphabet and number cards, word activities, quiz and memory game, tracing, on-screen character practice, local progress, parent area, printable worksheets, offline caching and community documentation.
 
-## Safety and scope
+**Important:** the learning seed is not yet approved by a native Nepali speaker. All entries remain unverified and are intentionally hidden from child-facing activities. Until the review and release checklist is complete, this repository is a development preview, not a verified teaching resource.
 
-No accounts, ads, analytics, tracking, chat, or third-party runtime requests. Progress stays on this device. Educational aid provided “as is”; it does not replace teachers. A parent or teacher should supervise young children.
+## Run locally
 
-## Contact
+Use Python's static server from the repository root:
 
-Khemraj Bhattarai — Khemraj73@gmail.com
+    python3 -m http.server 8000
 
----
-Created and maintained by Khemraj Bhattarai.
+Then open http://localhost:8000. A local HTTP server is required for module imports and service-worker testing.
+
+## Checks
+
+    npm run check
+
+The checks cover Node tests, content schema, dependency/licence policy and a static privacy/security scan.
+
+## Privacy and safety
+
+No accounts, ads, analytics, tracking, chat, cloud profiles or third-party runtime requests. Progress and nickname are stored locally in the browser. A parent/teacher should supervise young children. Educational aid is provided as-is and does not replace a teacher.
+
+## Licensing
+
+Application code: MIT. Original educational content and original assets: CC BY 4.0. Third-party assets require provenance and compatible licensing; see THIRD_PARTY_NOTICES.md and docs/LEGAL_AND_COMPLIANCE.md.
+
+## Contributing
+
+See CONTRIBUTING.md, docs/CONTENT_REVIEW.md and the issue templates. Never mark content verified unless a named human reviewer has actually reviewed it.
