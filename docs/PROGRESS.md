@@ -10,7 +10,7 @@
 - [x] Phase 6 — local progress, arithmetic parent gate, nickname, scoped data deletion, theme/language controls and accessibility basics.
 - [x] Phase 7 — print view containing only verified content.
 - [~] Phase 8 — PWA manifest, locally bundled Noto Sans Devanagari 2.007, icon, same-origin offline cache and privacy page are in the Pages artifact. Deployment remains blocked until Pages is enabled.
-- [~] Phase 9 — unit/content/licence/security checks and Chromium Playwright smoke tests passed in GitHub Actions CI run #173. Real-device and manual audits remain incomplete.
+- [~] Phase 9 — unit/content/licence/security checks and Chromium Playwright smoke tests passed in GitHub Actions CI run #174. Real-device and manual audits remain incomplete.
 - [x] Phase 10 — contribution paths, review guidance, release checklist and Pages setup documentation.
 
 ## Verified implementation
@@ -19,7 +19,7 @@
 - Chromium browser tests cover base and Shift typing, lesson completion/unlock, local font loading, safe hiding of unreviewed content, module navigation, no third-party browser requests and the privacy page.
 - Noto Sans Devanagari variable font v2.007 is bundled from Google Fonts with its SIL OFL 1.1 licence and local/offline loading.
 - Starter word categories and English glosses were corrected; Nepali number names and English glosses were added. All 49 letters, 10 digits and 30 words remain verified=false and reviewer=null.
-- Human review requests are tracked in GitHub issues #1 (Nepali content and keyboard) and #2 (Pages enablement).
+- The item-by-item native-speaker worksheet is docs/CONTENT_REVIEW_FORM.md. Human review requests are tracked in GitHub issues #1 (Nepali content and keyboard) and #2 (Pages enablement).
 
 ## Remaining release blockers
 - [ ] Native Nepali speaker reviews all 49 letter entries, 10 digits and 30 words, including teaching order, spellings, meanings, categories, glosses and child suitability.
