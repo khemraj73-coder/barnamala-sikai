@@ -1,16 +1,28 @@
 # Project progress
 
-- [x] Step 0 — project docs, prompts, policies, metadata, package scaffolding and CI files created. Noto Sans Devanagari OFL font remains a documented blocker because its authoritative upstream asset/version was not bundled.
-- [x] Phase 1 — responsive shell, theme engine, ne/en UI, content schema/validator, local storage abstraction, seed packs, Node tests and CI configuration authored. Remote test execution remains required.
-- [ ] Phase 2 Alphabet
-- [ ] Phase 3 Numbers, words and games
-- [ ] Phase 4 Tracing and word construction
-- [ ] Phase 5 Nepali typing
-- [ ] Phase 6 Progress, parent gate and accessibility
-- [ ] Phase 7 Worksheets
-- [ ] Phase 8 PWA/offline and Pages
-- [ ] Phase 9 Hardening
-- [ ] Phase 10 Community and v1.0
+## Implementation status — 2026-12-12
+- [x] Step 0 — project documentation, policies, metadata, package scaffolding and CI.
+- [x] Phase 1 — responsive shell, themes, language controls, content schema, storage, seed packs and tests.
+- [x] Phase 2 — alphabet browser, flash cards and optional device-native Nepali speech.
+- [x] Phase 3 — number/word browser, multiple-choice quiz and memory matching game.
+- [x] Phase 4 — pointer/touch tracing canvas and character selection to construct target words.
+- [x] Phase 5 — on-screen Nepali character typing practice. No unverified physical keyboard mapping or transliteration is claimed.
+- [x] Phase 6 — local progress, arithmetic parent gate, nickname, scoped data deletion, theme/language controls and accessibility basics.
+- [x] Phase 7 — print view containing only verified learning entries.
+- [x] Phase 8 — same-origin service-worker cache, manifest and GitHub Pages workflow.
+- [x] Phase 9 — static privacy/security source scan and release audit checklist.
+- [x] Phase 10 — community contribution paths, content review guidance and v1.0 release checklist.
 
-## Dated log — 2026-12-12
-Done: confirmed public repository exists and was empty; created app shell and core foundation. Seed pack: 49 letter entries, 10 digits and 30 words; every item verified:false/reviewer:null. Added Node tests and CI definitions. GitHub Actions CI run #19 completed successfully: Node tests, content validation and dependency/licence check all passed. Browser smoke test remains manual and was not run. Content verification NOT DONE; all items remain hidden and are listed in CONTENT_REVIEW.md. Noto Sans Devanagari OFL font not bundled; release blocker. Next: run CI, perform native-speaker review and resolve font provenance, then begin Phase 2 only after Phase 1 validation passes. Open questions: native-speaker reviewer; approve CC BY 4.0; name/trademark clearance; authoritative Noto font version/source.
+## Release blockers (not waived)
+- [ ] Native-speaker review: every seed item remains verified=false and reviewer=null. Child activities correctly hide all seed content until approval.
+- [ ] Noto Sans Devanagari OFL font: authoritative binary, exact version and licence provenance not bundled; system fallback is used.
+- [ ] Browser smoke test: real browser console, keyboard, screen reader, touch, print and responsive checks not run.
+- [ ] Offline install/update: service-worker implementation requires real HTTPS testing.
+- [ ] GitHub Pages: deployment workflow must finish successfully and its URL must be confirmed.
+- [ ] Human accessibility, child-safety, privacy, legal/licence and name/trademark review.
+- [ ] Confirm Pages environment and repository default branch configuration.
+
+## Safety and truthfulness
+No seed item was promoted by automation. No third-party runtime dependency, analytics, tracking, account, ad, remote font, external image, or audio file was introduced. Speech is optional and uses an installed Nepali device voice only when available. Progress and nickname remain in browser-local storage.
+
+All ten phase implementations have been authored, but the project is not approved as a verified teaching resource or v1.0 release until the blockers above are resolved.
