@@ -12,14 +12,20 @@ Seed items remain false/null and child-visible filtering requires verified=true 
 ## 2026-12-12 — Optional native speech only
 Use the browser's installed Nepali speech voice if one exists. Never imply bundled recordings or send text to a remote speech service.
 
-## 2026-12-12 — Character-based typing practice
-Typing uses visible characters from reviewed target words. No physical keyboard layout or transliteration is asserted without a reviewed layout specification.
+## 2026-12-12 — Source-attributed Romanized keyboard preview
+Implement the published LTK Romanized base-layer mapping only. Keep shift layers, Traditional layout and transliteration engine out until authoritative specifications and human typist review are available.
 
 ## 2026-12-12 — Same-origin offline cache
 The service worker caches only app-owned same-origin files and never proxies, tracks or caches third-party content.
 
-## 2026-12-12 — Font deferred
-Noto Sans Devanagari OFL must come from an authoritative upstream distribution with exact version and licence. No remote font is loaded. Missing bundled font remains a release blocker.
+## 2026-12-12 — Bundle Noto Sans Devanagari 2.007
+Bundle the Google Fonts variable TTF with the upstream SIL OFL 1.1 file. Load locally and precache offline; no remote font request.
 
-## 2026-12-12 — Implementation complete, release pending
-All ten software phase scopes have implementation and documentation. Human review and deployment/browser validation remain release blockers; no false v1.0 claim is made.
+## 2026-12-12 — Content cleanup is not linguistic approval
+Correct obvious categories and add English glosses, but keep all seed entries unverified until a named human Nepali reviewer completes the checklist.
+
+## 2026-12-12 — Browser smoke tests in CI
+Use Playwright as a CI-only development tool. It is not a runtime dependency and is installed only in the workflow.
+
+## 2026-12-12 — Implementation progress versus release readiness
+Automated checks can confirm code behavior, not human language quality, accessibility conformance or Pages activation. Never claim v1.0 until release gates pass.
