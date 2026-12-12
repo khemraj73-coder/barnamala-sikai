@@ -18,3 +18,9 @@ export const ROMANIZED_SHIFT=Object.freeze({
 export const ROMANIZED_ROWS=Object.freeze(["0123456789","qwertyuiop[]\\","asdfghjkl;'","zxcvbnm,./"]);
 export function mappedKey(key,{shift=false}={}){const k=String(key);return (shift?ROMANIZED_SHIFT:ROMANIZED_BASE)[k.toLowerCase()]??(shift?ROMANIZED_BASE[k]??key:ROMANIZED_BASE[k]??key);}
 export function convertRomanized(input="",{shift=false}={}){const map=shift?ROMANIZED_SHIFT:ROMANIZED_BASE;return Array.from(String(input),ch=>map[ch.toLowerCase()]??map[ch]??ch).join("");}
+
+export function physicalKey(code){
+  if(String(code).startsWith("Key"))return String(code).slice(3).toLowerCase();
+  if(String(code).startsWith("Digit"))return String(code).slice(5);
+  return ({BracketLeft:"[",BracketRight:"]",Backslash:"\\",Semicolon:";",Quote:"'",Comma:",",Period:".",Slash:"/",Backquote:"`",Equal:"=",Minus:"-"}[code]??null);
+}
