@@ -27,3 +27,8 @@ The review worksheet is available at [CONTENT_REVIEW_FORM.md](./CONTENT_REVIEW_F
 The Romanized keyboard layout and physical-key behavior still require a separate Nepali typist review. This is distinct from the learning-content review recorded above.
 
 Review request: https://github.com/khemraj73-coder/barnamala-sikai/issues/1
+
+
+## New reading pack — awaiting review
+
+A separate draft pack was added at `content/ne/reading-drafts.json` with five short stories and five original rhymes. Every item is explicitly marked `verified: false` with no reviewer. It is not loaded by the child-facing app. Before integration, a human Nepali-language reviewer should check spelling, grammar, age suitability, comprehension questions and rhythm/read-aloud flow, then record review details. Drafts must not be counted as approved content.
