@@ -21,6 +21,9 @@ test("home renders, language and theme controls work, and keyboard practice conv
   await expect(page.locator("#roman-output")).toHaveText("आशधऊघअ");
   await page.locator("#roman-clear").click();
   await expect(page.locator("#roman-output")).toBeEmpty();
+  await page.locator("#roman-shift").click();
+  await page.locator("#roman-input").press("Shift+A");
+  await expect(page.locator("#roman-output")).toHaveText("आ");
   await page.locator("#back-home").click();
   await page.locator('.module-card[data-view="alphabet"]').click();
   await expect(page.locator(".empty-state")).toBeVisible();
