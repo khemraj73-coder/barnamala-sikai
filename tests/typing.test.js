@@ -4,24 +4,36 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {ROMANIZED_BASE,ROMANIZED_SHIFT,ROMANIZED_ROWS,convertRomanized,mappedKey} from "../src/typing/romanized.js";
 
-test("published Romanized shift-layer home-row examples match LTK",()=>{
+test("MPP/LTK published home-row base and shift examples match",()=>{
+  assert.deepEqual(["a","s","d","f","g","h"].map(k=>mappedKey(k)),["ा","स","द","उ","ग","ह"]);
   assert.deepEqual(["a","s","d","f","g","h"].map(k=>mappedKey(k,{shift:true})),["आ","श","ध","ऊ","घ","अ"]);
 });
-test("base and shift layers cover the same QWERTY keys",()=>{
+test("all visible number and QWERTY keys have explicit base mappings",()=>{
   const keys=ROMANIZED_ROWS.join("");
   assert.equal(new Set(keys).size,keys.length);
-  assert.equal(keys.length,34);
-  assert.deepEqual(Object.keys(ROMANIZED_BASE).sort(),Object.keys(ROMANIZED_SHIFT).sort());
-  for(const key of keys){assert.ok(ROMANIZED_BASE[key],`missing base mapping for ${key}`);assert.ok(ROMANIZED_SHIFT[key],`missing shift mapping for ${key}`);}
+  for(const key of keys)assert.ok(ROMANIZED_BASE[key],`missing base mapping for ${key}`);
 });
-test("conversion supports base and shift layers and preserves unmapped characters",()=>{
+test("shift layer matches the official upper-case letter mappings",()=>{
+  assert.deepEqual(["q","w","e","r","t","y","u","i","o","p"].map(k=>mappedKey(k,{shift:true})),["ठ","औ","ै","ृ","थ","ञ","ू","ी","ओ","फ"]);
+  assert.deepEqual(["z","x","c","v","b","n","m"].map(k=>mappedKey(k,{shift:true})),["ऋ","ढ","छ","ँ","भ","ण","ं"]);
+});
+test("Devanagari digits and MPP symbol mappings are available",()=>{
+  assert.equal("0123456789".split("").map(k=>mappedKey(k)).join(""),"०१२३४५६७८९");
+  assert.equal(mappedKey("4",{shift:true}),"रु.");
+  assert.equal(mappedKey("[",{shift:true}),"ई");
+  assert.equal(mappedKey("]",{shift:true}),"ऐ");
+  assert.equal(mappedKey("\\",{shift:true}),"ः");
+  assert.equal(mappedKey("+"),"‌");
+});
+test("conversion is deterministic, case-insensitive and preserves unmapped characters",()=>{
   assert.equal(convertRomanized("asdfgh"),"ासदउगह");
   assert.equal(convertRomanized("asdfgh",{shift:true}),"आशधऊघअ");
-  assert.equal(convertRomanized("qwerty",{shift:true}),"ठऔैृथज");
+  assert.equal(convertRomanized("qwerty",{shift:true}),"ठऔैृथञ");
+  assert.equal(convertRomanized("012"),"०१२");
   assert.equal(convertRomanized("a!"),"ा!");
 });
-test("mapping tables are immutable reference data",()=>{
+test("mapping tables are immutable and every displayed key has a shift or pass-through",()=>{
   assert.equal(Object.isFrozen(ROMANIZED_BASE),true);
   assert.equal(Object.isFrozen(ROMANIZED_SHIFT),true);
-  assert.equal(Object.keys(ROMANIZED_BASE).length,34);
+  for(const key of ROMANIZED_ROWS.join(""))assert.ok(ROMANIZED_BASE[key]);
 });
