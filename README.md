@@ -6,7 +6,7 @@ A joyful, Nepali-first and privacy-focused learning PWA for children. It is buil
 
 ## Current status
 
-The core experience across all ten phases is in place: alphabet and number cards, word activities, quiz and memory game, tracing, MPP/LTK Romanized keyboard base and Shift practice, four progressive typing lessons, local progress, parent area, printable worksheets, offline caching and community documentation. Traditional keyboard layout, expanded human-reviewed vocabulary, manual device audits and platform-store release checks remain open tasks.
+The child learning experience now includes alphabet, number and word cards; tracing; Nepali typing; speech playback where a Nepali system voice is installed; four progressive quiz levels; local game scores, streaks and stars; and a caregiver dashboard with a daily goal, seven-day report, topic totals and print support. Four new matra, word-building and sentence lesson outlines are kept out of the child-facing app until human review. Manual device audits and platform-store release checks remain open tasks.
 
 **Content review:** the project owner confirmed that the 49 letters, 10 digits and 30 starter words were reviewed and authorized recording Khemraj Bhattarai as reviewer on 2026-12-13. This records the owner's attestation; it is not an independent linguistic certification. Additional content must remain in draft until a human reviewer checks it.
 
@@ -39,3 +39,10 @@ Application code: MIT. Original educational content and original assets: CC BY 4
 ## Contributing
 
 See CONTRIBUTING.md, docs/CONTENT_REVIEW.md, the item-by-item docs/CONTENT_REVIEW_FORM.md and the issue templates. Never mark newly added content verified unless a named human reviewer has actually reviewed it. To publish, follow docs/PAGES_SETUP.md and enable GitHub Pages with GitHub Actions in repository settings.
+## Parent progress reports and learning levels
+
+Progress is stored only on the device. The parent area (protected by a simple adult check) shows practice totals, activity by topic, a seven-day chart, a configurable daily goal and a printable report. Quiz levels unlock progressively as correct answers are earned. The app uses the operating system's Nepali speech voice when available; voice availability and offline speech depend on the device's installed speech services.
+
+## Windows desktop installer
+
+The standalone Windows x64 Electron/NSIS installer is built by the **Windows Desktop Installer** GitHub Actions workflow. Run it from the Actions tab and download the `Barnamala-Sikai-Windows-Installer` artifact from a successful run. The setup includes the app and its Chromium runtime; it does not require Edge. See [Windows desktop installation notes](platforms/WINDOWS_DESKTOP.md). The current setup is unsigned and may show a Windows SmartScreen unknown-publisher warning.
