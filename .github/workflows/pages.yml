@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: mkdir -p _site && cp -R index.html manifest.webmanifest service-worker.js src content _site/
+      - run: mkdir -p _site && cp -R index.html privacy.html manifest.webmanifest service-worker.js src content _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
