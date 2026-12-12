@@ -28,6 +28,10 @@ The checks cover Node tests, content schema, dependency/licence policy and a sta
 
 No accounts, ads, analytics, tracking, chat, cloud profiles or third-party runtime requests. Progress and nickname are stored locally in the browser. A parent/teacher should supervise young children. Educational aid is provided as-is and does not replace a teacher.
 
+## Typography and typing
+
+Noto Sans Devanagari 2.007 is bundled locally under SIL OFL 1.1. The Nepali Romanized keyboard preview uses the published Language Technology Kendra base-layer chart; see docs/KEYBOARD_LAYOUTS.md. Human language and typist review remain required.
+
 ## Licensing
 
 Application code: MIT. Original educational content and original assets: CC BY 4.0. Third-party assets require provenance and compatible licensing; see THIRD_PARTY_NOTICES.md and docs/LEGAL_AND_COMPLIANCE.md.
