@@ -14,7 +14,7 @@
 - [ ] Traditional Unicode layout and phonetic transliteration are explicitly out of v1.0 scope unless separately specified and reviewed.
 
 ## Product and accessibility
-- [ ] Confirm latest Chromium Playwright CI suite passes.
+- [x] Confirm Chromium Playwright CI suite passes (run #174).
 - [ ] Test current iOS Safari, Android Chrome, Firefox and desktop Chromium.
 - [ ] Test portrait/landscape, small screens, touch, mouse and keyboard.
 - [ ] Test VoiceOver and TalkBack, focus order, contrast and reduced motion.
