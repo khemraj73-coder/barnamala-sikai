@@ -3,7 +3,7 @@
 // LTK / MPP Nepali Unicode Romanized QWERTY mapping. See docs/KEYBOARD_LAYOUTS.md.
 export const ROMANIZED_BASE=Object.freeze({
   q:"ट",w:"ौ",e:"े",r:"र",t:"त",y:"य",u:"ु",i:"ि",o:"ो",p:"प","[":"इ","]":"ए","\\":"ॐ",
-  a:"ा",s:"स",d:"द",f:"उ",g:"ग",h:"ह",j:"ज",k:"क",l:"ल",";":";","'":"' ",
+  a:"ा",s:"स",d:"द",f:"उ",g:"ग",h:"ह",j:"ज",k:"क",l:"ल",";":";","'":"'",
   z:"ष",x:"ड",c:"च",v:"व",b:"ब",n:"न",m:"म",",":",",".":"।","/":"्"
 });
 export const ROMANIZED_SHIFT=Object.freeze({
