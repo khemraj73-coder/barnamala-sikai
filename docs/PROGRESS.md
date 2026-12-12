@@ -47,3 +47,12 @@ The core app, bundled font, MPP/LTK keyboard preview, progressive lessons and re
 
 ## Content expansion policy
 The existing 89-item starter pack is recorded as owner-reviewed. New vocabulary, stories, rhymes, listening activities and worksheets must be added as drafts first and shown to children only after human language review. Do not inflate verified-content counts by automatically approving generated content.
+
+
+## Learning experience expansion — 2026-12-13
+- [x] Alphabet, number and word lists now support live search and type/category filtering on mobile and desktop.
+- [x] Nepali and English labels are available for the search controls; result counts update as the learner types.
+- [x] Five short original Nepali stories and five original rhymes have been drafted in `content/ne/reading-drafts.json`.
+- [x] All ten new reading items are explicitly unverified and excluded from the child-facing app until human review is completed.
+- [x] Unit tests verify draft reading content remains unverified; browser tests cover live search and all learning-module navigation.
+- [ ] Human language review of the new stories and rhymes before child-facing release.
