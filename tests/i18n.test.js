@@ -1,0 +1,3 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Khemraj Bhattarai
+import test from "node:test";import assert from "node:assert/strict";import {getLocale,supportedLanguages} from "../src/i18n/index.js";test("Nepali and English packs exist",()=>{assert.deepEqual(supportedLanguages(),["ne","en"]);assert.match(getLocale().welcome,/नमस्ते/);assert.equal(getLocale("xx").welcome,getLocale("ne").welcome)})
