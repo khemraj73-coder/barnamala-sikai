@@ -107,8 +107,10 @@ test("progressive game levels and parent weekly report work locally",async({page
   await expect(page.locator("#print-report")).toBeVisible();
 });
 
-test("speech button invokes device speech even when no Nepali voice is installed",async({page})=>{
+test("speech button falls back to device speech when bundled audio cannot play",async({page})=>{
   await page.addInitScript(()=>{
+    class MockAudio{addEventListener(){} pause(){} play(){return Promise.reject(new Error("audio unavailable"));}}
+    Object.defineProperty(window,"Audio",{value:MockAudio});
     class MockUtterance{constructor(text){this.text=text;}}
     Object.defineProperty(window,"SpeechSynthesisUtterance",{value:MockUtterance});
     Object.defineProperty(window,"speechSynthesis",{value:{
@@ -123,4 +125,19 @@ test("speech button invokes device speech even when no Nepali voice is installed
   await page.locator("#speak").click();
   await expect.poll(()=>page.evaluate(()=>window.__spokenText)).toBe(value);
   await expect(page.locator("#voice-note")).toContainText("आवाजबाट पढ्ने प्रयास");
+});
+
+
+test("learning cards prefer bundled Nepali audio clips",async({page})=>{
+  await page.addInitScript(()=>{
+    class MockAudio{constructor(src){window.__audioSource=src;}addEventListener(){}pause(){}play(){return Promise.resolve();}}
+    Object.defineProperty(window,"Audio",{value:MockAudio});
+  });
+  await page.goto("/");
+  await expect(page.locator("html")).toHaveAttribute("data-app-ready","true");
+  await page.locator('.module-card[data-view="alphabet"]').click();
+  await page.locator(".learn-card").first().click();
+  await page.locator("#speak").click();
+  await expect.poll(()=>page.evaluate(()=>window.__audioSource)).toContain("swar-1.wav");
+  await expect(page.locator("#voice-note")).toContainText("Playing bundled Nepali audio");
 });
