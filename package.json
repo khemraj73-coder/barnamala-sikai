@@ -14,7 +14,7 @@
     "check": "npm test && npm run validate:content && npm run check:licenses && npm run check:security",
     "test:browser": "playwright test",
     "desktop:start": "electron .",
-    "desktop:dist": "electron-builder --win nsis --x64"
+    "desktop:dist": "electron-builder --win nsis --x64 --publish never"
   },
   "main": "desktop/main.cjs",
   "devDependencies": {
