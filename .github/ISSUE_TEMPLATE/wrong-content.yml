@@ -1,0 +1,11 @@
+name: Wrong letter or word
+description: Report possible Nepali content error
+body:
+  - type: input
+    id: item
+    attributes: { label: Item ID or text, description: Do not include child personal information. }
+    validations: { required: true }
+  - type: textarea
+    id: correction
+    attributes: { label: Suggested correction and source }
+    validations: { required: true }
