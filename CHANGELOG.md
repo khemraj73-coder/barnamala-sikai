@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.2 — 2026-12-12
+- Completed the MPP/LTK Romanized QWERTY base and Shift mapping, number row, punctuation and modifier symbols.
+- Added physical key-code normalization, Shift-aware typing input and visible two-layer key legends.
+- Expanded unit coverage for key mappings, digits, punctuation and physical key codes.
+- Recorded the upstream Keyman MPP/LTK source and MIT attribution.
+
+
 ## 0.2.1 — 2026-12-12
 - Bundled Noto Sans Devanagari variable font v2.007 and SIL OFL 1.1 licence.
 - Added source-attributed Romanized QWERTY base and Shift keyboard layers with on-screen keys, physical key input, clear and backspace.
