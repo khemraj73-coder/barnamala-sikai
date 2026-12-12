@@ -65,3 +65,14 @@ test("deployed privacy notice is reachable and readable",async({page})=>{
   await expect(page.getByRole("heading",{name:"गोपनीयता सूचना"})).toBeVisible();
   await expect(page.locator("body")).toContainText("ट्र्याकिङ");
 });
+
+test("Continue resumes the last completed learning module",async({page})=>{
+  await page.goto("/");
+  await page.locator('.module-card[data-view="alphabet"]').click();
+  await page.locator(".learn-card").first().click();
+  await page.locator("#done").click();
+  await page.locator("#back-home").click();
+  await page.locator("#continue-btn").click();
+  await expect(page.locator("#activity-view")).toHaveClass(/active/);
+  await expect(page.locator("#activity-title")).toContainText("वर्णमाला");
+});
