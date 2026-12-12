@@ -116,5 +116,5 @@ test("speech button invokes device speech even when no Nepali voice is installed
   const value=await page.locator(".flash-letter").textContent();
   await page.locator("#speak").click();
   await expect.poll(()=>page.evaluate(()=>window.__spokenText)).toBe(value);
-  await expect(page.locator("#voice-note")).toContainText("पूर्वनिर्धारित आवाज");
+  await expect(page.locator("#voice-note")).toContainText("आवाजबाट पढ्ने प्रयास");
 });
