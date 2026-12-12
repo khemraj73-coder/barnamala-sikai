@@ -352,61 +352,81 @@
       "id": "digit-0",
       "value": "०",
       "verified": false,
-      "reviewer": null
+      "reviewer": null,
+      "nameNe": "शून्य",
+      "meaningEn": "zero"
     },
     {
       "id": "digit-1",
       "value": "१",
       "verified": false,
-      "reviewer": null
+      "reviewer": null,
+      "nameNe": "एक",
+      "meaningEn": "one"
     },
     {
       "id": "digit-2",
       "value": "२",
       "verified": false,
-      "reviewer": null
+      "reviewer": null,
+      "nameNe": "दुई",
+      "meaningEn": "two"
     },
     {
       "id": "digit-3",
       "value": "३",
       "verified": false,
-      "reviewer": null
+      "reviewer": null,
+      "nameNe": "तीन",
+      "meaningEn": "three"
     },
     {
       "id": "digit-4",
       "value": "४",
       "verified": false,
-      "reviewer": null
+      "reviewer": null,
+      "nameNe": "चार",
+      "meaningEn": "four"
     },
     {
       "id": "digit-5",
       "value": "५",
       "verified": false,
-      "reviewer": null
+      "reviewer": null,
+      "nameNe": "पाँच",
+      "meaningEn": "five"
     },
     {
       "id": "digit-6",
       "value": "६",
       "verified": false,
-      "reviewer": null
+      "reviewer": null,
+      "nameNe": "छ",
+      "meaningEn": "six"
     },
     {
       "id": "digit-7",
       "value": "७",
       "verified": false,
-      "reviewer": null
+      "reviewer": null,
+      "nameNe": "सात",
+      "meaningEn": "seven"
     },
     {
       "id": "digit-8",
       "value": "८",
       "verified": false,
-      "reviewer": null
+      "reviewer": null,
+      "nameNe": "आठ",
+      "meaningEn": "eight"
     },
     {
       "id": "digit-9",
       "value": "९",
       "verified": false,
-      "reviewer": null
+      "reviewer": null,
+      "nameNe": "नौ",
+      "meaningEn": "nine"
     }
   ],
   "words": [
@@ -654,6 +674,6 @@
   "review": {
     "status": "pending-native-speaker-review",
     "machineReviewedOn": "2026-12-12",
-    "machineReviewNote": "Obvious category mismatches corrected and simple English glosses added. Not a human linguistic approval; all entries remain hidden."
+    "machineReviewNote": "Obvious word category mismatches corrected; simple English glosses and Devanagari number names added for review. This is not a human linguistic approval; all entries remain hidden."
   }
 }
