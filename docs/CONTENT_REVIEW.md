@@ -1,34 +1,21 @@
-# Nepali content review record
+# नेपाली सामग्री समीक्षा नीति
 
-## Status — completed as reported by project owner
+## एकल समीक्षक
 
-The project owner confirmed that linguistic review of the exact starter pack has been completed and requested that **Khemraj Bhattarai** be recorded as reviewer.
+यस परियोजनाको नेपाली सिकाइ सामग्रीका लागि **खेमराज भट्टराई (Khemraj Bhattarai)** नै एकमात्र स्वीकृत समीक्षक हुनुहुन्छ। अर्को समीक्षक, बाह्य टाइपिस्ट वा तेस्रो पक्षको समीक्षा अनिवार्य छैन।
 
-- Reviewer recorded: Khemraj Bhattarai
-- Review date recorded: 2026-12-13
-- Scope: 49 letters, 10 Devanagari digits and 30 starter words
-- Data status: all 89 entries have `verified=true` and `reviewer="Khemraj Bhattarai"`.
-- Review basis: project-owner confirmation. The repository records the owner's attestation and does not independently certify reviewer credentials.
+- स्वीकृत reviewer ID: `Khemraj Bhattarai`
+- समीक्षा अधिकार: परियोजना मालिक खेमराज भट्टराई
+- हाल स्वीकृत सामग्री: ४९ अक्षर, १० देवनागरी अंक र ३० प्रारम्भिक शब्द (कुल ८९)
+- हालका सबै ८९ सामग्रीमा `verified=true` र `reviewer="Khemraj Bhattarai"` छ।
+- नयाँ पाठ, कथा, कविता र खेल सामग्री खेमराज भट्टराईले जाँचेर स्वीकृत गरेपछि मात्र बालबालिकाको एपमा देखाइनेछ।
 
-## Review scope
+## स्वीकृति नियम
 
-The review covers the content fields in `content/ne/starter.json`: glyphs and entries, letter types, digit names and English glosses, word spellings, meanings, categories, and child-learning suitability.
+`src/core/content.js` मा एकमात्र reviewer नाम निश्चित गरिएको छ। अर्को नाम राखिएको सामग्रीले validation पास गर्दैन र बालबालिकालाई देखाइँदैन। नयाँ सामग्री स्वीकृत गर्दा खेमराज भट्टराईले मात्र सामग्री जाँचेर `verified=true` र `reviewer="Khemraj Bhattarai"` राख्न सक्नुहुन्छ।
 
-The review worksheet is available at [CONTENT_REVIEW_FORM.md](./CONTENT_REVIEW_FORM.md).
+## परीक्षण
 
-## Validation
-
-- `npm run validate:content` verifies pack structure, completed review metadata and consistent reviewer attribution for every entry.
-- `npm test` checks that all 89 reviewed entries pass the child-visible content filter.
-- The browser smoke test checks that the alphabet activity renders the approved entries.
-
-## Remaining independent review
-
-The Romanized keyboard layout and physical-key behavior still require a separate Nepali typist review. This is distinct from the learning-content review recorded above.
-
-Review request: https://github.com/khemraj73-coder/barnamala-sikai/issues/1
-
-
-## New reading pack — awaiting review
-
-A separate draft pack was added at `content/ne/reading-drafts.json` with five short stories and five original rhymes. Every item is explicitly marked `verified: false` with no reviewer. It is not loaded by the child-facing app. Before integration, a human Nepali-language reviewer should check spelling, grammar, age suitability, comprehension questions and rhythm/read-aloud flow, then record review details. Drafts must not be counted as approved content.
+- `npm run validate:content` ले संरचना, metadata र एकल समीक्षकको नाम जाँच गर्छ।
+- `npm test` ले फरक reviewer ले स्वीकृति दिन नसक्ने कुरा पनि परीक्षण गर्छ।
+- स्वीकृत सामग्री उपकरणमै उपलब्ध हुन्छ; कुनै बाह्य approval सेवा आवश्यक छैन।
