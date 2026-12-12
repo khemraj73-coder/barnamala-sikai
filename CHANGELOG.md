@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+- Recorded project-owner authorization to continue the Nepali content-review workflow; human linguistic approval remains pending and seed entries remain unverified.
+
+
 ## 0.2.3 — 2026-12-12
 - Added four progressive MPP/LTK typing lessons: home, top, bottom and number rows.
 - Added local lesson unlock/completion tracking and browser coverage for lesson progression.
