@@ -7,10 +7,11 @@
   "author": "Khemraj Bhattarai <Khemraj73@gmail.com>",
   "license": "MIT",
   "scripts": {
-    "test": "node --test",
+    "test": "node --test tests/*.test.js",
     "validate:content": "node scripts/validate-content.js",
     "check:licenses": "node scripts/check-licenses.js",
     "check:security": "node scripts/check-security.js",
-    "check": "npm test && npm run validate:content && npm run check:licenses && npm run check:security"
+    "check": "npm test && npm run validate:content && npm run check:licenses && npm run check:security",
+    "test:browser": "playwright test"
   }
 }
