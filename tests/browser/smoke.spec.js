@@ -81,6 +81,7 @@ test("progressive game levels and parent weekly report work locally",async({page
   await page.goto("/");
   await page.evaluate(()=>localStorage.setItem("barnamala-sikai:gameStats",JSON.stringify({correct:6,wrong:2,streak:2,bestStreak:4})));
   await page.locator('.module-card[data-view="games"]').click();
+  await page.locator("#quiz-start").click();
   await expect(page.locator("#game-level option")).toHaveCount(3);
   await expect(page.locator("#game-level")).toHaveValue("letters");
   await expect(page.locator("#quiz-listen")).toBeVisible();
