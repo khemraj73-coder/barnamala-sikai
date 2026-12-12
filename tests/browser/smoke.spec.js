@@ -7,6 +7,7 @@ test("home renders, language and theme controls work, and keyboard practice conv
   const errors=[];page.on("pageerror",e=>errors.push(e.message));
   await page.goto("/");
   await expect(page.locator("#brand")).toContainText("वर्णमाला सिकाइ");
+  await expect(page.locator("#review-notice")).toContainText("समीक्षा पूरा भएको छ");
   await expect.poll(()=>fontLoads.length).toBe(1);
   expect(fontLoads).toEqual([200]);
   await expect(page.locator(".module-card")).toHaveCount(7);
