@@ -1,11 +1,14 @@
 import {test,expect} from "@playwright/test";
 
 test("home renders, language and theme controls work, and keyboard practice converts documented keys",async({page})=>{
-  const external=[];
+  const external=[],fontLoads=[];
   page.on("request",req=>{if(new URL(req.url()).origin!=="http://127.0.0.1:4173")external.push(req.url());});
+  page.on("response",res=>{if(res.url().includes("NotoSansDevanagari"))fontLoads.push(res.status());});
   const errors=[];page.on("pageerror",e=>errors.push(e.message));
   await page.goto("/");
   await expect(page.locator("#brand")).toContainText("वर्णमाला सिकाइ");
+  await expect.poll(()=>fontLoads.length).toBe(1);
+  expect(fontLoads).toEqual([200]);
   await expect(page.locator(".module-card")).toHaveCount(7);
   await page.locator("#language").selectOption("en");
   await expect(page.locator("#brand")).toContainText("Barnamala Sikai");
@@ -32,4 +35,12 @@ test("all module views remain navigable with unapproved seed content safely hidd
     await expect(page.locator("#activity-title")).not.toBeEmpty();
     await page.locator("#back-home").click();
   }
+});
+
+test("deployed privacy notice is reachable and readable",async({page})=>{
+  await page.goto("/");
+  await page.locator('footer a[href="./privacy.html"]').click();
+  await expect(page).toHaveURL(/privacy\.html$/);
+  await expect(page.getByRole("heading",{name:"गोपनीयता सूचना"})).toBeVisible();
+  await expect(page.locator("body")).toContainText("ट्र्याकिङ");
 });
