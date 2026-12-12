@@ -1,0 +1,35 @@
+import {test,expect} from "@playwright/test";
+
+test("home renders, language and theme controls work, and keyboard practice converts documented keys",async({page})=>{
+  const external=[];
+  page.on("request",req=>{if(new URL(req.url()).origin!=="http://127.0.0.1:4173")external.push(req.url());});
+  const errors=[];page.on("pageerror",e=>errors.push(e.message));
+  await page.goto("/");
+  await expect(page.locator("#brand")).toContainText("वर्णमाला सिकाइ");
+  await expect(page.locator(".module-card")).toHaveCount(7);
+  await page.locator("#language").selectOption("en");
+  await expect(page.locator("#brand")).toContainText("Barnamala Sikai");
+  await page.locator("#theme").selectOption("dark");
+  await expect(page.locator("html")).toHaveAttribute("data-theme","dark");
+  await page.locator('[data-view="typing"]').click();
+  await page.locator("#roman-input").fill("asdfgh");
+  await expect(page.locator("#roman-output")).toHaveText("आशधूघअ");
+  await page.locator("#roman-clear").click();
+  await expect(page.locator("#roman-output")).toBeEmpty();
+  await page.locator("#back-home").click();
+  await page.locator('[data-view="alphabet"]').click();
+  await expect(page.locator(".empty-state")).toBeVisible();
+  await expect(page.locator(".empty-state")).toContainText("human review");
+  expect(external).toEqual([]);
+  expect(errors).toEqual([]);
+});
+
+test("all module views remain navigable with unapproved seed content safely hidden",async({page})=>{
+  await page.goto("/");
+  for(const view of ["alphabet","numbers","words","games","tracing","typing","worksheets"]){
+    await page.locator('[data-view="'+view+'"]').first().click();
+    await expect(page.locator("#activity-view")).toHaveClass(/active/);
+    await expect(page.locator("#activity-title")).not.toBeEmpty();
+    await page.locator("#back-home").click();
+  }
+});
