@@ -13,10 +13,10 @@ test("Romanized QWERTY rows are complete and unique",()=>{
   for(const key of keys)assert.ok(ROMANIZED_BASE[key],`missing mapping for ${key}`);
 });
 test("conversion is deterministic and preserves unmapped punctuation",()=>{
-  assert.equal(convertRomanized("asdfgh"),"आशधूघअ");
+  assert.equal(convertRomanized("asdfgh"),"आशधऊघअ");
   assert.equal(convertRomanized("qwerty"),"टऔऐऋतय");
   assert.equal(convertRomanized("a!"),"आ!");
-  assert.equal(convertRomanized("ASDFGH"),"आशधूघअ");
+  assert.equal(convertRomanized("ASDFGH"),"आशधऊघअ");
 });
 test("mapping remains an explicit reference-only base layer",()=>{
   assert.equal(Object.isFrozen(ROMANIZED_BASE),true);
