@@ -41,7 +41,7 @@ Application code: MIT. Original educational content and original assets: CC BY 4
 See CONTRIBUTING.md, docs/CONTENT_REVIEW.md, the item-by-item docs/CONTENT_REVIEW_FORM.md and the issue templates. Never mark newly added content verified unless a named human reviewer has actually reviewed it. To publish, follow docs/PAGES_SETUP.md and enable GitHub Pages with GitHub Actions in repository settings.
 ## Parent progress reports and learning levels
 
-Progress is stored only on the device. The parent area (protected by a simple adult check) shows practice totals, activity by topic, a seven-day chart, a configurable daily goal and a printable report. Quiz levels unlock progressively as correct answers are earned. The app uses the operating system's Nepali speech voice when available; voice availability and offline speech depend on the device's installed speech services.
+Progress is stored only on the device. The parent area (protected by a simple adult check) shows practice totals, activity by topic, a seven-day chart, a configurable daily goal and a printable report. Quiz levels unlock progressively as correct answers are earned. The deployed PWA includes 89 pre-generated Nepali audio clips and caches them for offline playback after the service worker finishes installing. The voice is synthetic (Piper Chitwan), not a human recording; pronunciation should still be checked on the target device. System speech synthesis is used only as a fallback. The Windows installer workflow has not yet been updated to package these generated clips.
 
 ## Windows desktop installer
 
