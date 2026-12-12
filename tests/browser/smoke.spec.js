@@ -16,6 +16,8 @@ test("home renders, language and theme controls work, and keyboard practice conv
   await expect(page.locator("html")).toHaveAttribute("data-theme","dark");
   await page.locator('[data-view="typing"]').click();
   await page.locator("#roman-input").fill("asdfgh");
+  await expect(page.locator("#roman-output")).toHaveText("ासदउगह");
+  await page.locator("#roman-shift").click();
   await expect(page.locator("#roman-output")).toHaveText("आशधऊघअ");
   await page.locator("#roman-clear").click();
   await expect(page.locator("#roman-output")).toBeEmpty();
