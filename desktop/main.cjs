@@ -20,6 +20,7 @@ const MIME = {
   ".jpg": "image/jpeg",
   ".jpeg": "image/jpeg",
   ".webp": "image/webp",
+  ".wav": "audio/wav",
   ".ttf": "font/ttf",
   ".woff2": "font/woff2",
   ".ico": "image/x-icon"
