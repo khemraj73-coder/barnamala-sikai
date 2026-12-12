@@ -1,0 +1,42 @@
+name: Windows Desktop Installer
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'desktop/**'
+      - 'src/**'
+      - 'content/**'
+      - 'index.html'
+      - 'privacy.html'
+      - 'manifest.webmanifest'
+      - 'service-worker.js'
+      - 'package.json'
+      - 'electron-builder.yml'
+      - '.github/workflows/windows-desktop-installer.yml'
+permissions:
+  contents: read
+jobs:
+  build-windows-installer:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - name: Install desktop build dependencies
+        run: npm install --no-audit --no-fund
+      - name: Validate desktop main process
+        run: node --check desktop/main.cjs
+      - name: Run project checks
+        run: npm run check
+      - name: Build Windows x64 NSIS installer
+        run: npm run desktop:dist
+      - name: Upload Windows installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: Barnamala-Sikai-Windows-Installer
+          path: release/Barnamala-Sikai-Setup-*-x64.exe
+          if-no-files-found: error
+          retention-days: 30
