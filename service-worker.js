@@ -1,7 +1,16 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Khemraj Bhattarai
-const CACHE="barnamala-sikai-v14";
+const CACHE="barnamala-sikai-v15";
 const CORE=["./","./index.html","./privacy.html","./manifest.webmanifest","./src/main.js","./src/typing/romanized.js","./src/typing/lessons.js","./src/meta.js","./src/core/content.js","./src/core/storage.js","./src/i18n/index.js","./src/i18n/locales/ne.js","./src/i18n/locales/en.js","./src/ui/theme.js","./src/ui/styles.css","./content/ne/starter.json","./src/assets/svg/icon.svg","./src/assets/fonts/NotoSansDevanagari[wdth,wght].ttf"];
-self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting())));
+self.addEventListener("install",event=>event.waitUntil((async()=>{
+ const cache=await caches.open(CACHE);
+ await Promise.all(CORE.map(async path=>{
+  const request=new Request(path,{cache:"reload"});
+  const response=await fetch(request);
+  if(!response.ok)throw new Error("Precache failed: "+path);
+  await cache.put(path,response);
+ }));
+ await self.skipWaiting();
+})()));
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",event=>{const req=event.request;if(req.method!=="GET"||new URL(req.url).origin!==self.location.origin)return;event.respondWith(caches.match(req).then(cached=>cached||fetch(req).then(response=>{if(response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(req,copy));}return response;}).catch(()=>req.mode==="navigate"?caches.match("./index.html"):Response.error())));});
