@@ -10,6 +10,17 @@ self.addEventListener("install",event=>event.waitUntil((async()=>{
   if(!response.ok)throw new Error("Precache failed: "+path);
   await cache.put(path,response);
  }));
+ try{
+  const manifestResponse=await fetch("./src/assets/audio/manifest.json",{cache:"reload"});
+  if(manifestResponse.ok){
+   await cache.put("./src/assets/audio/manifest.json",manifestResponse.clone());
+   const manifest=await manifestResponse.json();
+   await Promise.all(Object.values(manifest.files||{}).map(async path=>{
+    const response=await fetch(path);
+    if(response.ok)await cache.put(path,response);
+   }));
+  }
+ }catch(error){console.warn("Bundled audio precache skipped:",error);}
  await self.skipWaiting();
 })()));
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
