@@ -1,22 +1,23 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Khemraj Bhattarai
+function localDateKey(date){return [date.getFullYear(),String(date.getMonth()+1).padStart(2,"0"),String(date.getDate()).padStart(2,"0")].join("-");}
 export function recordSession(progress,module,at=new Date()){
   const next={completed:0,byModule:{},last:"alphabet",...progress,byModule:{...(progress?.byModule||{})}};
   next.completed=(next.completed||0)+1;
   next.byModule[module]=(next.byModule[module]||0)+1;
   next.last=module;
-  const date=at.toISOString().slice(0,10);
+  const date=localDateKey(at);
   next.sessions=[...(next.sessions||[]),{module,date,at:at.toISOString()}].slice(-1000);
   return next;
 }
 export function summarizeProgress(progress={},now=new Date()){
   const sessions=Array.isArray(progress.sessions)?progress.sessions:[];
-  const today=now.toISOString().slice(0,10);
-  const days=Array.from({length:7},(_,i)=>{const d=new Date(now);d.setUTCDate(d.getUTCDate()-(6-i));return d.toISOString().slice(0,10);});
+  const today=localDateKey(now);
+  const days=Array.from({length:7},(_,i)=>{const d=new Date(now);d.setDate(d.getDate()-(6-i));return localDateKey(d);});
   const daily=days.map(date=>({date,count:sessions.filter(s=>s.date===date).length}));
   const byModule={...(progress.byModule||{})};
   let streak=0;
-  for(let i=0;i<365;i++){const d=new Date(now);d.setUTCDate(d.getUTCDate()-i);const key=d.toISOString().slice(0,10);if(sessions.some(s=>s.date===key))streak++;else if(i===0)continue;else break;}
+  for(let i=0;i<365;i++){const d=new Date(now);d.setDate(d.getDate()-i);const key=localDateKey(d);if(sessions.some(s=>s.date===key))streak++;else if(i===0)continue;else break;}
   return {completed:progress.completed||0,byModule,daily,todayCount:daily.at(-1).count,streak};
 }
 export function updateGameStats(stats={},correct){
