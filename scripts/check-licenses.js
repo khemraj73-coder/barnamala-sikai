@@ -1,0 +1,3 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Khemraj Bhattarai
+import {readFile} from "node:fs/promises";const p=JSON.parse(await readFile(new URL("../package.json",import.meta.url),"utf8"));if(p.license!=="MIT")throw Error("Code licence must be MIT");for(const section of ["dependencies","devDependencies","optionalDependencies"])for(const name of Object.keys(p[section]??{})){console.error("Dependency needs licence audit: "+name);process.exitCode=1}console.log("No dependencies declared; asset provenance requires manual audit.")
