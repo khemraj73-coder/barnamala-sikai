@@ -1,24 +1,27 @@
 # Keyboard layouts and typing practice
 
-## Implemented: Nepali Unicode Romanized base and Shift layers
-The app includes an offline on-screen keyboard and physical-key practice preview for the base and Shift layers shown in the Language Technology Kendra (LTK) Romanized keyboard chart.
+## Implemented: MPP / LTK Nepali Unicode Romanized QWERTY
 
-- Reference chart: https://ltk.org.np/keyboard_layouts.php
-- Direct chart image: https://ltk.org.np/css/images/Romanized.png
-- LTK documents the Shift home-row examples A/S/D/F/G/H → आ/श/ध/ऊ/घ/अ.
-- Unicode CLDR publishes an independent Nepali keyboard chart: https://www.unicode.org/cldr/charts/43/keyboards/layouts/ne.html
+The practice interface now supports the published Romanized QWERTY base layer and Shift layer, including Devanagari digits, the main punctuation keys, physical-key entry, an on-screen keyboard, Shift toggle, backspace and clear. Mapping data is kept in `src/typing/romanized.js`; tests cover the key rows, home-row examples, shifted consonants/vowel signs and digits.
 
-Both layers are implemented in src/typing/romanized.js. The app supports 34 QWERTY keys across the displayed rows, on-screen key entry, physical-key input, layer toggle, backspace and clear. Unit tests cover both mapping layers and browser tests cover the interaction. Unmapped punctuation passes through unchanged.
+### Authoritative references
+- Language Technology Kendra (LTK) overview and chart: https://ltk.org.np/keyboard_layouts.php
+- LTK Romanized chart image: https://ltk.org.np/css/images/Romanized.png
+- MPP / LTK Keyman keyboard, version 1.0.0: https://keyman.com/en/keyboards/nepali_mpp_romanized
+- Exact upstream Keyman source mapping: https://github.com/keymanapp/keyboards/blob/master/release/n/nepali_mpp_romanized/source/nepali_mpp_romanized.kmn
+- Upstream keyboard licence: MIT, in the Keyman source repository.
 
-## Accuracy and scope
-This is a reference-derived Romanized keyboard preview, not a claim that every OS variant, legacy Preeti layout or every Roman transliteration spelling is supported. It is not a phonetic word transliterator. Independent native Nepali typist review remains required.
+The Keyman source explicitly defines base and shifted key output, including the A/S/D/F/G/H home-row pairs, 0–9 Devanagari digits, vowel signs, conjunct-support symbols and punctuation. The application reimplements the mapping; it does not bundle Keyman code or binaries. Attribution is recorded here because the mapping follows the MPP/LTK layout.
 
-## Not yet implemented
-- Traditional Unicode layout.
-- Word-level transliteration and ambiguity handling.
-- Structured lessons, adaptive difficulty and learner assessment.
-- Independent native-typist sign-off.
+## Scope and limitations
+- This is a fixed-key Romanized layout, not a phonetic whole-word transliterator. For example, it maps individual keys; it does not infer words from arbitrary Roman spelling.
+- Browser key events are mapped using physical key codes where available. The operating system's active keyboard layout may affect physical key interpretation; use a US-QWERTY physical keyboard for the chart's intended key positions.
+- The on-screen keyboard exposes both layers and remains usable without a physical keyboard.
+- The Keyman source defines a few extended symbol outputs; only the mappings represented in the local tables are included. Review the complete upstream source before claiming full Keyman parity.
+- Traditional Unicode, legacy Preeti, OS-specific input-method installation, and adaptive typing lessons are not implemented.
+- Independent native Nepali typist review is still required before this feature is described as fully validated for teaching.
 
-Review request: https://github.com/khemraj73-coder/barnamala-sikai/issues/1
+## Review status
+The implementation is reference-derived and automatically tested. It is not certified by an independent native Nepali typist. A review request is tracked in GitHub issue #1.
 
-No third-party keyboard image or executable is bundled. The app's mapping implementation is MIT-licensed.
+No third-party keyboard executable or image is bundled. The application code remains MIT-licensed; upstream attribution and MIT provenance are recorded above.
