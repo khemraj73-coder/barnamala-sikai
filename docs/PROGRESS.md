@@ -36,3 +36,14 @@
 No seed item was promoted by automation. No runtime dependency, analytics, tracking, account, ad, external image or remote font was introduced. The Noto font is local under OFL 1.1. Playwright is CI-only. Optional speech uses the browser/device speech engine; its privacy behavior depends on the device. Progress, nickname and lesson completion remain in browser-local storage.
 
 The core app, bundled font, MPP/LTK keyboard preview, progressive lessons and reviewed starter content are implemented. Independent keyboard review, Traditional layout, manual device audits and child-safety/privacy/legal reviews remain release gates. This is not yet a v1.0 release.
+
+## Native platform packaging — 2026-12-13
+- [x] Windows 10/11 PowerShell installer creates Desktop and Start Menu shortcuts for Microsoft Edge app mode; supports per-user and administrator all-user shortcuts.
+- [x] Android Studio WebView shell project added with HTTPS-only navigation policy, local storage, JavaScript required by the PWA, back navigation and retry screen.
+- [x] Android debug APK GitHub Actions workflow added; release signing and Play Store publishing intentionally remain gated on protected signing credentials and QA.
+- [ ] Execute Android Gradle build and inspect the APK artifact in CI.
+- [ ] Test Windows installer on Windows 10 and 11; validate offline PWA behavior after first online launch.
+- [ ] Real-device Android install, offline, rotation, accessibility and security testing.
+
+## Content expansion policy
+The existing 89-item starter pack is recorded as owner-reviewed. New vocabulary, stories, rhymes, listening activities and worksheets must be added as drafts first and shown to children only after human language review. Do not inflate verified-content counts by automatically approving generated content.
