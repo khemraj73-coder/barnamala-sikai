@@ -10,7 +10,7 @@
 - [x] Phase 6 — local progress, arithmetic parent gate, nickname, scoped data deletion, theme/language controls and accessibility basics.
 - [x] Phase 7 — print view containing only verified content.
 - [~] Phase 8 — PWA manifest, locally bundled Noto Sans Devanagari 2.007, icon, same-origin offline cache and privacy page are in the Pages artifact. Deployment remains blocked until Pages is enabled in repository settings.
-- [~] Phase 9 — unit/content/licence/security checks and Chromium Playwright smoke tests have passed in prior CI. Latest lesson-level browser suite is awaiting CI; real-device and manual audits remain incomplete.
+- [~] Phase 9 — unit/content/licence/security checks and Chromium Playwright smoke tests have passed in GitHub Actions CI run #150. Latest lesson-level browser suite is awaiting CI; real-device and manual audits remain incomplete.
 - [x] Phase 10 — contribution paths, review guidance, release checklist and Pages setup documentation.
 
 ## Verified implementation
