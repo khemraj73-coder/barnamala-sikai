@@ -1,0 +1,3 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Khemraj Bhattarai
+const PREFIX="barnamala-sikai:";export function createStorage(storage=globalThis.localStorage){return Object.freeze({get(k,fallback=null){try{const v=storage?.getItem(PREFIX+k);return v==null?fallback:JSON.parse(v)}catch{return fallback}},set(k,v){try{storage?.setItem(PREFIX+k,JSON.stringify(v));return true}catch{return false}},remove(k){try{storage?.removeItem(PREFIX+k);return true}catch{return false}},clear(){try{if(!storage)return false;for(let i=storage.length-1;i>=0;i--){const k=storage.key(i);if(k?.startsWith(PREFIX))storage.removeItem(k)}return true}catch{return false}}})}
