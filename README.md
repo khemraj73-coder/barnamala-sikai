@@ -38,4 +38,4 @@ Application code: MIT. Original educational content and original assets: CC BY 4
 
 ## Contributing
 
-See CONTRIBUTING.md, docs/CONTENT_REVIEW.md and the issue templates. Never mark content verified unless a named human reviewer has actually reviewed it.
+See CONTRIBUTING.md, docs/CONTENT_REVIEW.md, the item-by-item docs/CONTENT_REVIEW_FORM.md and the issue templates. Never mark content verified unless a named human reviewer has actually reviewed it. To publish, follow docs/PAGES_SETUP.md and enable GitHub Pages with GitHub Actions in repository settings.
