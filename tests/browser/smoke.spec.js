@@ -37,13 +37,13 @@ test("home renders, language and theme controls work, and keyboard practice conv
   await expect(page.locator("[data-roman-key]:visible")).toHaveCount(13);
   await page.locator("#back-home").click();
   await page.locator('.module-card[data-view="alphabet"]').click();
-  await expect(page.locator(".empty-state")).toBeVisible();
-  await expect(page.locator(".empty-state")).toContainText("human review");
+  await expect(page.locator(".learn-card")).toHaveCount(49);
+  await expect(page.locator(".learn-card").first()).toContainText("अ");
   expect(external).toEqual([]);
   expect(errors).toEqual([]);
 });
 
-test("all module views remain navigable with unapproved seed content safely hidden",async({page})=>{
+test("all module views remain navigable with reviewed seed content available",async({page})=>{
   await page.goto("/");
   for(const view of ["alphabet","numbers","words","games","tracing","typing","worksheets"]){
     await page.locator('[data-view="'+view+'"]').first().click();
