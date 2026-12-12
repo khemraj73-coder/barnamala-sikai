@@ -6,7 +6,7 @@ A joyful, Nepali-first and privacy-focused learning PWA for children. It is buil
 
 ## Current status
 
-The core experience across all ten phases is in place: alphabet and number cards, word activities, quiz and memory game, tracing, on-screen character practice, local progress, parent area, printable worksheets, offline caching and community documentation. The MPP/LTK Romanized base and Shift layers are implemented; Traditional layout, four progressive typing lessons are now implemented; manual audits, native-speaker/typist review and Pages activation remain open release tasks.
+The core experience across all ten phases is in place: alphabet and number cards, word activities, quiz and memory game, tracing, MPP/LTK Romanized keyboard base and Shift practice, four progressive typing lessons, local progress, parent area, printable worksheets, offline caching and community documentation. Traditional layout, human content review, manual device audits and Pages activation remain open release tasks.
 
 **Important:** the learning seed is not yet approved by a native Nepali speaker. All entries remain unverified and are intentionally hidden from child-facing activities. Until the review and release checklist is complete, this repository is a development preview, not a verified teaching resource.
 
@@ -26,11 +26,11 @@ Local checks cover Node tests, content schema, dependency/licence policy and a s
 
 ## Privacy and safety
 
-No accounts, ads, analytics, tracking, chat, cloud profiles or third-party runtime requests. Progress and nickname are stored locally in the browser. A parent/teacher should supervise young children. Educational aid is provided as-is and does not replace a teacher.
+No accounts, ads, analytics, tracking, chat, cloud profiles or third-party runtime requests. Progress, nickname and typing lesson completion are stored locally in the browser. A parent/teacher should supervise young children. Educational aid is provided as-is and does not replace a teacher.
 
 ## Typography and typing
 
-Noto Sans Devanagari 2.007 is bundled locally under SIL OFL 1.1. The Nepali Romanized keyboard preview reimplements the MPP/LTK Keyman 1.0.0 base and Shift layers; see docs/KEYBOARD_LAYOUTS.md and THIRD_PARTY_NOTICES.md. Human language and typist review remain required.
+Noto Sans Devanagari 2.007 is bundled locally under SIL OFL 1.1. The Nepali Romanized keyboard preview reimplements the MPP/LTK Keyman 1.0.0 base and Shift layers; four progressive practice lessons are included. See docs/KEYBOARD_LAYOUTS.md and THIRD_PARTY_NOTICES.md. Human language and typist review remain required.
 
 ## Licensing
 
