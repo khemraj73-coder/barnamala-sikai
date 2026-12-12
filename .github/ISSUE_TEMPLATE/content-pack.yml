@@ -1,0 +1,11 @@
+name: Content pack proposal
+description: Propose a language or learning content pack
+body:
+  - type: input
+    id: language
+    attributes: { label: Language and locale code }
+    validations: { required: true }
+  - type: textarea
+    id: review
+    attributes: { label: Native-speaker reviewer and licence/provenance }
+    validations: { required: true }
