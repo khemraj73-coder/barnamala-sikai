@@ -1,0 +1,33 @@
+appId: np.khemraj.barnamalasikai
+productName: Barnamala Sikai
+directories:
+  output: release
+files:
+  - desktop/main.cjs
+  - index.html
+  - privacy.html
+  - manifest.webmanifest
+  - src/**/*
+  - content/**/*
+  - service-worker.js
+  - package.json
+asar: true
+compression: maximum
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  artifactName: Barnamala-Sikai-Setup-${version}-x64.${ext}
+nsis:
+  oneClick: false
+  perMachine: false
+  allowElevation: true
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: वर्णमाला सिकाइ
+  deleteAppDataOnUninstall: false
+  runAfterFinish: true
+  installerLanguages:
+    - en_US
