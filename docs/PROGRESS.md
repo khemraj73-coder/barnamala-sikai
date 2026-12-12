@@ -9,25 +9,25 @@
 - [~] Phase 5 — source-attributed LTK Romanized base-layer keyboard preview, physical key conversion and on-screen keyboard implemented; shift layers, Traditional layout, transliteration and native typist sign-off remain open.
 - [x] Phase 6 — local progress, arithmetic parent gate, nickname, scoped data deletion, theme/language controls and accessibility basics.
 - [x] Phase 7 — print view containing only verified content.
-- [~] Phase 8 — PWA manifest, local Noto font, icon, same-origin offline cache and Pages artifact workflow. Deployment remains blocked until Pages is enabled.
-- [~] Phase 9 — unit/content/licence/security checks plus Playwright browser smoke tests added to CI; latest browser run pending. Manual network, accessibility, child-safety and legal audits remain incomplete.
-- [x] Phase 10 — contribution paths, content review guidance, release checklist and Pages setup documentation.
+- [~] Phase 8 — PWA manifest, locally bundled Noto font, icon, same-origin offline cache and privacy page are in the Pages artifact. Deployment remains blocked until Pages is enabled.
+- [~] Phase 9 — unit/content/licence/security checks and Chromium Playwright smoke tests pass in CI; real-device iOS/Android, screen-reader, print and manual audits remain incomplete.
+- [x] Phase 10 — contribution paths, review guidance, release checklist and Pages setup documentation.
 
-## Verified work in this update
-- Noto Sans Devanagari variable font v2.007 is bundled from Google Fonts, with its SIL OFL 1.1 licence and provenance. It is loaded locally and precached by the service worker.
-- Starter word categories were corrected and simple English glosses added.
-- Romanized QWERTY base-layer mapping is sourced from the Language Technology Kendra published chart. Unit tests and a Chromium browser smoke suite were added.
-- All seed entries remain verified=false and reviewer=null. No human approval has been fabricated.
+## Verified automation
+- GitHub Actions CI run #96 passed: npm run check, JavaScript syntax check, Playwright Chromium smoke tests and font/privacy page checks.
+- The browser suite verified homepage rendering, language/theme controls, local font HTTP 200, Romanized conversion, safe hiding of unreviewed content, module navigation, no third-party browser requests and the standalone privacy page.
+- Font v2.007 is bundled from Google Fonts with its SIL OFL 1.1 licence and local/offline loading.
+- Starter categories and number names/glosses were corrected/added. All 49 letters, 10 digits and 30 words remain verified=false and reviewer=null.
+- Human review requests are tracked in GitHub issues #1 (Nepali content and keyboard) and #2 (Pages enablement).
 
-## Release blockers (not waived)
+## Remaining release blockers
 - [ ] Native-speaker review of 49 letters, 10 digits and 30 words; verify teaching order, spellings, glosses and child suitability.
-- [ ] Native Nepali typist review of the complete Romanized mapping; shift layer and Traditional layout are not yet included.
-- [ ] Browser smoke suite must pass in GitHub Actions; then conduct real-device iOS Safari, Android Chrome, screen-reader, print and responsive checks.
-- [ ] GitHub Pages must be enabled with GitHub Actions as source; previous deployment returned HTTP 404 because Pages was disabled.
-- [ ] Offline install/update must be tested on deployed HTTPS site.
-- [ ] Human accessibility, child-safety, privacy, legal/licence and name/trademark review.
+- [ ] Native Nepali typist review of the complete Romanized mapping; shift layer and Traditional layout are not included.
+- [ ] Enable GitHub Pages with GitHub Actions as source, rerun deployment, and verify the published HTTPS URL. Previous deployment returned HTTP 404 because Pages was disabled.
+- [ ] Real-device iOS Safari, Android Chrome, Firefox, screen-reader, print, offline install/update and accessibility checks.
+- [ ] Human child-safety, privacy, legal/licence and name/trademark review.
 
 ## Safety and truthfulness
-No seed item was promoted by automation. No runtime dependency, analytics, tracking, account, ad, external image, or remote font was introduced. The Noto font is locally bundled under OFL 1.1. Playwright is a CI-only dev tool. Speech is optional and uses an installed Nepali device voice only when available. Progress and nickname remain in browser-local storage.
+No seed item was promoted by automation. No runtime dependency, analytics, tracking, account, ad, external image or remote font was introduced. The Noto font is local under OFL 1.1. Playwright is CI-only. Optional speech uses the browser/device speech engine; its privacy behavior depends on the device. Progress and nickname remain in browser-local storage.
 
-The core product experience and initial keyboard preview are implemented, but content approval, full keyboard coverage, manual audits and Pages activation remain release gates. This is not yet a verified teaching resource or v1.0 release.
+The implementation and CI smoke tests are in place, but content approval, full keyboard coverage, manual device audits and Pages activation remain release gates. This is not yet a verified teaching resource or v1.0 release.
