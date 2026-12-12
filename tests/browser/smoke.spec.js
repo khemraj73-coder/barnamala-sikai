@@ -139,5 +139,5 @@ test("learning cards prefer bundled Nepali audio clips",async({page})=>{
   await page.locator(".learn-card").first().click();
   await page.locator("#speak").click();
   await expect.poll(()=>page.evaluate(()=>window.__audioSource)).toContain("swar-1.wav");
-  await expect(page.locator("#voice-note")).toContainText("Playing bundled Nepali audio");
+  await expect(page.locator("#voice-note")).toContainText("नेपाली अडियो चल्दैछ");
 });
