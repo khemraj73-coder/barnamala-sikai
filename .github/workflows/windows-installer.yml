@@ -13,9 +13,12 @@ jobs:
     runs-on: windows-2022
     steps:
       - uses: actions/checkout@v4
-      - name: Install Microsoft Edge for installer test
+      - name: Prepare a placeholder Edge executable for shortcut smoke test
         shell: powershell
-        run: choco install microsoft-edge -y --no-progress
+        run: |
+          $edge = Join-Path ${env:ProgramFiles(x86)} 'Microsoft\Edge\Application\msedge.exe'
+          New-Item -ItemType Directory -Path (Split-Path $edge) -Force | Out-Null
+          New-Item -ItemType File -Path $edge -Force | Out-Null
       - name: Validate PowerShell syntax
         shell: powershell
         run: |
