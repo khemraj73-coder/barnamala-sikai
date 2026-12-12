@@ -415,210 +415,245 @@
       "value": "आमा",
       "category": "family",
       "verified": false,
-      "reviewer": null
+      "reviewer": null,
+      "meaningEn": "mother"
     },
     {
       "id": "word-02",
       "value": "बुबा",
-      "category": "home",
+      "category": "family",
       "verified": false,
-      "reviewer": null
+      "reviewer": null,
+      "meaningEn": "father"
     },
     {
       "id": "word-03",
       "value": "घर",
-      "category": "nature",
+      "category": "home",
       "verified": false,
-      "reviewer": null
+      "reviewer": null,
+      "meaningEn": "house"
     },
     {
       "id": "word-04",
       "value": "पानी",
-      "category": "fruits",
+      "category": "nature",
       "verified": false,
-      "reviewer": null
+      "reviewer": null,
+      "meaningEn": "water"
     },
     {
       "id": "word-05",
       "value": "फल",
-      "category": "animals",
+      "category": "food",
       "verified": false,
-      "reviewer": null
+      "reviewer": null,
+      "meaningEn": "fruit"
     },
     {
       "id": "word-06",
       "value": "स्याउ",
-      "category": "school",
+      "category": "food",
       "verified": false,
-      "reviewer": null
+      "reviewer": null,
+      "meaningEn": "apple"
     },
     {
       "id": "word-07",
       "value": "केरा",
-      "category": "body",
+      "category": "food",
       "verified": false,
-      "reviewer": null
+      "reviewer": null,
+      "meaningEn": "banana"
     },
     {
       "id": "word-08",
       "value": "आँप",
-      "category": "family",
+      "category": "food",
       "verified": false,
-      "reviewer": null
+      "reviewer": null,
+      "meaningEn": "mango"
     },
     {
       "id": "word-09",
       "value": "कुकुर",
-      "category": "home",
+      "category": "animals",
       "verified": false,
-      "reviewer": null
+      "reviewer": null,
+      "meaningEn": "dog"
     },
     {
       "id": "word-10",
       "value": "बिरालो",
-      "category": "nature",
+      "category": "animals",
       "verified": false,
-      "reviewer": null
+      "reviewer": null,
+      "meaningEn": "cat"
     },
     {
       "id": "word-11",
       "value": "गाई",
-      "category": "fruits",
+      "category": "animals",
       "verified": false,
-      "reviewer": null
+      "reviewer": null,
+      "meaningEn": "cow"
     },
     {
       "id": "word-12",
       "value": "घोडा",
       "category": "animals",
       "verified": false,
-      "reviewer": null
+      "reviewer": null,
+      "meaningEn": "horse"
     },
     {
       "id": "word-13",
       "value": "हात्ती",
-      "category": "school",
+      "category": "animals",
       "verified": false,
-      "reviewer": null
+      "reviewer": null,
+      "meaningEn": "elephant"
     },
     {
       "id": "word-14",
       "value": "माछा",
-      "category": "body",
+      "category": "animals",
       "verified": false,
-      "reviewer": null
+      "reviewer": null,
+      "meaningEn": "fish"
     },
     {
       "id": "word-15",
       "value": "चरा",
-      "category": "family",
+      "category": "animals",
       "verified": false,
-      "reviewer": null
+      "reviewer": null,
+      "meaningEn": "bird"
     },
     {
       "id": "word-16",
       "value": "फूल",
-      "category": "home",
+      "category": "nature",
       "verified": false,
-      "reviewer": null
+      "reviewer": null,
+      "meaningEn": "flower"
     },
     {
       "id": "word-17",
       "value": "रुख",
       "category": "nature",
       "verified": false,
-      "reviewer": null
+      "reviewer": null,
+      "meaningEn": "tree"
     },
     {
       "id": "word-18",
       "value": "घाम",
-      "category": "fruits",
+      "category": "nature",
       "verified": false,
-      "reviewer": null
+      "reviewer": null,
+      "meaningEn": "sunlight"
     },
     {
       "id": "word-19",
       "value": "चन्द्रमा",
-      "category": "animals",
+      "category": "sky",
       "verified": false,
-      "reviewer": null
+      "reviewer": null,
+      "meaningEn": "moon"
     },
     {
       "id": "word-20",
       "value": "तारा",
-      "category": "school",
+      "category": "sky",
       "verified": false,
-      "reviewer": null
+      "reviewer": null,
+      "meaningEn": "star"
     },
     {
       "id": "word-21",
       "value": "किताब",
-      "category": "body",
+      "category": "school",
       "verified": false,
-      "reviewer": null
+      "reviewer": null,
+      "meaningEn": "book"
     },
     {
       "id": "word-22",
       "value": "कलम",
-      "category": "family",
+      "category": "school",
       "verified": false,
-      "reviewer": null
+      "reviewer": null,
+      "meaningEn": "pen"
     },
     {
       "id": "word-23",
       "value": "विद्यालय",
-      "category": "home",
+      "category": "school",
       "verified": false,
-      "reviewer": null
+      "reviewer": null,
+      "meaningEn": "school"
     },
     {
       "id": "word-24",
       "value": "झोला",
-      "category": "nature",
+      "category": "school",
       "verified": false,
-      "reviewer": null
+      "reviewer": null,
+      "meaningEn": "bag"
     },
     {
       "id": "word-25",
       "value": "आँखा",
-      "category": "fruits",
+      "category": "body",
       "verified": false,
-      "reviewer": null
+      "reviewer": null,
+      "meaningEn": "eye"
     },
     {
       "id": "word-26",
       "value": "कान",
-      "category": "animals",
+      "category": "body",
       "verified": false,
-      "reviewer": null
+      "reviewer": null,
+      "meaningEn": "ear"
     },
     {
       "id": "word-27",
       "value": "नाक",
-      "category": "school",
+      "category": "body",
       "verified": false,
-      "reviewer": null
+      "reviewer": null,
+      "meaningEn": "nose"
     },
     {
       "id": "word-28",
       "value": "हात",
       "category": "body",
       "verified": false,
-      "reviewer": null
+      "reviewer": null,
+      "meaningEn": "hand"
     },
     {
       "id": "word-29",
       "value": "खुट्टा",
-      "category": "family",
+      "category": "body",
       "verified": false,
-      "reviewer": null
+      "reviewer": null,
+      "meaningEn": "leg"
     },
     {
       "id": "word-30",
       "value": "बल",
-      "category": "home",
+      "category": "play",
       "verified": false,
-      "reviewer": null
+      "reviewer": null,
+      "meaningEn": "ball"
     }
-  ]
+  ],
+  "review": {
+    "status": "pending-native-speaker-review",
+    "machineReviewedOn": "2026-12-12",
+    "machineReviewNote": "Obvious category mismatches corrected and simple English glosses added. Not a human linguistic approval; all entries remain hidden."
+  }
 }
