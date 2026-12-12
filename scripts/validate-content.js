@@ -1,0 +1,3 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Khemraj Bhattarai
+import {readFile} from "node:fs/promises";import {validatePack} from "../src/core/content.js";const p=JSON.parse(await readFile(new URL("../content/ne/starter.json",import.meta.url),"utf8"));const e=validatePack(p);if(e.length){console.error(e.join("\n"));process.exitCode=1}else{const all=[...p.letters,...p.numbers,...p.words];if(all.some(x=>x.verified||x.reviewer!==null)){console.error("Seed content must remain unverified");process.exitCode=1}else console.log(`Valid: ${p.letters.length} letters, ${p.numbers.length} digits, ${p.words.length} words; hidden pending review.`)}
