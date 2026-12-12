@@ -22,7 +22,7 @@ Then open http://localhost:8000. A local HTTP server is required for module impo
 
     npm run check
 
-The checks cover Node tests, content schema, dependency/licence policy and a static privacy/security scan.
+Local checks cover Node tests, content schema, dependency/licence policy and a static privacy/security scan. GitHub Actions also installs Playwright temporarily and runs Chromium smoke tests.
 
 ## Privacy and safety
 
