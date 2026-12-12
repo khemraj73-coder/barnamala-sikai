@@ -76,3 +76,24 @@ test("Continue resumes the last completed learning module",async({page})=>{
   await expect(page.locator("#activity-view")).toHaveClass(/active/);
   await expect(page.locator("#activity-title")).toContainText("वर्णमाला");
 });
+
+test("progressive game levels and parent weekly report work locally",async({page})=>{
+  await page.goto("/");
+  await page.evaluate(()=>localStorage.setItem("barnamala-sikai:gameStats",JSON.stringify({correct:6,wrong:2,streak:2,bestStreak:4})));
+  await page.locator('.module-card[data-view="games"]').click();
+  await expect(page.locator("#game-level option")).toHaveCount(3);
+  await expect(page.locator("#game-level")).toHaveValue("letters");
+  await expect(page.locator("#quiz-listen")).toBeVisible();
+  await page.locator("#back-home").click();
+  await page.locator("#parent-open").click();
+  const question=await page.locator("#gate-form label").textContent();
+  const [a,b]=question.match(/\d+/g).map(Number);
+  await page.locator("#gate-answer").fill(String(a+b));
+  await page.locator("#gate-form button").click();
+  await expect(page.locator(".weekly-report .report-day")).toHaveCount(7);
+  await expect(page.locator("#daily-goal")).toHaveValue("5");
+  await page.locator("#daily-goal").fill("7");
+  await page.locator("#nickname-form button").click();
+  await expect(page.locator("#daily-goal")).toHaveValue("7");
+  await expect(page.locator("#print-report")).toBeVisible();
+});
