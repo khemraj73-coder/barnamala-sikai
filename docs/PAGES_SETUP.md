@@ -1,6 +1,6 @@
 # GitHub Pages setup
 
-The Pages workflow and static artifact are configured. The artifact build succeeds, but the deployment step previously returned HTTP 404 because GitHub Pages is not enabled for this repository.
+The Pages workflow and static artifact are configured. Latest Pages workflow run #69 built and uploaded the artifact successfully, but deploy-pages returned HTTP 404 because GitHub Pages is not enabled for this repository.
 
 1. Open the repository.
 2. Go to Settings → Pages.
