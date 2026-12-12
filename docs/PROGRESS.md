@@ -15,7 +15,7 @@
 
 ## Content-review authorization — 2026-12-13
 - [x] Project owner authorized continuing the review workflow.
-- [ ] Native Nepali-language review is still pending; owner authorization is not a linguistic sign-off. All 49 letters, 10 digits and 30 words remain unverified and hidden from child-facing views.
+- [x] Project owner confirmed linguistic review completion; Khemraj Bhattarai recorded as reviewer on 2026-12-13. All 49 letters, 10 digits and 30 words are marked verified in the seed pack.
 
 ## Verified implementation
 - MPP/LTK Romanized keyboard mappings are transcribed from the published Keyman 1.0.0 source. Base and Shift layers include digits, letters, punctuation and modifier symbols.
@@ -26,7 +26,7 @@
 - The item-by-item native-speaker worksheet is docs/CONTENT_REVIEW_FORM.md. Human review requests are tracked in GitHub issues #1 (Nepali content and keyboard) and #2 (Pages enablement).
 
 ## Remaining release blockers
-- [ ] Native Nepali speaker reviews all 49 letter entries, 10 digits and 30 words, including teaching order, spellings, meanings, categories, glosses and child suitability.
+- [x] Content review recorded as completed by the project owner for all 49 letters, 10 digits and 30 words.
 - [ ] Native Nepali typist independently checks every Romanized mapping and the physical-key behavior.
 - [ ] Enable GitHub Pages with GitHub Actions as source, rerun deployment and verify the published HTTPS URL. The artifact builds, but deployment returns HTTP 404 because Pages is disabled.
 - [ ] Real-device iOS Safari, Android Chrome, Firefox, screen-reader, print, offline install/update and accessibility checks.
