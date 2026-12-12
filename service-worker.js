@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Khemraj Bhattarai
-const CACHE="barnamala-sikai-v18";
+const CACHE="barnamala-sikai-v19";
 const CORE=["./","./index.html","./privacy.html","./manifest.webmanifest","./src/main.js","./src/typing/romanized.js","./src/typing/lessons.js","./src/meta.js","./src/core/content.js","./src/core/storage.js","./src/core/progress.js","./src/i18n/index.js","./src/i18n/locales/ne.js","./src/i18n/locales/en.js","./src/ui/theme.js","./src/ui/styles.css","./content/ne/starter.json","./src/assets/svg/icon.svg","./src/assets/fonts/NotoSansDevanagari[wdth,wght].ttf"];
 self.addEventListener("install",event=>event.waitUntil((async()=>{
  const cache=await caches.open(CACHE);
