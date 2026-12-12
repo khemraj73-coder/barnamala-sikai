@@ -8,7 +8,7 @@ The PowerShell installer creates Start Menu and Desktop shortcuts that launch th
 2. Open PowerShell in the extracted folder.
 3. Run: `powershell -ExecutionPolicy Bypass -File .\platforms\windows\Install-BarnamalaSikai.ps1`
 4. Open the shortcut once while online. The service worker then caches the app shell and learning pack for offline use.
-5. To create shortcuts for every Windows account, run PowerShell as Administrator and add `-AllUsers`.
+5. To create shortcuts for every Windows account, run PowerShell as Administrator and add `-AllUsers` to the PowerShell script.\n6. To remove the shortcuts later, run `Uninstall-BarnamalaSikai.bat`. This does not erase browser data or offline cache.
 
 ## Android
 
