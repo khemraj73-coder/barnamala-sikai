@@ -19,7 +19,7 @@ test("home renders, language and theme controls work, and keyboard practice conv
   await expect(page.locator("#roman-output")).toHaveText("ासदउगह");
   await page.locator("#roman-clear").click();
   await page.locator("#roman-shift").click();
-  await page.locator("#roman-input").fill("asdfgh");
+  for(const key of ["a","s","d","f","g","h"])await page.locator('[data-roman-key="'+key+'"]').click();
   await expect(page.locator("#roman-output")).toHaveText("आशधऊघअ");
   await page.locator("#roman-clear").click();
   await expect(page.locator("#roman-output")).toBeEmpty();
