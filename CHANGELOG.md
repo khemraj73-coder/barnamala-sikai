@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+- Recorded completed owner-reported linguistic review for all 89 Nepali starter entries; reviewer metadata set to Khemraj Bhattarai.
+
+
+## Unreleased
 - Recorded project-owner authorization to continue the Nepali content-review workflow; human linguistic approval remains pending and seed entries remain unverified.
 
 
