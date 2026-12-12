@@ -1,0 +1,11 @@
+name: Missing translation
+description: Report a missing or unclear UI translation
+body:
+  - type: input
+    id: key
+    attributes: { label: Translation key }
+    validations: { required: true }
+  - type: textarea
+    id: suggestion
+    attributes: { label: Suggested translation and explanation }
+    validations: { required: true }
