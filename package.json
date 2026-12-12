@@ -1,6 +1,6 @@
 {
   "name": "barnamala-sikai",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "private": true,
   "type": "module",
   "description": "Privacy-first Nepali learning and games PWA",
@@ -12,6 +12,57 @@
     "check:licenses": "node scripts/check-licenses.js",
     "check:security": "node scripts/check-security.js",
     "check": "npm test && npm run validate:content && npm run check:licenses && npm run check:security",
-    "test:browser": "playwright test"
+    "test:browser": "playwright test",
+    "desktop:start": "electron .",
+    "desktop:dist": "electron-builder --win nsis --x64"
+  },
+  "main": "desktop/main.cjs",
+  "devDependencies": {
+    "electron": "35.7.5",
+    "electron-builder": "26.0.12"
+  },
+  "build": {
+    "appId": "np.khemraj.barnamalasikai",
+    "productName": "Barnamala Sikai",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "desktop/main.cjs",
+      "index.html",
+      "privacy.html",
+      "manifest.webmanifest",
+      "src/**/*",
+      "content/**/*",
+      "service-worker.js",
+      "package.json"
+    ],
+    "asar": true,
+    "compression": "maximum",
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "Barnamala-Sikai-Setup-${version}-x64.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "वर्णमाला सिकाइ",
+      "deleteAppDataOnUninstall": false,
+      "runAfterFinish": true,
+      "installerLanguages": [
+        "en_US"
+      ]
+    }
   }
 }
