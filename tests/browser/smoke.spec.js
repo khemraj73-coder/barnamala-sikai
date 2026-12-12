@@ -17,7 +17,7 @@ test("home renders, language and theme controls work, and keyboard practice conv
   await page.locator("#roman-clear").click();
   await expect(page.locator("#roman-output")).toBeEmpty();
   await page.locator("#back-home").click();
-  await page.locator('[data-view="alphabet"]').click();
+  await page.locator('.module-card[data-view="alphabet"]').click();
   await expect(page.locator(".empty-state")).toBeVisible();
   await expect(page.locator(".empty-state")).toContainText("human review");
   expect(external).toEqual([]);
