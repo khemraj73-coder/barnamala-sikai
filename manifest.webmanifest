@@ -1,0 +1,12 @@
+{
+  "id": "barnamala-sikai",
+  "name": "Barnamala Sikai — वर्णमाला सिकाइ",
+  "short_name": "वर्णमाला सिकाइ",
+  "lang": "ne",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff2d9",
+  "theme_color": "#fff2d9",
+  "icons": []
+}
