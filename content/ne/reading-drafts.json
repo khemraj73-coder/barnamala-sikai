@@ -19,7 +19,9 @@
           "question": "रामले के रोप्यो?",
           "answer": "बीउ"
         }
-      ]
+      ],
+      "verified": false,
+      "reviewer": null
     },
     {
       "id": "story-02",
@@ -36,7 +38,9 @@
           "question": "पेन्सिल कहाँ भेटियो?",
           "answer": "किताबमुनि"
         }
-      ]
+      ],
+      "verified": false,
+      "reviewer": null
     },
     {
       "id": "story-03",
@@ -53,7 +57,9 @@
           "question": "मिनाले फूलमा के हाली?",
           "answer": "पानी"
         }
-      ]
+      ],
+      "verified": false,
+      "reviewer": null
     },
     {
       "id": "story-04",
@@ -70,7 +76,9 @@
           "question": "साथीहरूले के खेले?",
           "answer": "बल"
         }
-      ]
+      ],
+      "verified": false,
+      "reviewer": null
     },
     {
       "id": "story-05",
@@ -87,7 +95,9 @@
           "question": "चराले गुँड कहाँ बनायो?",
           "answer": "रूखमा"
         }
-      ]
+      ],
+      "verified": false,
+      "reviewer": null
     }
   ],
   "rhymes": [
@@ -99,7 +109,9 @@
         "ज्ञानको मीठो खानी।",
         "पढ्दै जाऊँ हाँसीखुसी,",
         "बढ्छ मेरो ज्ञानी।"
-      ]
+      ],
+      "verified": false,
+      "reviewer": null
     },
     {
       "id": "rhyme-02",
@@ -109,7 +121,9 @@
         "चरा आयो डालमा।",
         "फूल हाँस्यो बारीमा,",
         "खुसी छ संसारमा।"
-      ]
+      ],
+      "verified": false,
+      "reviewer": null
     },
     {
       "id": "rhyme-03",
@@ -119,7 +133,9 @@
         "हात धुने बानी।",
         "सफा राखौँ हात,",
         "स्वस्थ रहौँ साथी।"
-      ]
+      ],
+      "verified": false,
+      "reviewer": null
     },
     {
       "id": "rhyme-04",
@@ -129,7 +145,9 @@
         "पहेंलो फूल छेउमा।",
         "सुगन्ध फैलाउँदै,",
         "हाँस्छन् सबै फूल।"
-      ]
+      ],
+      "verified": false,
+      "reviewer": null
     },
     {
       "id": "rhyme-05",
@@ -139,7 +157,9 @@
         "सबै मिलेर खेलौँ।",
         "एकअर्कालाई माया,",
         "हाँसीखुसी बसौँ।"
-      ]
+      ],
+      "verified": false,
+      "reviewer": null
     }
   ],
   "review": {
