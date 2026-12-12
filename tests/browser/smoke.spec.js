@@ -130,7 +130,7 @@ test("speech button falls back to device speech when bundled audio cannot play",
 
 test("learning cards prefer bundled Nepali audio clips",async({page})=>{
   await page.addInitScript(()=>{
-    class MockAudio{constructor(src){window.__audioSource=src;}addEventListener(){}pause(){}play(){return Promise.resolve();}}
+    class MockAudio{constructor(src){window.__audioSource=src;}addEventListener(name,callback){if(name==="playing")callback();}pause(){}play(){return Promise.resolve();}}
     Object.defineProperty(window,"Audio",{value:MockAudio});
   });
   await page.goto("/");
