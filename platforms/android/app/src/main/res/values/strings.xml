@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">वर्णमाला सिकाइ</string>
+    <string name="load_error">सिकाइ सामग्री खोल्न सकिएन। कृपया एप बन्द गरेर फेरि खोल्नुहोस्।</string>
+    <string name="retry">फेरि प्रयास गर्नुहोस्</string>
+</resources>
