@@ -141,3 +141,15 @@ test("learning cards prefer bundled Nepali audio clips",async({page})=>{
   await expect.poll(()=>page.evaluate(()=>window.__audioSource)).toContain("swar-1.wav");
   await expect(page.locator("#voice-note")).toContainText("नेपाली अडियो चल्दैछ");
 });
+
+test("both pages ship a same-origin content security policy",async({page})=>{
+  await page.goto("/");
+  const appCsp=await page.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute("content");
+  expect(appCsp).toContain("default-src 'self'");
+  expect(appCsp).toContain("script-src 'self'");
+  expect(appCsp).toContain("connect-src 'self'");
+  await page.goto("/privacy.html");
+  const privacyCsp=await page.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute("content");
+  expect(privacyCsp).toContain("default-src 'self'");
+  expect(privacyCsp).toContain("script-src 'self'");
+});

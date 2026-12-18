@@ -2,3 +2,12 @@ node_modules/
 .DS_Store
 coverage/
 *.log
+release/
+_site/
+.cache/
+platforms/android/.gradle/
+platforms/android/build/
+platforms/android/app/build/
+platforms/android/local.properties
+*.apk
+*.aab
