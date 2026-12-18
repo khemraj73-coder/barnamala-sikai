@@ -3,7 +3,10 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['platforms/android/**','.github/workflows/android-apk.yml']
+    paths:
+      - 'platforms/android/**'
+      - 'package.json'
+      - '.github/workflows/android-apk.yml'
 permissions:
   contents: read
 jobs:
@@ -11,19 +14,73 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - name: Build debug APK
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install Piper system dependency
+        run: sudo apt-get update && sudo apt-get install -y espeak-ng
+      - name: Install Piper TTS
+        run: python -m pip install --disable-pip-version-check "piper-tts==1.3.0"
+      - name: Generate verified offline Nepali audio
+        run: python scripts/generate-audio.py
+      - name: Configure release signing
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            printf '%s' "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/barnamala-release.keystore"
+            echo "ANDROID_KEYSTORE_FILE=$RUNNER_TEMP/barnamala-release.keystore" >> "$GITHUB_ENV"
+          else
+            echo "No signing secrets configured; the release APK will be unsigned."
+          fi
+      - name: Build debug and release APKs
         working-directory: platforms/android
-        run: gradle --no-daemon assembleDebug
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: gradle --no-daemon assembleDebug assembleRelease
+      - name: Verify the APK is a complete offline package
+        run: |
+          APK=platforms/android/app/build/outputs/apk/debug/app-debug.apk
+          unzip -l "$APK" | grep -q "assets/index.html" || { echo "assets/index.html missing"; exit 1; }
+          unzip -l "$APK" | grep -q "assets/src/main.js" || { echo "assets/src/main.js missing"; exit 1; }
+          unzip -l "$APK" | grep -q "assets/content/ne/starter.json" || { echo "starter content missing"; exit 1; }
+          unzip -l "$APK" | grep -q "assets/src/assets/audio/manifest.json" || { echo "offline audio missing"; exit 1; }
+          python - <<'PY'
+          import json, zipfile
+          apk = zipfile.ZipFile("platforms/android/app/build/outputs/apk/debug/app-debug.apk")
+          manifest = json.loads(apk.read("assets/src/assets/audio/manifest.json"))
+          files = manifest["files"]
+          assert len(files) == 89, f"expected 89 audio clips, got {len(files)}"
+          for path in files.values():
+              name = "assets/" + path.removeprefix("./")
+              assert name in apk.namelist(), f"missing {name}"
+          print(f"APK bundles the full offline PWA with {len(files)} audio clips")
+          PY
+      - name: Name release artifact
+        run: |
+          if [ -f platforms/android/app/build/outputs/apk/release/app-release.apk ]; then
+            cp platforms/android/app/build/outputs/apk/release/app-release.apk release-signed.apk
+          else
+            cp platforms/android/app/build/outputs/apk/release/app-release-unsigned.apk release-unsigned.apk
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: barnamala-sikai-android-debug-apk
           path: platforms/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: barnamala-sikai-android-release-apk
+          path: release-*.apk
           if-no-files-found: error
           retention-days: 30

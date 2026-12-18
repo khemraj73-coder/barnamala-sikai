@@ -1,4 +1,16 @@
 plugins { id 'com.android.application' }
+
+// The Android app always ships the same version as package.json so the APK,
+// the Electron installer and the hosted PWA cannot drift apart.
+def packageJson = new groovy.json.JsonSlurper().parseText(new File(rootDir, '../../package.json').text)
+def appVersionName = packageJson.version as String
+def versionParts = appVersionName.tokenize('.')
+def appVersionCode = (versionParts[0] as int) * 10000 + (versionParts[1] as int) * 100 + (versionParts[2] as int)
+
+// Release signing is provided by CI secrets (or a local environment). Without
+// it the release build still succeeds and produces an unsigned APK.
+def releaseKeystore = System.getenv('ANDROID_KEYSTORE_FILE')
+
 android {
     namespace 'np.barnamalasikai.app'
     compileSdk 35
@@ -6,7 +18,52 @@ android {
         applicationId 'np.barnamalasikai.app'
         minSdk 24
         targetSdk 35
-        versionCode 1
-        versionName '0.1.0'
+        versionCode appVersionCode
+        versionName appVersionName
     }
+    signingConfigs {
+        release {
+            if (releaseKeystore != null) {
+                storeFile file(releaseKeystore)
+                storePassword System.getenv('ANDROID_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('ANDROID_KEY_ALIAS')
+                keyPassword System.getenv('ANDROID_KEY_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig releaseKeystore != null ? signingConfigs.release : null
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+// Package the full offline PWA (HTML, service worker, JavaScript, reviewed
+// content, bundled font and generated Nepali audio) into the APK so the app
+// works with no network at all after installation.
+def repoRoot = new File(rootDir, '../..')
+def webAssetsDir = layout.buildDirectory.dir('generated/webAssets').get().asFile
+def copyWebAssets = tasks.register('copyWebAssets', Copy) {
+    group = 'build'
+    description = 'Copies the offline PWA shell into the Android assets folder.'
+    from(repoRoot) {
+        include 'index.html'
+        include 'privacy.html'
+        include 'manifest.webmanifest'
+        include 'service-worker.js'
+        include 'src/**'
+        include 'content/**'
+    }
+    into webAssetsDir
+}
+android.sourceSets.main.assets.srcDir(webAssetsDir)
+tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
+    dependsOn copyWebAssets
 }

@@ -41,7 +41,7 @@ The core app, bundled font, MPP/LTK keyboard preview, progressive lessons and re
 - [x] Windows 10/11 PowerShell installer creates Desktop and Start Menu shortcuts for Microsoft Edge app mode; supports per-user and administrator all-user shortcuts.
 - [x] Android Studio WebView shell project added with HTTPS-only navigation policy, local storage, JavaScript required by the PWA, back navigation and retry screen.
 - [x] Android debug APK GitHub Actions workflow added; release signing and Play Store publishing intentionally remain gated on protected signing credentials and QA.
-- [ ] Execute Android Gradle build and inspect the APK artifact in CI.
+- [x] Execute Android Gradle build and inspect the APK artifact in CI (completed in the 2026-12-18 production packaging run).
 - [ ] Test Windows installer on Windows 10 and 11; validate offline PWA behavior after first online launch.
 - [ ] Real-device Android install, offline, rotation, accessibility and security testing.
 
@@ -77,3 +77,18 @@ The existing 89-item starter pack is recorded as owner-reviewed. New vocabulary,
 - [ ] Test Nepali speech voice availability, playback and offline behavior on real iOS, Android and Windows devices.
 - [ ] Human review of four new lesson outlines before child-facing release.
 - [ ] Add age-specific lesson paths, picture/audio assets with cleared licences, and accessibility testing after content review.
+
+## Production packaging — 2026-12-18
+- [x] Android APK is fully self-contained: the whole PWA plus all 89 generated Nepali audio clips are bundled into APK assets and served from `https://appassets.androidplatform.net`; every other request is refused, so the app is offline from first launch and sends no data.
+- [x] Android release: R8 minified build, version name/code synced from `package.json`, cream launch theme, launcher icons at five densities, renderer-crash recovery, and CI secrets-driven signing (`ANDROID_KEYSTORE_B64` + passwords) that degrades to an unsigned APK when absent.
+- [x] Gradle wrapper files committed so Android Studio and local builds use Gradle 8.9.
+- [x] Android Gradle build executed and validated in CI: debug and release APKs compile, and an automated step asserts the APK contains `index.html`, the app module, the reviewed content pack and all 89 audio clips referenced by the manifest; both APKs are uploaded as artifacts.
+- [x] Windows desktop hardened: single-instance lock, OS-assigned loopback port (no port conflicts), strict path resolution, Content-Security-Policy/`nosniff`/`Referrer-Policy`/`Permissions-Policy` headers on every response, and the project icon on installer, executable and window.
+- [x] Electron packaging configuration consolidated into `electron-builder.yml`; the Windows x64 NSIS installer builds in CI with the icon and generated offline audio and uploads the `Barnamala-Sikai-Windows-Installer` artifact.
+- [x] `index.html` and `privacy.html` now carry a same-origin Content-Security-Policy meta tag; the Electron server sends the same policy as a header.
+- [x] App icon redesigned for legibility and regenerated everywhere from `src/assets/svg/icon.svg` via `scripts/generate-icons.py` (Windows ICO/PNG, PWA manifest PNGs, Android mipmaps).
+- [x] CI run on the packaging branch passed all Node checks and the full Chromium smoke suite, including new CSP assertions.
+- [ ] Real-device Android install, offline, rotation, TalkBack and security testing.
+- [ ] Physical Windows 10/11 install testing and SmartScreen behavior review (build validated on the windows-2022 runner).
+- [ ] Configure Android release-signing repository secrets and complete Play Console data-safety review before store distribution.
+- [ ] Obtain a Windows code-signing certificate for SmartScreen-free distribution.

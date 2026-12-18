@@ -6,7 +6,6 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const HOST = "127.0.0.1";
-const PORT = 41735;
 const ROOT = app.getAppPath();
 const MIME = {
   ".html": "text/html; charset=utf-8",
@@ -23,16 +22,55 @@ const MIME = {
   ".wav": "audio/wav",
   ".ttf": "font/ttf",
   ".woff2": "font/woff2",
-  ".ico": "image/x-icon"
+  ".ico": "image/x-icon",
+  ".txt": "text/plain; charset=utf-8"
+};
+// Keep in sync with the Content-Security-Policy meta tags in index.html and
+// privacy.html: the app ships no third-party code, so everything is 'self'.
+const CSP = [
+  "default-src 'self'",
+  "script-src 'self'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data:",
+  "font-src 'self'",
+  "media-src 'self'",
+  "connect-src 'self'",
+  "manifest-src 'self'",
+  "worker-src 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'"
+].join("; ");
+const SECURITY_HEADERS = {
+  "Content-Security-Policy": CSP,
+  "X-Content-Type-Options": "nosniff",
+  "Referrer-Policy": "no-referrer",
+  "Permissions-Policy": "camera=(), microphone=(), geolocation=(), display-capture=()",
+  "Cache-Control": "no-cache"
 };
 
 let server;
 let mainWindow;
+let localOrigin;
+
+// A single installed copy owns the loopback server; a second launch just
+// focuses the existing window.
+const hasSingleInstanceLock = app.requestSingleInstanceLock();
+if (!hasSingleInstanceLock) {
+  app.quit();
+} else {
+  app.on("second-instance", () => {
+    if (mainWindow) {
+      if (mainWindow.isMinimized()) mainWindow.restore();
+      mainWindow.focus();
+    }
+  });
+}
 
 function startLocalServer() {
   return new Promise((resolve, reject) => {
     server = http.createServer((req, res) => {
-      if (req.headers.host !== HOST + ":" + PORT) {
+      if (req.headers.host !== HOST + ":" + server.address().port) {
         res.writeHead(403).end("Forbidden");
         return;
       }
@@ -42,12 +80,12 @@ function startLocalServer() {
       }
       let pathname;
       try {
-        pathname = decodeURIComponent(new URL(req.url, "http://" + HOST + ":" + PORT).pathname);
+        pathname = decodeURIComponent(new URL(req.url, "http://" + req.headers.host).pathname);
       } catch {
         res.writeHead(400).end("Bad request");
         return;
       }
-      if (pathname === "/") pathname = "/index.html";
+      if (pathname === "/" || pathname.endsWith("/")) pathname += "index.html";
       const file = path.resolve(ROOT, "." + pathname);
       if (file !== ROOT && !file.startsWith(ROOT + path.sep)) {
         res.writeHead(403).end("Forbidden");
@@ -59,19 +97,20 @@ function startLocalServer() {
           return;
         }
         res.writeHead(200, {
+          ...SECURITY_HEADERS,
           "Content-Type": MIME[path.extname(file).toLowerCase()] || "application/octet-stream",
-          "Content-Length": stat.size,
-          "X-Content-Type-Options": "nosniff",
-          "Referrer-Policy": "no-referrer",
-          "Cache-Control": "no-cache"
+          "Content-Length": stat.size
         });
         if (req.method === "HEAD") res.end();
         else fs.createReadStream(file).pipe(res);
       });
     });
     server.once("error", reject);
-    server.listen(PORT, HOST, () => {
+    // Port 0 asks the OS for a free loopback port so parallel copies or
+    // port conflicts can never block startup.
+    server.listen(0, HOST, () => {
       server.removeListener("error", reject);
+      localOrigin = "http://" + HOST + ":" + server.address().port;
       resolve();
     });
   });
@@ -86,16 +125,17 @@ async function createWindow() {
     show: false,
     autoHideMenuBar: true,
     backgroundColor: "#fff2d9",
+    icon: path.join(ROOT, "build", "icon.png"),
     webPreferences: {
       nodeIntegration: false,
       contextIsolation: true,
       sandbox: true,
       webSecurity: true,
-      allowRunningInsecureContent: false
+      allowRunningInsecureContent: false,
+      spellcheck: false
     }
   });
 
-  const localOrigin = "http://" + HOST + ":" + PORT;
   mainWindow.webContents.setWindowOpenHandler(({ url }) => {
     if (/^https:\/\//i.test(url)) shell.openExternal(url);
     return { action: "deny" };
@@ -109,6 +149,7 @@ async function createWindow() {
 }
 
 app.whenReady().then(async () => {
+  if (!hasSingleInstanceLock) return;
   try {
     await startLocalServer();
     await createWindow();

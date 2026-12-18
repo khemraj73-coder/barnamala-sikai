@@ -1,12 +1,47 @@
 # Changelog
 
-## Unreleased
+## 0.3.0 — 2026-12-18
+- Made the Android APK fully self-contained: the whole PWA (HTML, service worker, JavaScript, reviewed content, bundled font and all 89 generated Nepali audio clips) is packaged inside the APK and served from a local HTTPS origin, with every other network request refused — offline from the first launch.
+- Added Android release signing driven by CI secrets, R8/minified release builds, version sync from `package.json`, a cream launch theme, launcher icons and a renderer-crash recovery path.
+- Added Gradle wrapper files and APK content verification (offline shell + 89 audio clips) to the Android GitHub Actions workflow, which now uploads debug and release artifacts.
+- Hardened the Windows desktop app: single-instance lock, OS-assigned loopback port, strict path resolution, Content-Security-Policy and permissions headers on every response, and the project icon on installer, executable and window.
+- Consolidated the Electron packaging configuration into `electron-builder.yml` as the single source of truth.
+- Added a Content-Security-Policy meta tag to `index.html` and `privacy.html` so the hosted PWA runs with the same same-origin-only policy.
+- Redesigned the app icon for legibility (bold Devanagari letter over ruled lines) and generated the full icon set: SVG source, PNG/ICO for Windows, PNG icons for the PWA manifest and five Android densities.
+- Added `scripts/generate-icons.py` and the `npm run icons` script to regenerate every icon from the SVG source.
 - Recorded completed owner-reported linguistic review for all 89 Nepali starter entries; reviewer metadata set to Khemraj Bhattarai.
+- Recorded project-owner authorization to continue the Nepali content-review workflow; further content stays in draft until human review.
 
+## 0.2.10 — 2026-12-12
+- Packaged the generated offline Nepali audio into the Windows desktop installer workflow.
+- Served bundled WAV audio with the correct MIME type and kept the generated audio manifest compatible with the security scan.
 
-## Unreleased
-- Recorded project-owner authorization to continue the Nepali content-review workflow; human linguistic approval remains pending and seed entries remain unverified.
+## 0.2.9 — 2026-12-12
+- Added a reproducible offline Nepali audio pipeline (Piper Chitwan voice, CC0) generating 89 clips during Pages and installer builds.
+- Preferred bundled audio for pronunciation with device speech synthesis as fallback; precached clips for offline playback.
 
+## 0.2.8 — 2026-12-12
+- Added a deterministic app-readiness signal for browser smoke tests and waited for app readiness throughout the suite.
+
+## 0.2.7 — 2026-12-12
+- Improved iOS speech voice fallback and status messaging; refreshed the offline cache.
+
+## 0.2.6 — 2026-12-12
+- Enforced owner-only review policy for all child-facing Nepali content with tests.
+- Made pronunciation audible with the device default voice when no Nepali voice is installed.
+
+## 0.2.5 — 2026-12-12
+- Added local learning-session history, weekly totals, topic totals and streaks.
+- Added the caregiver dashboard with daily goal, seven-day chart, module totals and print-friendly report.
+- Added four progressive quiz levels, local game statistics and the Continue-resume flow.
+- Drafted four new matra, word-building and sentence lesson outlines, excluded from child-facing content until human review.
+
+## 0.2.4 — 2026-12-12
+- Added the standalone Windows x64 Electron/NSIS desktop installer with licence-audited build tooling.
+- Added the Android WebView shell and the Windows Edge-shortcut installer with CI validation.
+- Added live search and category filters to the alphabet, number and word lists.
+- Added five draft Nepali stories and five rhymes, kept unverified and out of the child-facing app.
+- Recorded the owner-reported content review for the 89-item starter pack.
 
 ## 0.2.3 — 2026-12-12
 - Added four progressive MPP/LTK typing lessons: home, top, bottom and number rows.
