@@ -1,5 +1,8 @@
+# Single source of truth for the Windows desktop packaging target.
+# Build with: npm run desktop:dist
 appId: np.khemraj.barnamalasikai
 productName: Barnamala Sikai
+copyright: © 2026 Khemraj Bhattarai
 directories:
   output: release
 files:
@@ -10,10 +13,12 @@ files:
   - src/**/*
   - content/**/*
   - service-worker.js
+  - build/icon.png
   - package.json
 asar: true
 compression: maximum
 win:
+  icon: build/icon.ico
   target:
     - target: nsis
       arch:
