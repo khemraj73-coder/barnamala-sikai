@@ -6,7 +6,17 @@ A joyful, Nepali-first and privacy-focused learning PWA for children. It is buil
 
 ## Current status
 
-The child learning experience now includes alphabet, number and word cards; tracing; Nepali typing; speech playback where a Nepali system voice is installed; four progressive quiz levels; local game scores, streaks and stars; and a caregiver dashboard with a daily goal, seven-day report, topic totals and print support. Four new matra, word-building and sentence lesson outlines are kept out of the child-facing app until human review. Manual device audits and platform-store release checks remain open tasks.
+The child learning experience now includes alphabet, number and word cards; tracing; Nepali typing; speech playback (89 bundled offline Nepali audio clips, with system speech as fallback); four progressive quiz levels; local game scores, streaks and stars; and a caregiver dashboard with a daily goal, seven-day report, topic totals and print support. Four new matra, word-building and sentence lesson outlines are kept out of the child-facing app until human review. Manual device audits and platform-store release checks remain open tasks.
+
+## Installable apps
+
+The same offline app is packaged for both stores' ecosystems:
+
+- **Windows 10/11 (full):** Electron/NSIS installer built by the Windows Desktop Installer workflow — app plus Chromium runtime, custom icon, single-instance loopback server, no Edge required. See [platforms/WINDOWS_DESKTOP.md](platforms/WINDOWS_DESKTOP.md).
+- **Windows 10/11 (light):** PowerShell shortcuts that open the hosted PWA in Edge app mode — [platforms/windows](platforms/windows).
+- **Android 7.0+:** self-contained APK that bundles the entire PWA (including all offline audio) and serves it from a local HTTPS origin with all other network requests refused — fully offline from first launch. See [platforms/ANDROID.md](platforms/ANDROID.md).
+
+Both the APK and the EXE read their version from `package.json`, so all three builds stay in sync.
 
 **Content review:** the project owner confirmed that the 49 letters, 10 digits and 30 starter words were reviewed and authorized recording Khemraj Bhattarai as reviewer on 2026-12-13. This records the owner's attestation; it is not an independent linguistic certification. Additional content must remain in draft until a human reviewer checks it.
 
@@ -41,8 +51,8 @@ Application code: MIT. Original educational content and original assets: CC BY 4
 See CONTRIBUTING.md, docs/CONTENT_REVIEW.md, the item-by-item docs/CONTENT_REVIEW_FORM.md and the issue templates. Never mark newly added content verified unless a named human reviewer has actually reviewed it. To publish, follow docs/PAGES_SETUP.md and enable GitHub Pages with GitHub Actions in repository settings.
 ## Parent progress reports and learning levels
 
-Progress is stored only on the device. The parent area (protected by a simple adult check) shows practice totals, activity by topic, a seven-day chart, a configurable daily goal and a printable report. Quiz levels unlock progressively as correct answers are earned. The deployed PWA includes 89 pre-generated Nepali audio clips and caches them for offline playback after the service worker finishes installing. The voice is synthetic (Piper Chitwan), not a human recording; pronunciation should still be checked on the target device. System speech synthesis is used only as a fallback. The Windows installer workflow has not yet been updated to package these generated clips.
+Progress is stored only on the device. The parent area (protected by a simple adult check) shows practice totals, activity by topic, a seven-day chart, a configurable daily goal and a printable report. Quiz levels unlock progressively as correct answers are earned. The deployed PWA includes 89 pre-generated Nepali audio clips and caches them for offline playback after the service worker finishes installing. The voice is synthetic (Piper Chitwan), not a human recording; pronunciation should still be checked on the target device. System speech synthesis is used only as a fallback. The Windows desktop installer and the Android APK both generate and package the same 89 clips at build time.
 
 ## Windows desktop installer
 
-The standalone Windows x64 Electron/NSIS installer is built by the **Windows Desktop Installer** GitHub Actions workflow. Run it from the Actions tab and download the `Barnamala-Sikai-Windows-Installer` artifact from a successful run. The setup includes the app and its Chromium runtime; it does not require Edge. See [Windows desktop installation notes](platforms/WINDOWS_DESKTOP.md). The current setup is unsigned and may show a Windows SmartScreen unknown-publisher warning.
+The standalone Windows x64 Electron/NSIS installer (with the project icon) is built by the **Windows Desktop Installer** GitHub Actions workflow. Run it from the Actions tab and download the `Barnamala-Sikai-Windows-Installer` artifact from a successful run. The setup includes the app and its Chromium runtime; it does not require Edge. See [Windows desktop installation notes](platforms/WINDOWS_DESKTOP.md). The current setup is unsigned and may show a Windows SmartScreen unknown-publisher warning.
