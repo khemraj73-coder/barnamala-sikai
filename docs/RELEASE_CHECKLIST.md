@@ -33,3 +33,12 @@
 - [ ] Test first install, offline reload, update and cache recovery over HTTPS.
 - [ ] Verify manifest metadata and install experience.
 - [ ] Maintainer signs off and tags v1.0 only after every required gate is complete.
+
+## Platform packaging
+- [x] Windows x64 NSIS installer builds in CI with the project icon, bundled offline audio and hardened desktop main process.
+- [x] Android debug and release APKs build in CI with the complete offline PWA payload verified (app shell, reviewed content, 89 audio clips).
+- [x] Release signing path exists for Android via protected CI secrets; unsigned fallback works without them.
+- [ ] Install the Windows EXE and the Android APK on physical target devices; verify first launch, offline use, rotation, back navigation and accessibility.
+- [ ] Configure Android release-signing secrets, complete Play Console data-safety review and publish.
+- [ ] Obtain a Windows code-signing certificate so SmartScreen does not warn on the installer.
+- [ ] Human child-safety, privacy and legal review of both native shells (WebView/Electron settings are documented in platforms/).
