@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.3.0 — 2026-12-18
+## 0.3.0 — 2026-12-20
 - Made the Android APK fully self-contained: the whole PWA (HTML, service worker, JavaScript, reviewed content, bundled font and all 89 generated Nepali audio clips) is packaged inside the APK and served from a local HTTPS origin, with every other network request refused — offline from the first launch.
 - Added Android release signing driven by CI secrets, R8/minified release builds, version sync from `package.json`, a cream launch theme, launcher icons and a renderer-crash recovery path.
 - Added Gradle wrapper files and APK content verification (offline shell + 89 audio clips) to the Android GitHub Actions workflow, which now uploads debug and release artifacts.
@@ -11,6 +11,8 @@
 - Added `scripts/generate-icons.py` and the `npm run icons` script to regenerate every icon from the SVG source.
 - Recorded completed owner-reported linguistic review for all 89 Nepali starter entries; reviewer metadata set to Khemraj Bhattarai.
 - Recorded project-owner authorization to continue the Nepali content-review workflow; further content stays in draft until human review.
+- Added a committed `package-lock.json` so `npm ci` installs the pinned development toolchain reproducibly.
+- Synced `CITATION.cff` to 0.3.0 and refreshed the roadmap, feature inventory, test plan, Pages setup, privacy audit and progress docs to match the deployed app.
 
 ## 0.2.10 — 2026-12-12
 - Packaged the generated offline Nepali audio into the Windows desktop installer workflow.

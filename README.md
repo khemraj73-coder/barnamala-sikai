@@ -16,7 +16,7 @@ The same offline app is packaged for both stores' ecosystems:
 - **Windows 10/11 (light):** PowerShell shortcuts that open the hosted PWA in Edge app mode — [platforms/windows](platforms/windows).
 - **Android 7.0+:** self-contained APK that bundles the entire PWA (including all offline audio) and serves it from a local HTTPS origin with all other network requests refused — fully offline from first launch. See [platforms/ANDROID.md](platforms/ANDROID.md).
 
-Both the APK and the EXE read their version from `package.json`, so all three builds stay in sync.
+The APK and the EXE read their version from `package.json`; the web app shows the same version from `src/meta.js`.
 
 **Content review:** the project owner confirmed that the 49 letters, 10 digits and 30 starter words were reviewed and authorized recording Khemraj Bhattarai as reviewer on 2026-12-13. This records the owner's attestation; it is not an independent linguistic certification. Additional content must remain in draft until a human reviewer checks it.
 

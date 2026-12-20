@@ -1,15 +1,15 @@
 # Project progress
 
-## Implementation status — 2026-12-12
+## Implementation status — updated 2026-12-20
 - [x] Step 0 — project documentation, policies, metadata, package scaffolding and CI.
 - [x] Phase 1 — responsive shell, themes, language controls, content schema, storage, seed packs and tests.
-- [x] Phase 2 — alphabet browser, flash cards and optional device-native Nepali speech.
-- [x] Phase 3 — number/word browser, multiple-choice quiz and memory matching game.
-- [x] Phase 4 — pointer/touch tracing canvas and character selection to construct target words.
+- [x] Phase 2 — alphabet browser, flash cards and optional speech. Owner-recorded content review is complete; independent review remains open.
+- [x] Phase 3 — number/word browser, multiple-choice quiz and memory matching game. Owner-recorded content review is complete; independent review remains open.
+- [x] Phase 4 — pointer/touch tracing canvas and character selection to construct target words. Owner-recorded content review is complete; independent review remains open.
 - [~] Phase 5 — MPP/LTK Romanized QWERTY base and Shift layers, digits, punctuation, physical key-code input, on-screen keyboard, backspace, clear and four progressive local lessons are implemented and tested. Traditional layout, phonetic transliteration and independent typist sign-off remain open.
 - [x] Phase 6 — local progress, arithmetic parent gate, nickname, scoped data deletion, theme/language controls and accessibility basics.
 - [x] Phase 7 — print view containing only verified content.
-- [~] Phase 8 — PWA manifest, locally bundled Noto Sans Devanagari 2.007, icon, same-origin offline cache and privacy page are deployed through GitHub Pages.
+- [x] Phase 8 — PWA manifest, locally bundled Noto Sans Devanagari 2.007, icon, same-origin offline cache and privacy page are deployed through GitHub Pages (latest deploy run #111, 2026-12-18). Real-device install/update checks remain open.
 - [~] Phase 9 — unit/content/licence/security checks and Chromium Playwright smoke tests run in GitHub Actions. Real-device and manual audits remain incomplete.
 - [x] Phase 10 — contribution paths, review guidance, release checklist and Pages setup documentation.
 
@@ -58,7 +58,7 @@ The existing 89-item starter pack is recorded as owner-reviewed. New vocabulary,
 - [ ] Human language review of the new stories and rhymes before child-facing release.
 
 
-## Latest validation results — 2026-12-13
+## Earlier validation results — 2026-12-13
 - [x] GitHub Actions CI run #234 passed, including content/unit checks and Chromium browser smoke tests for module navigation, live search, typing and the Continue-resume behavior.
 - [x] Windows installer validation run #8 passed on a Windows Server 2022 runner: PowerShell syntax, shortcut creation and shortcut removal were exercised using a placeholder Edge executable. This does not test launching the actual Edge browser or certify Windows 10/11 devices.
 - [x] Android Gradle build run #2 succeeded and produced the `barnamala-sikai-android-debug-apk` artifact. The APK is a debug build; Android phone installation, offline behavior, accessibility and security still need device testing.
@@ -92,3 +92,11 @@ The existing 89-item starter pack is recorded as owner-reviewed. New vocabulary,
 - [ ] Physical Windows 10/11 install testing and SmartScreen behavior review (build validated on the windows-2022 runner).
 - [ ] Configure Android release-signing repository secrets and complete Play Console data-safety review before store distribution.
 - [ ] Obtain a Windows code-signing certificate for SmartScreen-free distribution.
+
+## Release verification — 2026-12-20
+- [x] `npm run check` passed: 26 Node tests, content validation (49 letters, 10 digits, 30 words; reviewer Khemraj Bhattarai), licence policy and security source scan.
+- [x] Chromium Playwright smoke suite passed locally: 8 tests (`npm run test:browser`) covering navigation, language/theme controls, typing conversion and lessons, live search, Continue resume, progressive quiz levels, the parent weekly report, speech/audio fallback, bundled-audio preference, CSP on both pages and zero third-party requests.
+- [x] GitHub Pages site confirmed live at https://khemraj73-coder.github.io/barnamala-sikai/ (HTTP 200); latest Pages run #111 deployed successfully on 2026-12-18.
+- [x] `npm ci` completed successfully from the new committed `package-lock.json` (384 packages), so clean installs are reproducible.
+- [x] `CITATION.cff` updated from 0.1.0 to 0.3.0.
+- [ ] Native Windows installer and Android APK were not rebuilt locally in this pass; their latest CI builds remain the evidence.

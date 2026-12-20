@@ -1,6 +1,8 @@
 # GitHub Pages setup
 
-The Pages workflow and static artifact are configured. Latest Pages workflow run #69 built and uploaded the artifact successfully, but deploy-pages returned HTTP 404 because GitHub Pages is not enabled for this repository.
+GitHub Pages is enabled with GitHub Actions as the source. The site is live at https://khemraj73-coder.github.io/barnamala-sikai/ and the latest Pages workflow run (#111, 2026-12-18) built and deployed successfully.
+
+If Pages is ever disabled or the deployment breaks, recover it with:
 
 1. Open the repository.
 2. Go to Settings → Pages.

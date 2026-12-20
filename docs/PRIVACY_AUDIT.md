@@ -7,7 +7,7 @@
 - The delete-all-data control clears only keys owned by this app.
 - Service worker caches only same-origin app assets.
 - No third-party scripts, fonts, images, APIs or speech services are used.
-- Device-native speech is used only when a Nepali voice is already installed.
+- Bundled same-origin audio is preferred; device-native speech is only the fallback and uses an installed Nepali voice when available, then Hindi, then the device default.
 
 ## Automated checks
 Run npm run check. The security source scan flags external URLs, dynamic code execution and direct browser storage access outside the storage abstraction.

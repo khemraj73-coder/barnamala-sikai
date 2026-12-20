@@ -14,7 +14,7 @@
 - [ ] Traditional Unicode layout and phonetic transliteration are explicitly out of v1.0 scope unless separately specified and reviewed.
 
 ## Product and accessibility
-- [x] Confirm Chromium Playwright CI suite passes (run #174).
+- [x] Confirm Chromium Playwright CI suite passes (CI run #315, 2026-12-18).
 - [ ] Test current iOS Safari, Android Chrome, Firefox and desktop Chromium.
 - [ ] Test portrait/landscape, small screens, touch, mouse and keyboard.
 - [ ] Test VoiceOver and TalkBack, focus order, contrast and reduced motion.
@@ -28,8 +28,8 @@
 - [ ] Complete human legal and name/trademark review.
 
 ## Deployment
-- [ ] Enable GitHub Pages with GitHub Actions as source.
-- [ ] Confirm Pages deployment and repository base path.
+- [x] Enable GitHub Pages with GitHub Actions as source.
+- [x] Confirm Pages deployment and repository base path (Pages run #111, 2026-12-18; site returns HTTP 200 at /barnamala-sikai/).
 - [ ] Test first install, offline reload, update and cache recovery over HTTPS.
 - [ ] Verify manifest metadata and install experience.
 - [ ] Maintainer signs off and tags v1.0 only after every required gate is complete.
