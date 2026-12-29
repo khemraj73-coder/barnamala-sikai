@@ -111,6 +111,7 @@ jobs:
   ios:
     needs: audio
     runs-on: macos-latest
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -131,7 +132,7 @@ jobs:
           retention-days: 14
 
   publish:
-    if: github.event_name == 'release' || github.event_name == 'workflow_dispatch'
+    if: ${{ !cancelled() && (github.event_name == 'release' || github.event_name == 'workflow_dispatch') && needs.desktop.result == 'success' && needs.android.result == 'success' && needs.web.result == 'success' }}
     needs: [desktop, android, web, ios]
     runs-on: ubuntu-latest
     permissions:
@@ -145,7 +146,7 @@ jobs:
         run: |
           VERSION=$(node -p "require('./package.json').version")
           mkdir -p out
-          find dist/desktop-* dist/web-zip dist/ios-unsigned-ipa -type f -exec cp {} out/ \;
+          find dist/desktop-* dist/web-zip dist/ios-unsigned-ipa -type f 2>/dev/null -exec cp {} out/ \; || true
           cp dist/barnamala-sikai-android-debug-apk/app-debug.apk "out/Barnamala-Sikai-$VERSION-android.apk"
           for f in dist/barnamala-sikai-android-release-apk/*.apk; do cp "$f" "out/Barnamala-Sikai-$VERSION-android-$(basename "$f")"; done
           (cd out && sha256sum * > SHA256SUMS.txt)
