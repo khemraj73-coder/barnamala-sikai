@@ -93,6 +93,8 @@ test("progressive game levels and parent weekly report work locally",async({page
   const target=await page.locator(".quiz-target").textContent();
   await page.locator(".answer").filter({hasText:target}).first().click();
   await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem("barnamala-sikai:gameStats")).correct)).toBe(7);
+  await expect(page.locator(".answer.is-right")).toHaveCount(1);
+  await page.screenshot({path:"test-results/quiz-right.png"});
   await page.locator("#back-home").click();
   await page.locator("#parent-open").click();
   const question=await page.locator("#gate-form label").textContent();

@@ -41,3 +41,6 @@ Tilt runs only for mouse/pen pointers, never on touch, and is disabled by `prefe
 
 ## 2026-12-29 — Free distribution only
 macOS builds are unsigned (no paid Developer ID), Windows is unsigned, Android release files are the debug-signed installable APK plus an unsigned release APK. No store accounts or paid signing are used.
+
+## 2026-12-29 — iOS via native WKWebView shell (v0.5.0)
+Chosen over Capacitor to keep zero third-party runtime dependencies. Files are served through a WKURLSchemeHandler (`krbapp://app/`) because ES modules and fetch fail on file:// in WKWebView. Unsigned IPA only (no paid signing); all non-bundle navigation is cancelled to keep the app offline and child-safe.

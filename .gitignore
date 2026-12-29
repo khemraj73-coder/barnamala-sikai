@@ -13,3 +13,8 @@ platforms/android/app/build/
 platforms/android/local.properties
 *.apk
 *.aab
+platforms/ios/www/
+platforms/ios/build/
+platforms/ios/Payload/
+platforms/ios/*.xcodeproj/
+*.ipa

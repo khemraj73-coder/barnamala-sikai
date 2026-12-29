@@ -73,3 +73,13 @@ button,select{transition:transform .25s var(--ease),box-shadow .25s var(--ease),
 @media(hover:none){.module-card,.learn-card,.answer,.memory-card,.daily-card,.flash-card{transform:none}}
 @media(prefers-reduced-motion:reduce){.module-card,.learn-card,.answer,.memory-card,.daily-card,.flash-card,.module-card i.icon3d,.brand-logo{transform:none!important}.mascot img{animation:none}.module-card::after,.learn-card::after,.daily-card::after,.answer::after,.memory-card::after{display:none}}
 @media print{.daily-card,.mascot{display:none!important}}
+
+/* v0.5.0: celebration + feedback in quiz/memory (reduced-motion safe) */
+.answer,.memory-card{transition:transform .25s,box-shadow .25s,background .25s}
+.answer.is-right,.memory-card.is-right{background:linear-gradient(145deg,#bff0d2,#7fd6a3);border-color:#3c9c68;box-shadow:0 10px 0 -4px #3c9c68,0 18px 28px rgba(60,156,104,.35);transform:translateY(-4px) scale(1.04)}
+.answer.is-wrong{background:#fde0e0;border-color:#d46a6a;animation:krb-shake .4s}
+@keyframes krb-shake{20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.burst{position:fixed;width:0;height:0;pointer-events:none;z-index:50}
+.burst i{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:hsl(calc(var(--h)*1deg) 85% 60%);box-shadow:0 2px 4px rgba(0,0,0,.25);animation:krb-burst .85s ease-out forwards}
+@keyframes krb-burst{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+@media(prefers-reduced-motion:reduce){.answer.is-wrong{animation:none}.answer.is-right,.memory-card.is-right{transform:none!important}.burst{display:none}}
