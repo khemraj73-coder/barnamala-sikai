@@ -1,6 +1,6 @@
 # Project progress
 
-## Platform status — updated 2026-12-29 (v0.4.0)
+## Platform status — updated 2026-12-29 (v0.5.0)
 | Platform | Status | How |
 |---|---|---|
 | Web | पूर्ण / Full | GitHub Pages PWA, offline cache, web ZIP on each release |
@@ -8,13 +8,16 @@
 | macOS | पूर्ण / Full (new, needs real-device check) | Electron DMG/ZIP x64 + arm64 (unsigned) |
 | Linux | पूर्ण / Full (new, needs real-device check) | Electron AppImage + .deb x64 |
 | Android | पूर्ण / Full | self-contained offline WebView APK |
-| iOS | आंशिक / Partial | Safari Add to Home Screen PWA only; native unsigned IPA not yet built |
+| iOS | पूर्ण (unsigned) / Full, needs real-device check | WKWebView shell bundling the offline PWA; unsigned IPA built on macos-latest (sideload only; no paid signing) |
 
 ## Next step (अर्को कदम)
-1. iOS: add a minimal WKWebView (or Capacitor) Xcode project under `platforms/ios` that bundles the PWA offline, build an unsigned IPA on `macos-latest` (macos-14 is retired) in the Release apps workflow, and attach it to the release.
-2. Check the first Release apps run output (macOS DMG opens, AppImage runs) and fix anything found.
-3. UI: carry the 3D style into the quiz, memory game and tracing screens (celebration animation on correct answers, reduced-motion safe).
-4. Feature ideas: letter-of-the-day streak sticker, stroke-order hints in tracing.
+1. Verify the first iOS IPA from Release apps (app launches, audio, localStorage persists); fix anything found. Check macOS DMG and Linux AppImage on real devices.
+2. UI: carry the 3D style into the tracing screen; 3D keys on the typing keyboard.
+3. Feature ideas: letter-of-the-day streak sticker, stroke-order hints in tracing, parent report of weak letters (local only).
+
+## 2026-12-29 second run (v0.5.0)
+- [x] iOS native shell + unsigned IPA job in Release apps.
+- [x] Quiz/memory celebration and wrong-answer feedback (reduced-motion safe).
 
 ## 2026-12-29 daily run
 - [x] Unique 3D KRB "letter sunrise" icon generated from code for all platforms (favicon, PWA + maskable, apple-touch, ICO, ICNS, Linux PNGs, Android adaptive/round, iOS 1024).

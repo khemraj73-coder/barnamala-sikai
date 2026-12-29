@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.0 — 2026-12-29
+- New iOS app: a native WKWebView shell (`platforms/ios`) bundles the whole offline PWA and serves it from a private `krbapp://` scheme, refusing every other request. The Release apps workflow builds an unsigned `.ipa` on macOS (no paid Apple account; sideload with a tool you trust) and attaches it to the release. / नयाँ iOS एप (unsigned IPA)।
+- Celebration in the quiz: the right answer lifts with a green glow and a small star burst, a wrong tap shakes and shows the right answer; matched memory cards glow and burst too. Everything stays still with `prefers-reduced-motion`.
+- Release flow: iOS job added to Release apps; `scripts/build-ios.sh` builds locally on a Mac.
+
 ## 0.4.0 — 2026-12-29
 - New unique 3D app icon ("letter sunrise"): a bold white अ on a raised sunrise disc in front of Himalayan peaks with a small KRB mark, built from code (`scripts/build-icon-svg.py`) and generated for every platform — favicon, PWA 192/512 + maskable, Apple touch icon, Windows ICO, macOS ICNS, Linux PNG set, Android adaptive/round launcher icons and an iOS 1024 px master.
 - New 3D design layer: cards and buttons tilt gently toward the pointer with a soft light glare, lift on hover and press down on tap; module icons are now 3D clay tiles. Touch devices and `prefers-reduced-motion` get a calm, flat version.
