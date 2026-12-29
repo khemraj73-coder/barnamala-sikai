@@ -124,7 +124,7 @@ async function createWindow() {
     minHeight: 600,
     show: false,
     autoHideMenuBar: true,
-    backgroundColor: "#fff2d9",
+    backgroundColor: "#fbf7f1",
     icon: path.join(ROOT, "build", "icon.png"),
     webPreferences: {
       nodeIntegration: false,

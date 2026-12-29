@@ -1,0 +1,135 @@
+name: Release apps (Windows, macOS, Linux, Android, Web)
+# Builds every platform package. On daily/* branches it only verifies the
+# builds; when a GitHub Release is published (or on manual dispatch with a tag)
+# it attaches all installers to that release. No paid signing is used.
+on:
+  push:
+    branches: ['daily/**']
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to attach files to (e.g. v0.4.0)
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: release-apps-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  audio:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: sudo apt-get update && sudo apt-get install -y espeak-ng
+      - run: python -m pip install --disable-pip-version-check "piper-tts==1.3.0"
+      - run: python scripts/generate-audio.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: offline-audio
+          path: src/assets/audio/
+          if-no-files-found: error
+          retention-days: 2
+
+  desktop:
+    needs: audio
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-2022
+            script: desktop:dist
+            files: release/*.exe
+            name: windows
+          - os: macos-14
+            script: desktop:dist:mac
+            files: |
+              release/*.dmg
+              release/*-mac-*.zip
+            name: macos
+          - os: ubuntu-latest
+            script: desktop:dist:linux
+            files: |
+              release/*.AppImage
+              release/*.deb
+            name: linux
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/download-artifact@v4
+        with:
+          name: offline-audio
+          path: src/assets/audio
+      - run: npm ci --no-audit --no-fund
+      - run: npm run check
+      - run: node --check desktop/main.cjs
+      - name: Build ${{ matrix.name }} packages
+        run: npm run ${{ matrix.script }}
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: desktop-${{ matrix.name }}
+          path: ${{ matrix.files }}
+          if-no-files-found: error
+          retention-days: 14
+
+  android:
+    uses: ./.github/workflows/android-apk.yml
+    secrets: inherit
+
+  web:
+    needs: audio
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: offline-audio
+          path: src/assets/audio
+      - name: Package offline web app
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          mkdir -p web/barnamala-sikai
+          cp -R index.html privacy.html manifest.webmanifest service-worker.js src content LICENSE PRIVACY.md web/barnamala-sikai/
+          (cd web && zip -qr "../Barnamala-Sikai-$VERSION-web.zip" barnamala-sikai)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: web-zip
+          path: Barnamala-Sikai-*-web.zip
+          if-no-files-found: error
+          retention-days: 14
+
+  publish:
+    if: github.event_name == 'release' || github.event_name == 'workflow_dispatch'
+    needs: [desktop, android, web]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+      - name: Collect release files
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          mkdir -p out
+          find dist/desktop-* dist/web-zip -type f -exec cp {} out/ \;
+          cp dist/barnamala-sikai-android-debug-apk/app-debug.apk "out/Barnamala-Sikai-$VERSION-android.apk"
+          for f in dist/barnamala-sikai-android-release-apk/*.apk; do cp "$f" "out/Barnamala-Sikai-$VERSION-android-$(basename "$f")"; done
+          (cd out && sha256sum * > SHA256SUMS.txt)
+          ls -la out
+      - name: Attach files to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+        run: gh release upload "$TAG" out/* --clobber --repo "$GITHUB_REPOSITORY"

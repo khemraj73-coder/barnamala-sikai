@@ -29,3 +29,15 @@ Use Playwright as a CI-only development tool. It is not a runtime dependency and
 
 ## 2026-12-12 — Implementation progress versus release readiness
 Automated checks can confirm code behavior, not human language quality, accessibility conformance or Pages activation. Never claim v1.0 until release gates pass.
+
+## 2026-12-29 — Keep vanilla JS; package one web core for every platform
+The owner allowed changing language/framework if needed. The offline vanilla-JS PWA already runs everywhere, so it stays the single core: Electron for Windows/macOS/Linux, the existing self-contained WebView APK for Android, GitHub Pages for web, and a WebView/Capacitor shell for iOS next. Rewriting would add risk without benefit to children.
+
+## 2026-12-29 — Icon generated from code, glyphs as paths
+The app icon is drawn by `scripts/build-icon-svg.py` from the bundled OFL Noto Sans Devanagari glyph outlines (converted to paths), so it renders identically without fonts and is not copied from any other app. Chromium (dev-only Playwright) rasterizes it; Pillow writes every platform size.
+
+## 2026-12-29 — 3D motion is progressive enhancement
+Tilt runs only for mouse/pen pointers, never on touch, and is disabled by `prefers-reduced-motion`; layout never depends on it.
+
+## 2026-12-29 — Free distribution only
+macOS builds are unsigned (no paid Developer ID), Windows is unsigned, Android release files are the debug-signed installable APK plus an unsigned release APK. No store accounts or paid signing are used.

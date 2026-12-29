@@ -10,7 +10,18 @@ The child learning experience now includes alphabet, number and word cards; trac
 
 ## Installable apps
 
-The same offline app is packaged for both stores' ecosystems:
+Every GitHub Release (from v0.4.0) carries ready-to-install files built by the **Release apps** workflow — download them from the [Releases page](https://github.com/khemraj73-coder/barnamala-sikai/releases):
+
+| Platform | File | Status |
+|---|---|---|
+| Web (any browser) | https://khemraj73-coder.github.io/barnamala-sikai/ · `*-web.zip` | Full, installable PWA, offline after first visit |
+| Windows 10/11 | `Barnamala-Sikai-Setup-*-x64.exe` | Full (unsigned: SmartScreen may warn) |
+| macOS 11+ (Intel & Apple silicon) | `*-mac-x64.dmg`, `*-mac-arm64.dmg` | Full app, unsigned: right-click → Open the first time |
+| Linux | `*-linux-x86_64.AppImage`, `*-linux-amd64.deb` | Full |
+| Android 7.0+ | `*-android.apk` | Full, offline from first launch |
+| iOS / iPadOS | Add to Home Screen from Safari (PWA) | Partial — native unsigned IPA is the next step |
+
+Details for individual packages:
 
 - **Windows 10/11 (full):** Electron/NSIS installer built by the Windows Desktop Installer workflow — app plus Chromium runtime, custom icon, single-instance loopback server, no Edge required. See [platforms/WINDOWS_DESKTOP.md](platforms/WINDOWS_DESKTOP.md).
 - **Windows 10/11 (light):** PowerShell shortcuts that open the hosted PWA in Edge app mode — [platforms/windows](platforms/windows).

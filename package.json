@@ -1,6 +1,6 @@
 {
   "name": "barnamala-sikai",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "type": "module",
   "description": "Privacy-first Nepali learning and games PWA",
@@ -17,11 +17,14 @@
     "test:browser": "playwright test",
     "icons": "python3 scripts/build-icon-svg.py && node scripts/rasterize-icons.mjs && python3 scripts/generate-icons.py",
     "desktop:start": "electron .",
-    "desktop:dist": "electron-builder --win nsis --x64 --publish never"
+    "desktop:dist": "electron-builder --win nsis --x64 --publish never",
+    "desktop:dist:mac": "electron-builder --mac --publish never",
+    "desktop:dist:linux": "electron-builder --linux --publish never"
   },
   "main": "desktop/main.cjs",
   "devDependencies": {
     "electron": "35.7.5",
     "electron-builder": "26.0.12"
-  }
+  },
+  "homepage": "https://khemraj73-coder.github.io/barnamala-sikai/"
 }
