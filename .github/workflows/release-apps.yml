@@ -45,7 +45,7 @@ jobs:
             script: desktop:dist
             files: release/*.exe
             name: windows
-          - os: macos-14
+          - os: macos-latest
             script: desktop:dist:mac
             files: |
               release/*.dmg

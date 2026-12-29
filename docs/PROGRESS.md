@@ -11,7 +11,7 @@
 | iOS | आंशिक / Partial | Safari Add to Home Screen PWA only; native unsigned IPA not yet built |
 
 ## Next step (अर्को कदम)
-1. iOS: add a minimal WKWebView (or Capacitor) Xcode project under `platforms/ios` that bundles the PWA offline, build an unsigned IPA on `macos-14` in the Release apps workflow, and attach it to the release.
+1. iOS: add a minimal WKWebView (or Capacitor) Xcode project under `platforms/ios` that bundles the PWA offline, build an unsigned IPA on `macos-latest` (macos-14 is retired) in the Release apps workflow, and attach it to the release.
 2. Check the first Release apps run output (macOS DMG opens, AppImage runs) and fix anything found.
 3. UI: carry the 3D style into the quiz, memory game and tracing screens (celebration animation on correct answers, reduced-motion safe).
 4. Feature ideas: letter-of-the-day streak sticker, stroke-order hints in tracing.
