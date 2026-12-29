@@ -2,4 +2,5 @@
 <resources>
     <color name="app_background">#FFF2D9</color>
     <color name="app_surface">#FFF8ED</color>
+    <color name="ic_launcher_background">#F3F5F9</color>
 </resources>

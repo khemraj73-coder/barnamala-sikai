@@ -1,119 +1,97 @@
 # SPDX-License-Identifier: MIT
 # Copyright (c) 2026 Khemraj Bhattarai
-"""Rasterize src/assets/svg/icon.svg into the PNG/ICO launcher icons.
+"""Generate every platform icon from the 3D KRB "letter sunrise" design.
 
-The vector icon is the single source of truth for the app mark; this script
-reproduces its shapes (rounded square, disc, ruled lines, Devanagari letter)
-with Pillow so Windows, Android and PWA builds share one design.
+Pipeline (run `npm run icons`):
+  1. scripts/build-icon-svg.py   -> src/assets/svg/icon.svg (+ maskable, foreground)
+  2. scripts/rasterize-icons.mjs -> build/master-*.png (1024px, Chromium)
+  3. this script                 -> all sizes below (Pillow >= 10)
 
-Usage (Pillow >= 10 required):
-    python3 scripts/generate-icons.py
+Outputs:
+  Web/PWA : src/assets/icons/favicon-16/32/48.png, icon-192/512.png,
+            icon-maskable-192/512.png, apple-touch-icon.png (180)
+  Windows : build/icon.ico (16-256), build/icon.png (512)
+  macOS   : build/icon.icns
+  Linux   : build/icons/<N>x<N>.png (16..512)
+  Android : mipmap-*/ic_launcher.png, ic_launcher_round.png,
+            ic_launcher_foreground.png + mipmap-anydpi-v26 adaptive XML
+  iOS     : build/ios/AppIcon-1024.png (opaque, for the Xcode/Capacitor asset catalog)
 """
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parent.parent
-FONT = ROOT / "src" / "assets" / "fonts" / "NotoSansDevanagari[wdth,wght].ttf"
-OUT_BUILD = ROOT / "build"
-OUT_MIPMAP = ROOT / "platforms" / "android" / "app" / "src" / "main" / "res"
-
-# Geometry from src/assets/svg/icon.svg (512x512 viewBox).
-SIZE = 512
-RADIUS = 112
-DISC = (256, 256, 184)
-BARS = [(140, 172, 232, 30), (140, 241, 232, 30), (140, 310, 232, 30)]
-BAR_RADIUS = 8
-LETTER = "अ"
-LETTER_SIZE = 250
-BG = (255, 240, 201, 255)   # #fff0c9
-DISC_COLOR = (105, 84, 200, 255)  # #6954c8
-BAR_COLOR = (169, 156, 224, 255)  # #a99ce0
-INK = (255, 255, 255, 255)
-
-SS = 4  # supersampling factor for antialiasing
+BUILD = ROOT / "build"
+WEB = ROOT / "src" / "assets" / "icons"
+RES = ROOT / "platforms" / "android" / "app" / "src" / "main" / "res"
+BG = (243, 245, 249, 255)  # tile background, also Android adaptive background
 
 
-def load_font(size: int) -> ImageFont.FreeTypeFont:
-    font = ImageFont.truetype(str(FONT), size)
-    try:
-        # Noto Sans Devanagari axes are [Weight, Width]: bold (700) at normal width.
-        font.set_variation_by_axes([700, 100])
-    except (OSError, ValueError):
-        pass
-    return font
+def master(name: str) -> Image.Image:
+    return Image.open(BUILD / f"master-{name}.png").convert("RGBA")
 
 
-def render(size: int = SIZE) -> Image.Image:
-    s = size * SS
-    scale = s / SIZE
-    img = Image.new("RGBA", (s, s), (0, 0, 0, 0))
-    draw = ImageDraw.Draw(img)
+def sized(img: Image.Image, px: int) -> Image.Image:
+    return img.resize((px, px), Image.LANCZOS)
 
-    draw.rounded_rectangle(
-        [0, 0, s - 1, s - 1], radius=int(RADIUS * scale), fill=BG
-    )
-    cx, cy, r = DISC
-    draw.ellipse(
-        [
-            (cx - r) * scale,
-            (cy - r) * scale,
-            (cx + r) * scale,
-            (cy + r) * scale,
-        ],
-        fill=DISC_COLOR,
-    )
-    for x, y, w, h in BARS:
-        draw.rounded_rectangle(
-            [x * scale, y * scale, (x + w) * scale, (y + h) * scale],
-            radius=int(BAR_RADIUS * scale),
-            fill=BAR_COLOR,
-        )
-    # Center the letter's ink on the disc so it stays legible at any size.
-    layer = Image.new("RGBA", (s, s), (0, 0, 0, 0))
-    ImageDraw.Draw(layer).text(
-        (cx * scale, cy * scale),
-        LETTER,
-        font=load_font(int(LETTER_SIZE * scale)),
-        fill=INK,
-        anchor="ms",
-    )
-    ink = layer.getbbox()
-    layer = layer.crop(ink)
-    img.alpha_composite(
-        layer,
-        (
-            int(cx * scale - layer.width / 2),
-            int(cy * scale - layer.height / 2),
-        ),
-    )
-    return img.resize((size, size), Image.LANCZOS)
+
+def tight(img: Image.Image) -> Image.Image:
+    """Crop the transparent margin (keeping a little shadow) for tiny favicons."""
+    box = img.getbbox()
+    pad = 8
+    return img.crop((max(box[0] - pad, 0), max(box[1] - pad, 0), min(box[2] + pad, 1024), min(box[3] + pad, 1024)))
+
+
+def round_mask(img: Image.Image) -> Image.Image:
+    mask = Image.new("L", img.size, 0)
+    ImageDraw.Draw(mask).ellipse([0, 0, img.width - 1, img.height - 1], fill=255)
+    out = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    out.paste(img, (0, 0), mask)
+    return out
 
 
 def main() -> None:
-    OUT_BUILD.mkdir(parents=True, exist_ok=True)
-    icon = render()
-    icon.save(OUT_BUILD / "icon.png")
-    pwa_icons = ROOT / "src" / "assets" / "icons"
-    pwa_icons.mkdir(parents=True, exist_ok=True)
-    render(512).save(pwa_icons / "icon-512.png")
-    render(192).save(pwa_icons / "icon-192.png")
-    icon.save(
-        OUT_BUILD / "icon.ico",
-        sizes=[(16, 16), (24, 24), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)],
+    icon, mask, fg = master("icon"), master("maskable"), master("foreground")
+    small = tight(icon)
+    WEB.mkdir(parents=True, exist_ok=True)
+    for px in (16, 32, 48):
+        sized(small, px).save(WEB / f"favicon-{px}.png")
+    for px in (192, 512):
+        sized(icon, px).save(WEB / f"icon-{px}.png")
+        sized(mask, px).save(WEB / f"icon-maskable-{px}.png")
+    sized(mask, 180).convert("RGB").save(WEB / "apple-touch-icon.png")
+
+    sized(icon, 512).save(BUILD / "icon.png")
+    small.save(BUILD / "icon.ico", sizes=[(16, 16), (24, 24), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)])
+    sized(icon, 1024).save(BUILD / "icon.icns")
+    linux = BUILD / "icons"
+    linux.mkdir(exist_ok=True)
+    for px in (16, 32, 48, 64, 128, 256, 512):
+        sized(icon, px).save(linux / f"{px}x{px}.png")
+    ios = BUILD / "ios"
+    ios.mkdir(exist_ok=True)
+    sized(mask, 1024).convert("RGB").save(ios / "AppIcon-1024.png")
+
+    densities = {"mdpi": 48, "hdpi": 72, "xhdpi": 96, "xxhdpi": 144, "xxxhdpi": 192}
+    for name, px in densities.items():
+        folder = RES / f"mipmap-{name}"
+        folder.mkdir(parents=True, exist_ok=True)
+        sized(mask, px).save(folder / "ic_launcher.png")
+        round_mask(sized(mask, px)).save(folder / "ic_launcher_round.png")
+        sized(fg, px * 108 // 48).save(folder / "ic_launcher_foreground.png")
+    anydpi = RES / "mipmap-anydpi-v26"
+    anydpi.mkdir(parents=True, exist_ok=True)
+    xml = (
+        '<?xml version="1.0" encoding="utf-8"?>\n'
+        '<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">\n'
+        '    <background android:drawable="@color/ic_launcher_background"/>\n'
+        '    <foreground android:drawable="@mipmap/ic_launcher_foreground"/>\n'
+        '</adaptive-icon>\n'
     )
-    densities = {
-        "mipmap-mdpi": 48,
-        "mipmap-hdpi": 72,
-        "mipmap-xhdpi": 96,
-        "mipmap-xxhdpi": 144,
-        "mipmap-xxxhdpi": 192,
-    }
-    for folder, px in densities.items():
-        target = OUT_MIPMAP / folder
-        target.mkdir(parents=True, exist_ok=True)
-        render(px).save(target / "ic_launcher.png")
-    print("Wrote build/icon.png, build/icon.ico, PWA icons and Android mipmap launcher icons.")
+    (anydpi / "ic_launcher.xml").write_text(xml, encoding="utf-8")
+    (anydpi / "ic_launcher_round.xml").write_text(xml, encoding="utf-8")
+    print("Wrote web, Windows, macOS, Linux, Android and iOS icons.")
 
 
 if __name__ == "__main__":
