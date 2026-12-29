@@ -1,8 +1,8 @@
-# Single source of truth for the Windows desktop packaging target.
-# Build with: npm run desktop:dist
+# Single source of truth for the desktop packaging targets (Windows, macOS, Linux).
+# Build with: npm run desktop:dist (Windows), desktop:dist:mac, desktop:dist:linux
 appId: np.khemraj.barnamalasikai
 productName: Barnamala Sikai
-copyright: © 2026 Khemraj Bhattarai
+copyright: © 2026 KRB · Khemraj Bhattarai
 directories:
   output: release
 files:
@@ -14,6 +14,7 @@ files:
   - content/**/*
   - service-worker.js
   - build/icon.png
+  - build/icons/**/*
   - package.json
 asar: true
 compression: maximum
@@ -36,3 +37,31 @@ nsis:
   runAfterFinish: true
   installerLanguages:
     - en_US
+mac:
+  icon: build/icon.icns
+  category: public.app-category.education
+  # No paid Apple Developer ID: the build is unsigned and not notarized.
+  identity: null
+  hardenedRuntime: false
+  target:
+    - target: dmg
+      arch: [x64, arm64]
+    - target: zip
+      arch: [x64, arm64]
+  artifactName: Barnamala-Sikai-${version}-mac-${arch}.${ext}
+dmg:
+  title: वर्णमाला सिकाइ ${version}
+linux:
+  icon: build/icons
+  category: Education
+  synopsis: Offline Nepali alphabet learning for children (KRB)
+  description: Privacy-first, offline Nepali alphabet, numbers, words and typing practice for children. No ads, accounts or tracking.
+  maintainer: Khemraj Bhattarai <Khemraj73@gmail.com>
+  vendor: KRB · Khemraj Bhattarai
+  executableName: barnamala-sikai
+  target:
+    - target: AppImage
+      arch: [x64]
+    - target: deb
+      arch: [x64]
+  artifactName: Barnamala-Sikai-${version}-linux-${arch}.${ext}

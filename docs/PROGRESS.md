@@ -1,5 +1,29 @@
 # Project progress
 
+## Platform status — updated 2026-12-29 (v0.4.0)
+| Platform | Status | How |
+|---|---|---|
+| Web | पूर्ण / Full | GitHub Pages PWA, offline cache, web ZIP on each release |
+| Windows | पूर्ण / Full | Electron NSIS x64 installer (unsigned) |
+| macOS | पूर्ण / Full (new, needs real-device check) | Electron DMG/ZIP x64 + arm64 (unsigned) |
+| Linux | पूर्ण / Full (new, needs real-device check) | Electron AppImage + .deb x64 |
+| Android | पूर्ण / Full | self-contained offline WebView APK |
+| iOS | आंशिक / Partial | Safari Add to Home Screen PWA only; native unsigned IPA not yet built |
+
+## Next step (अर्को कदम)
+1. iOS: add a minimal WKWebView (or Capacitor) Xcode project under `platforms/ios` that bundles the PWA offline, build an unsigned IPA on `macos-latest` (macos-14 is retired) in the Release apps workflow, and attach it to the release.
+2. Check the first Release apps run output (macOS DMG opens, AppImage runs) and fix anything found.
+3. UI: carry the 3D style into the quiz, memory game and tracing screens (celebration animation on correct answers, reduced-motion safe).
+4. Feature ideas: letter-of-the-day streak sticker, stroke-order hints in tracing.
+
+## 2026-12-29 daily run
+- [x] Unique 3D KRB "letter sunrise" icon generated from code for all platforms (favicon, PWA + maskable, apple-touch, ICO, ICNS, Linux PNGs, Android adaptive/round, iOS 1024).
+- [x] 3D tilt/hover/press design layer with reduced-motion and touch fallbacks; 3D module icon tiles.
+- [x] Letter of the day card (local date, reviewed letters only) with listen and practise.
+- [x] KRB branding in header, hero, footer, desktop metadata.
+- [x] macOS + Linux Electron targets and the Release apps workflow (Windows/macOS/Linux/Android/web ZIP → GitHub Release).
+- [x] Merged the one-pass progress summary from PR #5 with its tests; PRs #3, #4 and #5 superseded.
+
 ## Implementation status — updated 2026-12-20
 - [x] Step 0 — project documentation, policies, metadata, package scaffolding and CI.
 - [x] Phase 1 — responsive shell, themes, language controls, content schema, storage, seed packs and tests.

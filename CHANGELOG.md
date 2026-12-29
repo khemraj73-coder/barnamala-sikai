@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.0 — 2026-12-29
+- New unique 3D app icon ("letter sunrise"): a bold white अ on a raised sunrise disc in front of Himalayan peaks with a small KRB mark, built from code (`scripts/build-icon-svg.py`) and generated for every platform — favicon, PWA 192/512 + maskable, Apple touch icon, Windows ICO, macOS ICNS, Linux PNG set, Android adaptive/round launcher icons and an iOS 1024 px master.
+- New 3D design layer: cards and buttons tilt gently toward the pointer with a soft light glare, lift on hover and press down on tap; module icons are now 3D clay tiles. Touch devices and `prefers-reduced-motion` get a calm, flat version.
+- New "Letter of the day" (आजको अक्षर) card on the home screen with listen and practise buttons; the pick depends only on the local date and uses reviewed letters only.
+- KRB branding: KRB logo in the header and hero, "KRB · Khemraj Bhattarai" credit and contact in the footer and desktop packages.
+- Desktop apps for macOS (Intel + Apple silicon DMG/ZIP, unsigned) and Linux (AppImage + .deb) added next to Windows; a new **Release apps** workflow builds Windows, macOS, Linux, Android and a web ZIP and attaches them to each GitHub Release.
+- Faster progress summary: learning sessions are aggregated in one pass (from PR #5), with new tests.
+
 ## 0.3.0 — 2026-12-20
 - Made the Android APK fully self-contained: the whole PWA (HTML, service worker, JavaScript, reviewed content, bundled font and all 89 generated Nepali audio clips) is packaged inside the APK and served from a local HTTPS origin, with every other network request refused — offline from the first launch.
 - Added Android release signing driven by CI secrets, R8/minified release builds, version sync from `package.json`, a cream launch theme, launcher icons and a renderer-crash recovery path.

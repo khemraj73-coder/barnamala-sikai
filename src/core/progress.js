@@ -12,11 +12,18 @@ export function recordSession(progress,module,at=new Date()){
 }
 export function summarizeProgress(progress={},now=new Date()){
   const sessions=Array.isArray(progress.sessions)?progress.sessions:[];
+  const sessionCounts=new Map();
+  const activeDays=new Set();
+  for(const session of sessions){
+    if(typeof session?.date!=="string")continue;
+    sessionCounts.set(session.date,(sessionCounts.get(session.date)||0)+1);
+    activeDays.add(session.date);
+  }
   const days=Array.from({length:7},(_,i)=>{const d=new Date(now);d.setDate(d.getDate()-(6-i));return localDateKey(d);});
-  const daily=days.map(date=>({date,count:sessions.filter(s=>s.date===date).length}));
+  const daily=days.map(date=>({date,count:sessionCounts.get(date)||0}));
   const byModule={...(progress.byModule||{})};
   let streak=0;
-  for(let i=0;i<365;i++){const d=new Date(now);d.setDate(d.getDate()-i);const key=localDateKey(d);if(sessions.some(s=>s.date===key))streak++;else if(i===0)continue;else break;}
+  for(let i=0;i<365;i++){const d=new Date(now);d.setDate(d.getDate()-i);const key=localDateKey(d);if(activeDays.has(key))streak++;else if(i===0)continue;else break;}
   return {completed:progress.completed||0,byModule,daily,todayCount:daily.at(-1).count,streak};
 }
 export function updateGameStats(stats={},correct){
