@@ -40,7 +40,10 @@ def tight(img: Image.Image) -> Image.Image:
     """Crop the transparent margin (keeping a little shadow) for tiny favicons."""
     box = img.getbbox()
     pad = 8
-    return img.crop((max(box[0] - pad, 0), max(box[1] - pad, 0), min(box[2] + pad, 1024), min(box[3] + pad, 1024)))
+    cx, cy = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
+    half = min(max(box[2] - box[0], box[3] - box[1]) / 2 + pad, 512)
+    cx, cy = min(max(cx, half), 1024 - half), min(max(cy, half), 1024 - half)
+    return img.crop((round(cx - half), round(cy - half), round(cx + half), round(cy + half)))
 
 
 def round_mask(img: Image.Image) -> Image.Image:
@@ -63,7 +66,7 @@ def main() -> None:
     sized(mask, 180).convert("RGB").save(WEB / "apple-touch-icon.png")
 
     sized(icon, 512).save(BUILD / "icon.png")
-    small.save(BUILD / "icon.ico", sizes=[(16, 16), (24, 24), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)])
+    sized(small, 256).save(BUILD / "icon.ico", sizes=[(16, 16), (24, 24), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)])
     sized(icon, 1024).save(BUILD / "icon.icns")
     linux = BUILD / "icons"
     linux.mkdir(exist_ok=True)
