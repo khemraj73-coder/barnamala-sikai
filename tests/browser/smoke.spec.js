@@ -153,3 +153,32 @@ test("both pages ship a same-origin content security policy",async({page})=>{
   expect(privacyCsp).toContain("default-src 'self'");
   expect(privacyCsp).toContain("script-src 'self'");
 });
+
+test("letter of the day, KRB branding and 3D tilt work without console errors",async({page})=>{
+  const errors=[];page.on("pageerror",e=>errors.push(e.message));page.on("console",m=>{if(m.type()==="error")errors.push(m.text());});
+  await page.goto("/");
+  await expect(page.locator("html")).toHaveAttribute("data-app-ready","true");
+  await expect(page.locator("#daily-card")).toBeVisible();
+  await expect(page.locator(".daily-letter span")).not.toBeEmpty();
+  await expect(page.locator("#credit")).toContainText("KRB");
+  await expect(page.locator(".brand-logo")).toBeVisible();
+  const card=page.locator(".module-card").first();
+  await card.scrollIntoViewIfNeeded();const box=await card.boundingBox();
+  await page.mouse.move(box.x+box.width*0.9,box.y+box.height*0.2);
+  await expect(card).toHaveClass(/is-tilting/);
+  expect(await card.evaluate(el=>el.style.getPropertyValue("--ry"))).not.toBe("");
+  const letter=await page.locator(".daily-letter span").textContent();
+  await page.locator("#daily-practice").click();
+  await expect(page.locator(".flash-letter")).toHaveText(letter);
+  expect(errors).toEqual([]);
+});
+
+test("reduced motion disables tilt",async({browser})=>{
+  const ctx=await browser.newContext({reducedMotion:"reduce",baseURL:"http://127.0.0.1:4173"});const page=await ctx.newPage();
+  await page.goto("/");
+  await expect(page.locator("html")).toHaveAttribute("data-app-ready","true");
+  const card=page.locator(".module-card").first();await card.scrollIntoViewIfNeeded();const box=await card.boundingBox();
+  await page.mouse.move(box.x+box.width*0.9,box.y+box.height*0.2);
+  await expect(card).not.toHaveClass(/is-tilting/);
+  await ctx.close();
+});
