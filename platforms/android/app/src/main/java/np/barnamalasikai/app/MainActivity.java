@@ -1,5 +1,4 @@
-// SPDX-License-Identifier: MIT
-// Copyright (c) 2026 Khemraj Bhattarai
+// Copyright (c) 2026 Khemraj Bhattarai. All rights reserved.
 package np.barnamalasikai.app;
 
 import android.app.Activity;

@@ -1,9 +1,13 @@
-MIT License
+KRB Source-Available Proprietary Licence
 
-Copyright (c) 2026 Khemraj Bhattarai
+Copyright (c) 2026 Khemraj Bhattarai. All rights reserved.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+Unless explicitly authorized in writing, unauthorized copying, modification, redistribution, sublicensing and commercial exploitation are prohibited.
 
-The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+The source code is published so that it can be read, audited and used to verify the privacy and safety claims of this application. Viewing the source and installing and using the official releases for personal, family and classroom learning is permitted. Contact Khemraj73@gmail.com for any other permission.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+Versions 0.5.0 and earlier were released under the MIT licence; those releases remain under that licence (text kept in docs/LICENSE-MIT-v0.5.0-and-earlier.txt). This licence applies to version 0.6.0 and later.
+
+Third-party components keep their own licences (see THIRD_PARTY_NOTICES.md): for example the bundled Noto Sans Devanagari font is under the SIL Open Font License 1.1. Learning content is covered by CONTENT_LICENSE.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED.

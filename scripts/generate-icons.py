@@ -1,5 +1,4 @@
-# SPDX-License-Identifier: MIT
-# Copyright (c) 2026 Khemraj Bhattarai
+# Copyright (c) 2026 Khemraj Bhattarai. All rights reserved.
 """Generate every platform icon from the 3D KRB "letter sunrise" design.
 
 Pipeline (run `npm run icons`):

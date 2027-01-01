@@ -1,5 +1,4 @@
-# SPDX-License-Identifier: MIT
-# Copyright (c) 2026 Khemraj Bhattarai
+# Copyright (c) 2026 Khemraj Bhattarai. All rights reserved.
 """Build the self-contained 3D app icon SVGs from the bundled Noto font.
 
 Concept ("अक्षरको घाम" / letter sunrise): a soft white KRB-style tile, a raised

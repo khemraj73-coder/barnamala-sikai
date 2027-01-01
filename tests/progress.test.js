@@ -1,5 +1,4 @@
-// SPDX-License-Identifier: MIT
-// Copyright (c) 2026 Khemraj Bhattarai
+// Copyright (c) 2026 Khemraj Bhattarai. All rights reserved.
 import test from "node:test";
 import assert from "node:assert/strict";
 import {recordSession,summarizeProgress,updateGameStats,unlockedGameLevels} from "../src/core/progress.js";

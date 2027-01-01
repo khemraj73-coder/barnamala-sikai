@@ -1,5 +1,4 @@
-// SPDX-License-Identifier: MIT
-// Copyright (c) 2026 Khemraj Bhattarai
+// Copyright (c) 2026 Khemraj Bhattarai. All rights reserved.
 import {readFile} from "node:fs/promises";
 import {validatePack,APPROVED_REVIEWER} from "../src/core/content.js";
 const p=JSON.parse(await readFile(new URL("../content/ne/starter.json",import.meta.url),"utf8"));

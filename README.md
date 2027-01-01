@@ -55,7 +55,7 @@ Noto Sans Devanagari 2.007 is bundled locally under SIL OFL 1.1. The Nepali Roma
 
 ## Licensing
 
-Application code: MIT. Original educational content and original assets: CC BY 4.0. Third-party assets require provenance and compatible licensing; see THIRD_PARTY_NOTICES.md and docs/LEGAL_AND_COMPLIANCE.md.
+Application code: KRB source-available proprietary licence (Copyright (c) 2026 Khemraj Bhattarai. All rights reserved.; versions 0.5.0 and earlier stay under MIT). Original educational content and original assets: CC BY 4.0. Third-party assets require provenance and compatible licensing; see THIRD_PARTY_NOTICES.md and docs/LEGAL_AND_COMPLIANCE.md.
 
 ## Contributing
 
@@ -67,3 +67,12 @@ Progress is stored only on the device. The parent area (protected by a simple ad
 ## Windows desktop installer
 
 The standalone Windows x64 Electron/NSIS installer (with the project icon) is built by the **Windows Desktop Installer** GitHub Actions workflow. Run it from the Actions tab and download the `Barnamala-Sikai-Windows-Installer` artifact from a successful run. The setup includes the app and its Chromium runtime; it does not require Edge. See [Windows desktop installation notes](platforms/WINDOWS_DESKTOP.md). The current setup is unsigned and may show a Windows SmartScreen unknown-publisher warning.
+
+
+## Khemraj Bhattarai · KRB — Developer • Builder • Innovator
+AI-powered software builder passionate about creating innovative applications, smart solutions, and open-source projects.
+🚀 Dream • Code • Build • Share. · Turning Ideas into Digital Reality.
+Khemraj73@gmail.com · GitHub @Khemraj73-coder
+
+## Downloads and updates
+Each [Release](https://github.com/khemraj73-coder/barnamala-sikai/releases/latest) carries direct installers (Windows .exe, macOS .dmg, Linux .AppImage/.deb, Android .apk, unsigned iOS .ipa) and `SHA256SUMS.txt`. Web: https://khemraj73-coder.github.io/barnamala-sikai/ . The app can optionally check the public Releases API for a newer version (no account, no personal data; silent when offline) and shows an update popup with "Update now", "Later" and "Skip this version".

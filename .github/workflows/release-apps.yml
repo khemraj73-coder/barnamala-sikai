@@ -49,7 +49,6 @@ jobs:
             script: desktop:dist:mac
             files: |
               release/*.dmg
-              release/*-mac-*.zip
             name: macos
           - os: ubuntu-latest
             script: desktop:dist:linux
@@ -86,28 +85,6 @@ jobs:
     uses: ./.github/workflows/android-apk.yml
     secrets: inherit
 
-  web:
-    needs: audio
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with:
-          name: offline-audio
-          path: src/assets/audio
-      - name: Package offline web app
-        run: |
-          VERSION=$(node -p "require('./package.json').version")
-          mkdir -p web/barnamala-sikai
-          cp -R index.html privacy.html manifest.webmanifest service-worker.js src content LICENSE PRIVACY.md web/barnamala-sikai/
-          (cd web && zip -qr "../Barnamala-Sikai-$VERSION-web.zip" barnamala-sikai)
-      - uses: actions/upload-artifact@v4
-        with:
-          name: web-zip
-          path: Barnamala-Sikai-*-web.zip
-          if-no-files-found: error
-          retention-days: 14
-
   ios:
     needs: audio
     runs-on: macos-latest
@@ -132,8 +109,8 @@ jobs:
           retention-days: 14
 
   publish:
-    if: ${{ !cancelled() && (github.event_name == 'release' || github.event_name == 'workflow_dispatch') && needs.desktop.result == 'success' && needs.android.result == 'success' && needs.web.result == 'success' }}
-    needs: [desktop, android, web, ios]
+    if: ${{ !cancelled() && (github.event_name == 'release' || github.event_name == 'workflow_dispatch') && needs.desktop.result == 'success' && needs.android.result == 'success' }}
+    needs: [desktop, android, ios]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -146,7 +123,7 @@ jobs:
         run: |
           VERSION=$(node -p "require('./package.json').version")
           mkdir -p out
-          find dist/desktop-* dist/web-zip dist/ios-unsigned-ipa -type f 2>/dev/null -exec cp {} out/ \; || true
+          find dist/desktop-* dist/ios-unsigned-ipa -type f 2>/dev/null -exec cp {} out/ \; || true
           cp dist/barnamala-sikai-android-debug-apk/app-debug.apk "out/Barnamala-Sikai-$VERSION-android.apk"
           for f in dist/barnamala-sikai-android-release-apk/*.apk; do cp "$f" "out/Barnamala-Sikai-$VERSION-android-$(basename "$f")"; done
           (cd out && sha256sum * > SHA256SUMS.txt)

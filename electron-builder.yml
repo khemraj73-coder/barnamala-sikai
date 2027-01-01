@@ -46,11 +46,9 @@ mac:
   target:
     - target: dmg
       arch: [x64, arm64]
-    - target: zip
-      arch: [x64, arm64]
   artifactName: Barnamala-Sikai-${version}-mac-${arch}.${ext}
 dmg:
-  title: वर्णमाला सिकाइ ${version}
+  title: Barnamala Sikai ${version}
 linux:
   icon: build/icons
   category: Education

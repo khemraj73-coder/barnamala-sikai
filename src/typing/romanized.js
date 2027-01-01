@@ -1,5 +1,4 @@
-// SPDX-License-Identifier: MIT
-// Copyright (c) 2026 Khemraj Bhattarai
+// Copyright (c) 2026 Khemraj Bhattarai. All rights reserved.
 // Mapping transcribed from the MPP/LTK Keyman 1.0.0 source.
 // Source and MIT attribution: docs/KEYBOARD_LAYOUTS.md.
 export const ROMANIZED_BASE=Object.freeze({

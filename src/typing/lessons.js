@@ -1,5 +1,4 @@
-// SPDX-License-Identifier: MIT
-// Copyright (c) 2026 Khemraj Bhattarai
+// Copyright (c) 2026 Khemraj Bhattarai. All rights reserved.
 // Progressive key groups for the MPP/LTK Romanized QWERTY practice.
 export const ROMANIZED_LESSONS=Object.freeze([
   Object.freeze({id:"home",titleNe:"पाठ १: मध्य पङ्क्ति",titleEn:"Lesson 1: Home row",keys:"asdfghjkl;'",hintNe:"मध्य पङ्क्तिका कुञ्जी अभ्यास गर्नुहोस्।",hintEn:"Practise the home-row keys."}),
