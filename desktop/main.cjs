@@ -1,5 +1,4 @@
-// SPDX-License-Identifier: MIT
-// Copyright (c) 2026 Khemraj Bhattarai
+// Copyright (c) 2026 Khemraj Bhattarai. All rights reserved.
 const { app, BrowserWindow, dialog, shell } = require("electron");
 const http = require("node:http");
 const fs = require("node:fs");
@@ -34,7 +33,7 @@ const CSP = [
   "img-src 'self' data:",
   "font-src 'self'",
   "media-src 'self'",
-  "connect-src 'self'",
+  "connect-src 'self' https://api.github.com",
   "manifest-src 'self'",
   "worker-src 'self'",
   "object-src 'none'",

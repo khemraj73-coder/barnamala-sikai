@@ -1,5 +1,4 @@
-// SPDX-License-Identifier: MIT
-// Copyright (c) 2026 Khemraj Bhattarai
+// Copyright (c) 2026 Khemraj Bhattarai. All rights reserved.
 // "Letter of the day": a deterministic pick from reviewed items, based only on
 // the device-local calendar date. Nothing is stored or sent anywhere.
 export function localDayNumber(date=new Date()){

@@ -1,7 +1,6 @@
-// SPDX-License-Identifier: MIT
-// Copyright (c) 2026 Khemraj Bhattarai
-const CACHE="barnamala-sikai-v25";
-const CORE=["./","./index.html","./privacy.html","./manifest.webmanifest","./src/main.js","./src/typing/romanized.js","./src/typing/lessons.js","./src/meta.js","./src/core/content.js","./src/core/storage.js","./src/core/progress.js","./src/i18n/index.js","./src/i18n/locales/ne.js","./src/i18n/locales/en.js","./src/ui/theme.js","./src/ui/tilt.js","./src/core/daily.js","./src/ui/styles.css","./content/ne/starter.json","./src/assets/svg/icon.svg","./src/assets/icons/icon-192.png","./src/assets/icons/icon-512.png","./src/assets/icons/icon-maskable-192.png","./src/assets/icons/icon-maskable-512.png","./src/assets/icons/favicon-32.png","./src/assets/icons/apple-touch-icon.png","./src/assets/fonts/NotoSansDevanagari[wdth,wght].ttf"];
+// Copyright (c) 2026 Khemraj Bhattarai. All rights reserved.
+const CACHE="barnamala-sikai-v26";
+const CORE=["./","./index.html","./privacy.html","./manifest.webmanifest","./src/main.js","./src/typing/romanized.js","./src/typing/lessons.js","./src/meta.js","./src/core/content.js","./src/core/storage.js","./src/core/progress.js","./src/i18n/index.js","./src/i18n/locales/ne.js","./src/i18n/locales/en.js","./src/ui/theme.js","./src/ui/tilt.js","./src/core/daily.js","./src/core/update.js","./src/ui/updater.js","./src/ui/about.js","./src/ui/styles.css","./content/ne/starter.json","./src/assets/svg/icon.svg","./src/assets/icons/icon-192.png","./src/assets/icons/icon-512.png","./src/assets/icons/icon-maskable-192.png","./src/assets/icons/icon-maskable-512.png","./src/assets/icons/favicon-32.png","./src/assets/icons/apple-touch-icon.png","./src/assets/fonts/NotoSansDevanagari[wdth,wght].ttf"];
 self.addEventListener("install",event=>event.waitUntil((async()=>{
  const cache=await caches.open(CACHE);
  await Promise.all(CORE.map(async path=>{

@@ -2,7 +2,7 @@ import {test,expect} from "@playwright/test";
 
 test("home renders, language and theme controls work, and keyboard practice converts documented keys",async({page})=>{
   const external=[],fontLoads=[];
-  page.on("request",req=>{if(new URL(req.url()).origin!=="http://127.0.0.1:4173")external.push(req.url());});
+  page.on("request",req=>{if(new URL(req.url()).origin!=="http://127.0.0.1:4173"&&new URL(req.url()).origin!=="https://api.github.com")external.push(req.url());});
   page.on("response",res=>{if(res.url().includes("NotoSansDevanagari"))fontLoads.push(res.status());});
   const errors=[];page.on("pageerror",e=>errors.push(e.message));
   await page.goto("/");

@@ -13,7 +13,7 @@
 - Source mapping file: `source/nepali_mpp_romanized.kmn`.
 - Upstream licence: MIT, as stated by the Keyman keyboard project.
 - The application reimplements the published key-to-character mapping; it does not bundle upstream executable or keyboard source files.
-- Local implementation and tests are maintained separately under this repository's MIT licence.
+- Local implementation and tests are maintained separately under this repository's licence (MIT up to v0.5.0, KRB proprietary source-available from v0.6.0).
 
 ## Piper Chitwan Nepali speech clips (PWA build output)
 - Voice: `ne_NP-chitwan-medium` from the Piper voice collection.

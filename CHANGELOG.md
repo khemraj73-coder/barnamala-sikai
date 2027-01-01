@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.6.0 — 2027-01-01
+- Licence: KRB source-available proprietary (Copyright (c) 2026 Khemraj Bhattarai. All rights reserved.) from this version; 0.5.0 and earlier stay MIT.
+- New premium About dialog: animated version, developer branding, features, licence, repo, email.
+- Optional update check (GitHub Releases API): popup with "Update now", "Later", "Skip this version"; 8s timeout, never blocks start-up, silent offline, quiet retry with backoff, re-check when back online.
+- Picks the direct installer for the platform (.exe / .dmg / .AppImage / .apk / .ipa), never a zip.
+- PWA: "new version ready — Reload" toast instead of surprise reload mid-lesson.
+- Online/offline toast ("No internet — it will happen automatically when connected").
+- Dynamic fit: dvh + safe-area insets, edge-to-edge on phones, lighter effects on small screens, no horizontal overflow.
+- 3D pressable keys on the typing keyboard.
+- Release no longer uploads zip files (mac zip, web zip removed); web is the GitHub Pages link.
+- Tests: update logic unit tests; Playwright overflow checks at 360/412/768/1366, offline reload, About and update popup.
+
 ## 0.5.0 — 2026-12-29
 - New iOS app: a native WKWebView shell (`platforms/ios`) bundles the whole offline PWA and serves it from a private `krbapp://` scheme, refusing every other request. The Release apps workflow builds an unsigned `.ipa` on macOS (no paid Apple account; sideload with a tool you trust) and attaches it to the release. / नयाँ iOS एप (unsigned IPA)।
 - Celebration in the quiz: the right answer lifts with a green glow and a small star burst, a wrong tap shakes and shows the right answer; matched memory cards glow and burst too. Everything stays still with `prefers-reduced-motion`.

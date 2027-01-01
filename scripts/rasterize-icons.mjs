@@ -1,5 +1,4 @@
-// SPDX-License-Identifier: MIT
-// Copyright (c) 2026 Khemraj Bhattarai
+// Copyright (c) 2026 Khemraj Bhattarai. All rights reserved.
 // Rasterize the icon SVGs to 1024px PNG masters with Chromium (dev-only tool;
 // Playwright is never shipped in the app). Usage: node scripts/rasterize-icons.mjs
 import {chromium} from "@playwright/test";

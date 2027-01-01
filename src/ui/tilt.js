@@ -1,5 +1,4 @@
-// SPDX-License-Identifier: MIT
-// Copyright (c) 2026 Khemraj Bhattarai
+// Copyright (c) 2026 Khemraj Bhattarai. All rights reserved.
 // Gentle 3D tilt + light glare for cards and buttons. Mouse/pen only, never on
 // touch, and fully disabled when the device asks for reduced motion.
 export const TILT_SELECTOR=".tilt,.module-card,.learn-card,.answer,.memory-card,.daily-card,.flash-card";

@@ -1,16 +1,17 @@
 # Project progress
 
-## Platform status — updated 2026-12-29 (v0.5.0)
+## Platform status — updated 2027-01-01 (v0.6.0)
 | Platform | Status | How |
 |---|---|---|
-| Web | पूर्ण / Full | GitHub Pages PWA, offline cache, web ZIP on each release |
+| Web | पूर्ण / Full | GitHub Pages PWA, offline cache (live link; no zip) |
 | Windows | पूर्ण / Full | Electron NSIS x64 installer (unsigned) |
-| macOS | पूर्ण / Full (new, needs real-device check) | Electron DMG/ZIP x64 + arm64 (unsigned) |
+| macOS | पूर्ण / Full (new, needs real-device check) | Electron DMG x64 + arm64 (unsigned) |
 | Linux | पूर्ण / Full (new, needs real-device check) | Electron AppImage + .deb x64 |
 | Android | पूर्ण / Full | self-contained offline WebView APK |
 | iOS | पूर्ण (unsigned) / Full, needs real-device check | WKWebView shell bundling the offline PWA; unsigned IPA built on macos-latest (sideload only; no paid signing) |
 
 ## Next step (अर्को कदम)
+0. (v0.6.0 done: About, update popup, proprietary licence, fit/offline tests, no zips.) Still open: electron-updater latest*.yml auto-install, SHA-256 verify in popup, 3D tracing screen, Android edge-to-edge real-device check, README screenshots.
 1. Verify the first iOS IPA from Release apps (app launches, audio, localStorage persists); fix anything found. Check macOS DMG and Linux AppImage on real devices.
 2. UI: carry the 3D style into the tracing screen; 3D keys on the typing keyboard.
 3. Feature ideas: letter-of-the-day streak sticker, stroke-order hints in tracing, parent report of weak letters (local only).

@@ -1,3 +1,2 @@
-// SPDX-License-Identifier: MIT
-// Copyright (c) 2026 Khemraj Bhattarai
+// Copyright (c) 2026 Khemraj Bhattarai. All rights reserved.
 export const THEMES=Object.freeze(["kids","calm","dark","contrast"]);export function applyTheme(t,root=document.documentElement){const v=THEMES.includes(t)?t:"kids";root.dataset.theme=v;return v}

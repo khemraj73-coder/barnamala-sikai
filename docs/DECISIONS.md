@@ -44,3 +44,6 @@ macOS builds are unsigned (no paid Developer ID), Windows is unsigned, Android r
 
 ## 2026-12-29 — iOS via native WKWebView shell (v0.5.0)
 Chosen over Capacitor to keep zero third-party runtime dependencies. Files are served through a WKURLSchemeHandler (`krbapp://app/`) because ES modules and fetch fail on file:// in WKWebView. Unsigned IPA only (no paid signing); all non-bundle navigation is cancelled to keep the app offline and child-safe.
+
+## 2027-01-01 — Proprietary source-available licence (v0.6.0)
+Owner directive: source-available proprietary. 0.5.0 and earlier remain MIT (text in docs/LICENSE-MIT-v0.5.0-and-earlier.txt). Update check uses only api.github.com (CSP connect-src allowlist); web zip and mac zip dropped from releases. Rollback: revert this PR.

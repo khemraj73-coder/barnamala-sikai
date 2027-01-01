@@ -1,11 +1,11 @@
 {
   "name": "barnamala-sikai",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "private": true,
   "type": "module",
   "description": "Privacy-first Nepali learning and games PWA",
   "author": "Khemraj Bhattarai <Khemraj73@gmail.com>",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "scripts": {
     "icons:svg": "python3 scripts/build-icon-svg.py",
     "icons:raster": "node scripts/rasterize-icons.mjs",
